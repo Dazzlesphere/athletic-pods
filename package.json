@@ -1,0 +1,17 @@
+{
+  "name": "athletic-pods",
+  "private": true,
+  "type": "module",
+  "description": "Ashcombe Athletics website mockups: four themes, fourteen pages, built as a static site for GitHub Pages.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "tokens": "python3 build/theme_files.py",
+    "serve": "python3 -m http.server 8080 -d docs"
+  },
+  "devDependencies": {
+    "domhandler": "^5.0.3",
+    "htmlparser2": "^9.1.0",
+    "preact": "^10.27.0",
+    "preact-render-to-string": "^6.5.0"
+  }
+}

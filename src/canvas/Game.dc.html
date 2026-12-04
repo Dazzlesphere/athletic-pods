@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashcombe 81, Brookline Tech 70 — Box score</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="sports" hint-size="100%,112px"></dc-import></div>
+<section class="gm-hero" aria-labelledby="gm-title">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><a href="Sport.dc.html">Men's Basketball</a><i>/</i><a href="Schedule.dc.html">Schedule</a><i>/</i><span>vs. Brookline Tech</span></nav>
+<h1 class="sr" id="gm-title">Ashcombe 81, Brookline Tech 70 — box score</h1>
+<div class="gm-board" data-io="">
+<div class="gm-team win rv">
+<span class="tcrest" style="background: var(--accent); color: var(--on-accent)">ASH</span>
+<div><b>Ashcombe</b><span>6–1 · 2–0 conf.</span></div>
+<span class="gm-score"><span class="n" style="--to: 81"><span class="sr">81</span></span></span>
+</div>
+<div class="gm-mid rv" style="--d: 1"><span class="badge live" style="background: var(--paper)">Final</span><span>Mon, Nov 30, 2026</span><span>Harmon Fieldhouse · Att. 3,912</span></div>
+<div class="gm-team away rv" style="--d: 2">
+<span class="tcrest" style="background: #7C3AED; color: #FFFFFF">BRK</span>
+<div><b>Brookline Tech</b><span>4–4 · 1–2 conf.</span></div>
+<span class="gm-score"><span class="n" style="--to: 70"><span class="sr">70</span></span></span>
+</div>
+</div>
+<div class="ls">
+<table>
+<thead><tr><th>Team</th><th>1st</th><th>2nd</th><th>Final</th></tr></thead>
+<tbody><tr><td>Ashcombe</td><td>37</td><td>44</td><td>81</td></tr><tr><td>Brookline Tech</td><td>35</td><td>35</td><td>70</td></tr></tbody>
+</table>
+</div>
+<div class="gm-tabs" role="tablist" aria-label="Game sections">
+<button role="tab" class="{{ tBox }}" aria-selected="{{ isBox }}" onClick="{{ goBox }}">Box score</button>
+<button role="tab" class="{{ tRecap }}" aria-selected="{{ isRecap }}" onClick="{{ goRecap }}">Recap</button>
+<button role="tab" class="{{ tPbp }}" aria-selected="{{ isPbp }}" onClick="{{ goPbp }}">Play-by-play</button>
+</div>
+</div>
+</section>
+
+<main class="pg">
+<div class="wrap">
+<div class="split">
+<div>
+<sc-if value="{{ isBox }}" hint-placeholder-val="{{ true }}">
+<div class="view-in" role="tabpanel">
+<div class="tbl-wrap" style="margin-bottom: 24px">
+<div class="box-h" style="border-bottom: 1px solid var(--l-line1)"><h3>Ashcombe Ravens</h3><span style="font-size: 13px; color: var(--mute-d)">{{ ash.sub }}</span></div>
+<table class="tbl">
+<thead><tr><th>Player</th><th class="num">MIN</th><th class="num">FG</th><th class="num">3PT</th><th class="num">FT</th><th class="num">REB</th><th class="num">AST</th><th class="num">STL</th><th class="num">BLK</th><th class="num">TO</th><th class="num">PTS</th></tr></thead>
+<tbody>
+<sc-for list="{{ ash.rows }}" as="p" hint-placeholder-count="9"><tr><td><a href="{{ p.href }}" class="pl"><span class="jn">{{ p.n }}</span>{{ p.name }}</a></td><td class="num">{{ p.min }}</td><td class="num">{{ p.fg }}</td><td class="num">{{ p.tp }}</td><td class="num">{{ p.ft }}</td><td class="num">{{ p.reb }}</td><td class="num">{{ p.ast }}</td><td class="num">{{ p.stl }}</td><td class="num">{{ p.blk }}</td><td class="num">{{ p.to }}</td><td class="num is-sort">{{ p.pts }}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td>Totals</td><td class="num">{{ ash.t.min }}</td><td class="num">{{ ash.t.fg }}</td><td class="num">{{ ash.t.tp }}</td><td class="num">{{ ash.t.ft }}</td><td class="num">{{ ash.t.reb }}</td><td class="num">{{ ash.t.ast }}</td><td class="num">{{ ash.t.stl }}</td><td class="num">{{ ash.t.blk }}</td><td class="num">{{ ash.t.to }}</td><td class="num">{{ ash.t.pts }}</td></tr></tfoot>
+</table>
+</div>
+<div class="tbl-wrap" style="margin-bottom: 24px">
+<div class="box-h" style="border-bottom: 1px solid var(--l-line1)"><h3>Brookline Tech</h3><span style="font-size: 13px; color: var(--mute-d)">{{ brk.sub }}</span></div>
+<table class="tbl">
+<thead><tr><th>Player</th><th class="num">MIN</th><th class="num">FG</th><th class="num">3PT</th><th class="num">FT</th><th class="num">REB</th><th class="num">AST</th><th class="num">STL</th><th class="num">BLK</th><th class="num">TO</th><th class="num">PTS</th></tr></thead>
+<tbody>
+<sc-for list="{{ brk.rows }}" as="p" hint-placeholder-count="9"><tr><td><a href="{{ p.href }}" class="pl"><span class="jn">{{ p.n }}</span>{{ p.name }}</a></td><td class="num">{{ p.min }}</td><td class="num">{{ p.fg }}</td><td class="num">{{ p.tp }}</td><td class="num">{{ p.ft }}</td><td class="num">{{ p.reb }}</td><td class="num">{{ p.ast }}</td><td class="num">{{ p.stl }}</td><td class="num">{{ p.blk }}</td><td class="num">{{ p.to }}</td><td class="num is-sort">{{ p.pts }}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td>Totals</td><td class="num">{{ brk.t.min }}</td><td class="num">{{ brk.t.fg }}</td><td class="num">{{ brk.t.tp }}</td><td class="num">{{ brk.t.ft }}</td><td class="num">{{ brk.t.reb }}</td><td class="num">{{ brk.t.ast }}</td><td class="num">{{ brk.t.stl }}</td><td class="num">{{ brk.t.blk }}</td><td class="num">{{ brk.t.to }}</td><td class="num">{{ brk.t.pts }}</td></tr></tfoot>
+</table>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isRecap }}" hint-placeholder-val="{{ false }}">
+<article class="view-in" role="tabpanel">
+<div class="thumb" style="aspect-ratio: 16/8; border-radius: 20px"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Ashcombe players in a second-half timeout" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Ashcombe players in a second-half timeout</small></span></div>
+<h2 class="c-title" style="font-size: 44px; margin-top: 26px">Hayes scores 24 as Ravens pull away from Brookline Tech</h2>
+<div class="c-meta" style="margin-bottom: 22px"><span>By Jamie Ortega</span><i></i><span>Nov 30, 2026</span></div>
+<div class="prose">
+<p class="dropcap">Malik Hayes scored 24 points and handed out seven assists, and Ashcombe used a 14–2 run early in the second half to beat Brookline Tech 81–70 on Monday night at Harmon Fieldhouse.</p>
+<p>Sam Okoro added 16 points and 11 rebounds for his third double-double of the season, and Marcus Reed blocked three shots as the Ravens moved to 2–0 in conference play.</p>
+<p><a href="Article.dc.html" class="tlink">Read the full recap</a></p>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ isPbp }}" hint-placeholder-val="{{ false }}">
+<div class="box view-in" role="tabpanel">
+<div class="box-h"><h3>2nd half · key plays</h3><span style="font-size: 13px; color: var(--mute-d)">ASH – BRK</span></div>
+<ul class="pbp">
+<sc-for list="{{ pbp }}" as="e" hint-placeholder-count="10"><li class="{{ e.cls }}"><time>{{ e.t }}</time><span class="badge {{ e.tm }}">{{ e.team }}</span><span>{{ e.txt }}</span><span class="sc">{{ e.sc }}</span></li></sc-for>
+</ul>
+</div>
+</sc-if>
+</div>
+
+<aside class="sticky" style="display: flex; flex-direction: column; gap: 18px" data-io="">
+<div class="box">
+<div class="box-h"><h3>Team stats</h3><span style="font-size: 12px; font-weight: 600; color: var(--mute-d)">ASH · BRK</span></div>
+<div class="cmp" style="padding: 18px 20px; gap: 14px">
+<sc-for list="{{ teamCmp }}" as="c" hint-placeholder-count="6"><div class="cmp-row" style="--r: {{ c.r }}; grid-template-columns: 48px minmax(0,1fr) 48px; row-gap: 8px"><b>{{ c.a }}</b><em>{{ c.k }}</em><b>{{ c.b }}</b><span style="grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><span class="cmp-bar l"><i style="--w: {{ c.wa }}"></i></span><span class="cmp-bar r"><i style="--w: {{ c.wb }}"></i></span></span></div></sc-for>
+</div>
+</div>
+<div class="box">
+<div class="box-h"><h3>Top performers</h3></div>
+<div style="padding: 6px 22px 14px">
+<a href="Player.dc.html" class="honor" style="color: var(--l-ink)"><span class="avatar" style="width: 44px; height: 44px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><div><b>Malik Hayes · ASH</b><span>24 pts · 7 ast · 3-6 3PT</span></div></a>
+<a href="Player.dc.html" class="honor" style="color: var(--l-ink)"><span class="avatar" style="width: 44px; height: 44px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><div><b>Sam Okoro · ASH</b><span>16 pts · 11 reb</span></div></a>
+<div class="honor"><span class="avatar" style="width: 44px; height: 44px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><div><b>R. Vance · BRK</b><span>20 pts · 4 ast</span></div></div>
+</div>
+</div>
+<div class="box">
+<div class="box-h"><h3>Game info</h3></div>
+<ul class="side-list">
+<li><span>Venue</span><b>Harmon Fieldhouse</b></li>
+<li><span>Attendance</span><b>3,912</b></li>
+<li><span>Duration</span><b>1:52</b></li>
+<li><span>Officials</span><b>Ruiz, Kemp, Adeyemi</b></li>
+<li><span>Broadcast</span><b>Ravens TV</b></li>
+</ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { tab: 'box' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var tab = s.tab;
+    var go = function (t) { return function () { self.setState({ tab: t }); }; };
+    var build = function (rows, href) {
+      var t = { min: 0, fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pts: 0 };
+      var out = rows.map(function (r) {
+        var p = { n: r[0], name: r[1], min: r[2], fgm: r[3], fga: r[4], tpm: r[5], tpa: r[6], ftm: r[7], fta: r[8], reb: r[9], ast: r[10], stl: r[11], blk: r[12], to: r[13] };
+        p.pts = 2 * p.fgm + p.tpm + p.ftm;
+        Object.keys(t).forEach(function (k) { t[k] += p[k]; });
+        return { n: p.n, name: p.name, href: href, min: p.min, fg: p.fgm + '-' + p.fga, tp: p.tpm + '-' + p.tpa, ft: p.ftm + '-' + p.fta, reb: p.reb, ast: p.ast, stl: p.stl, blk: p.blk, to: p.to, pts: p.pts };
+      });
+      var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) : '0.0'; };
+      return { rows: out, raw: t, sub: 'FG ' + pct(t.fgm, t.fga) + '% · 3PT ' + pct(t.tpm, t.tpa) + '% · FT ' + pct(t.ftm, t.fta) + '%',
+        t: { min: t.min, fg: t.fgm + '-' + t.fga, tp: t.tpm + '-' + t.tpa, ft: t.ftm + '-' + t.fta, reb: t.reb, ast: t.ast, stl: t.stl, blk: t.blk, to: t.to, pts: t.pts } };
+    };
+    var ash = build([
+      [0, 'Malik Hayes', 34, 8, 15, 3, 6, 5, 5, 5, 7, 2, 0, 2],
+      [10, 'Sam Okoro', 30, 7, 10, 0, 0, 2, 4, 11, 1, 1, 1, 1],
+      [32, 'Marcus Reed', 26, 5, 8, 0, 0, 2, 3, 9, 1, 0, 3, 2],
+      [3, 'Ezra Collins', 29, 4, 9, 3, 7, 0, 0, 3, 3, 1, 0, 1],
+      [5, 'Andre Lucas', 22, 3, 6, 1, 2, 1, 2, 6, 2, 1, 0, 1],
+      [1, 'Theo Brandt', 24, 2, 5, 1, 3, 1, 2, 2, 4, 2, 0, 2],
+      [21, 'Caleb Moore', 14, 1, 2, 0, 0, 0, 0, 4, 0, 0, 1, 0],
+      [11, 'Ben Whitaker', 12, 1, 3, 0, 1, 0, 0, 1, 1, 0, 0, 1],
+      [4, 'Jordan Price', 9, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0]
+    ], 'Player.dc.html');
+    var brk = build([
+      [2, 'R. Vance', 35, 7, 16, 2, 6, 4, 4, 4, 4, 1, 0, 3],
+      [13, 'D. Mercer', 33, 6, 11, 0, 1, 3, 5, 9, 1, 0, 1, 2],
+      [5, 'J. Albright', 30, 4, 10, 3, 7, 0, 0, 2, 3, 1, 0, 2],
+      [23, 'K. Huang', 27, 4, 7, 0, 0, 1, 2, 6, 1, 1, 1, 1],
+      [34, 'M. Duarte', 25, 3, 6, 0, 0, 2, 2, 7, 0, 0, 2, 2],
+      [1, 'P. Sutton', 22, 2, 6, 1, 3, 0, 0, 2, 3, 1, 0, 2],
+      [15, 'L. Brooks', 16, 1, 3, 0, 1, 0, 0, 3, 1, 0, 0, 1],
+      [11, 'A. Nash', 12, 0, 2, 0, 1, 0, 0, 1, 1, 0, 0, 1]
+    ], '#');
+    var A = ash.raw, B = brk.raw;
+    var pairs = [
+      ['FG%', (100 * A.fgm / A.fga).toFixed(1), (100 * B.fgm / B.fga).toFixed(1)],
+      ['3PT%', (100 * A.tpm / A.tpa).toFixed(1), (100 * B.tpm / B.tpa).toFixed(1)],
+      ['Rebounds', A.reb, B.reb], ['Assists', A.ast, B.ast], ['Steals', A.stl, B.stl],
+      ['Blocks', A.blk, B.blk], ['Turnovers', A.to, B.to], ['Bench pts', 10, 7]
+    ];
+    var teamCmp = pairs.map(function (p, i) {
+      var a = +p[1], b = +p[2], m = Math.max(a, b) || 1;
+      return { k: p[0], a: p[1], b: p[2], wa: (a / m).toFixed(3), wb: (b / m).toFixed(3), r: i };
+    });
+    var pbp = [
+      ['19:42', 'ash', 'ASH', 'Hayes 3-pointer (assist Brandt)', '40–35'],
+      ['18:10', 'ash', 'ASH', 'Okoro dunk off a Reed outlet', '42–35'],
+      ['17:31', 'away', 'BRK', 'Vance driving layup', '42–37'],
+      ['16:05', 'ash', 'ASH', 'Collins 3-pointer from the corner', '45–37'],
+      ['14:48', 'ash', 'ASH', 'Reed blocks Mercer, Hayes finishes in transition', '49–37'],
+      ['13:20', 'ash', 'ASH', 'Lucas 3-pointer — 14–2 run', '54–39'],
+      ['10:02', 'away', 'BRK', 'Albright 3-pointer', '60–50'],
+      ['6:44', 'ash', 'ASH', 'Hayes pull-up jumper', '68–58'],
+      ['3:12', 'away', 'BRK', 'Mercer and-one', '74–65'],
+      ['0:48', 'ash', 'ASH', 'Hayes 2 free throws to ice it', '80–68']
+    ].map(function (e) { return { t: e[0], tm: e[1] === 'ash' ? 'conf' : 'away', team: e[2], txt: e[3], sc: e[4], cls: 'score' }; });
+    return {
+      setRoot: this.setRoot,
+      isBox: tab === 'box', isRecap: tab === 'recap', isPbp: tab === 'pbp',
+      tBox: tab === 'box' ? 'is-on' : '', tRecap: tab === 'recap' ? 'is-on' : '', tPbp: tab === 'pbp' ? 'is-on' : '',
+      goBox: go('box'), goRecap: go('recap'), goPbp: go('pbp'),
+      ash: ash, brk: brk, teamCmp: teamCmp, pbp: pbp
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

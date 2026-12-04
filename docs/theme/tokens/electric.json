@@ -1,0 +1,37 @@
+{
+  "id": "electric",
+  "name": "Electric Glass",
+  "tokens": {
+    "accent": "#C6FF3D",
+    "accentDark": "#C6FF3D",
+    "onAccent": "#070B22",
+    "ink": "#070B22",
+    "ink2": "#0B1233",
+    "ink3": "rgba(255,255,255,.06)",
+    "inkDeep": "#050819",
+    "chalk": "#EEF2FF",
+    "mute": "#A7B1DA",
+    "muteDark": "#A7B1DA",
+    "paper": "#0A1030",
+    "card": "rgba(255,255,255,.06)",
+    "text": "#F1F4FF",
+    "strong": "#3A63FF",
+    "text2": "#C9D1F2",
+    "line1": "rgba(255,255,255,.12)",
+    "line2": "rgba(255,255,255,.14)",
+    "line3": "rgba(255,255,255,.24)",
+    "line4": "rgba(255,255,255,.08)",
+    "soft": "rgba(255,255,255,.045)",
+    "soft2": "rgba(255,255,255,.1)",
+    "fontDisplay": "'Archivo','Arial Narrow',sans-serif",
+    "fontBody": "'Manrope',system-ui,sans-serif",
+    "glassBorder": "rgba(255,255,255,.16)"
+  },
+  "styles": {
+    "cards": "glass",
+    "headings": "caps-italic",
+    "texture": "aurora",
+    "shadows": "glow",
+    "sections": "angled"
+  }
+}

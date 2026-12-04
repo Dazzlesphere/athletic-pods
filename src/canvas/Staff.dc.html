@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff directory — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="dept" hint-size="100%,112px"></dc-import></div>
+<section class="pg-hero">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap" data-io="">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><span>Department</span><i>/</i><span>Staff directory</span></nav>
+<h1 class="pg-title display rv-up"><span>Staff directory</span></h1>
+<p class="pg-lede rv" style="--d: 1">Find the right person in Ashcombe Athletics administration, communications, compliance, sports medicine and more.</p>
+</div>
+</section>
+<main class="pg">
+<div class="wrap">
+<div class="toolbar" style="justify-content: space-between">
+<label class="search-l"><span class="sr">Search staff</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" placeholder="Search by name or title" value="{{ q }}" onChange="{{ onQ }}"></label>
+<div class="chips" role="group" aria-label="Filter by department"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button></sc-for></div>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: var(--mute-d)" aria-live="polite">{{ countLabel }}</p>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<section class="dept-sec view-in">
+<h3>{{ g.name }} <span>{{ g.count }}</span></h3>
+<div class="staff-grid">
+<sc-for list="{{ g.people }}" as="p" hint-placeholder-count="3">
+<div class="box staff lift"><span class="avatar" style="width: 56px; height: 56px">{{ p.ini }}</span><div><b>{{ p.name }}</b><span class="staff-t">{{ p.title }}</span><div class="staff-links"><a href="#" class="tlink">Email</a><a href="#" class="tlink">{{ p.phone }}</a></div></div></div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div class="box empty" style="margin-top: 32px">No staff match “{{ q }}”. Try a different name or department.</div></sc-if>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { q: '', dept: 'all' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var D = [
+      ['admin', 'Administration', [['Laura Bennett', 'Director of Athletics'], ['Marcus Hale', 'Deputy Athletics Director & COO'], ['Priya Natarajan', 'Senior Associate AD & Senior Woman Administrator'], ['Tom Gallagher', 'Associate AD, Facilities & Operations']]],
+      ['comms', 'Communications', [['Jamie Ortega', 'Director of Athletics Communications'], ['Sofia Reyes', "Assistant Director — Men's Basketball, Volleyball"], ['Ben Carter', 'Digital Media Coordinator, Ravens TV']]],
+      ['compliance', 'Compliance', [['Rachel Kim', 'Director of Compliance'], ['Omar Haddad', 'Compliance Coordinator']]],
+      ['med', 'Sports Medicine', [['Dr. Elena Vasquez', 'Head Team Physician'], ['Kyle Morgan', 'Director of Sports Medicine'], ['Aisha Brooks', 'Assistant Athletic Trainer — Basketball']]],
+      ['tickets', 'Ticketing & Fan Experience', [['Nick Romero', 'Director of Ticket Operations'], ['Hannah Lee', 'Fan Experience Manager']]],
+      ['sas', 'Student-Athlete Services', [['Grace Thompson', 'Director of Academic Services'], ['David Osei', 'Life Skills & Career Coordinator']]]
+    ];
+    var q = (s.q || '').toLowerCase().trim();
+    var n = 140;
+    var total = 0;
+    var groups = D.filter(function (d) { return s.dept === 'all' || d[0] === s.dept; }).map(function (d) {
+      var people = d[2].map(function (p) {
+        n += 1;
+        var ini = p[0].replace('Dr. ', '').split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2);
+        return { name: p[0], title: p[1], ini: ini, phone: '555-0' + n };
+      }).filter(function (p) { return !q || (p.name + ' ' + p.title).toLowerCase().indexOf(q) !== -1; });
+      total += people.length;
+      return { name: d[1], count: people.length + (people.length === 1 ? ' person' : ' people'), people: people };
+    }).filter(function (g) { return g.people.length; });
+    var depts = [['all', 'All'], ['admin', 'Administration'], ['comms', 'Communications'], ['compliance', 'Compliance'], ['med', 'Sports Medicine'], ['tickets', 'Ticketing'], ['sas', 'Student-Athlete Services']];
+    return {
+      setRoot: this.setRoot,
+      q: s.q,
+      onQ: function (e) { self.setState({ q: e.target.value }); },
+      filters: depts.map(function (x) { return { label: x[1], on: s.dept === x[0], cls: s.dept === x[0] ? 'chip-btn is-on' : 'chip-btn', pick: function () { self.setState({ dept: x[0] }); } }; }),
+      groups: groups, none: total === 0,
+      countLabel: total + (total === 1 ? ' staff member' : ' staff members')
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

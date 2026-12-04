@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashcombe Athletics — Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+
+<div class="{{ rootCls }}" style="{{ accentStyle }}" data-theme="{{ theme }}" id="top" ref="{{ setRoot }}">
+<div class="progress" aria-hidden="true"></div>
+
+<div class="site-head"><dc-import name="SiteHeader" hint-size="100%,112px"></dc-import></div>
+
+<section class="hero" aria-roledescription="carousel" aria-label="Featured stories">
+<div class="hero-orbs" style="--s: {{ slide }}" aria-hidden="true"><div class="orbs"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span><span class="orb soft c o-3"></span></div></div>
+
+<article class="slide {{ s0 }}" aria-hidden="{{ h0 }}" aria-roledescription="slide" aria-label="1 of 3">
+<div class="slide-photo" style="--fx: 50%; --fy: 50%"><img class="photo" src="/_blob/ec79bace14b9baf6a8e5d9bcf1a1279d" alt="Empty red running track lanes" loading="eager" onError="{{ imgErr }}"></div>
+<div class="slide-scrim" aria-hidden="true"></div>
+<div class="slide-copy"><div class="wrap">
+<span class="kicker">Track &amp; Field · Conference Championships</span>
+<h2 class="headline display">
+<span class="lmask"><span class="w" style="--i: 0">Three</span> <span class="w" style="--i: 1">straight.</span></span>
+<span class="lmask"><span class="w" style="--i: 2">One</span> <span class="w sweep" style="--i: 3">final lap.</span></span>
+</h2>
+<p class="sub">The Ravens swept both relays on the last day to lock up a third consecutive conference title.</p>
+<div class="hero-cta">
+<a href="#news" class="btn-solid">Read the recap <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#gallery" class="btn-ghost"><span class="roll"><span>See the photos</span><span aria-hidden="true">See the photos</span></span></a>
+</div>
+</div></div>
+</article>
+
+<article class="slide {{ s1 }}" aria-hidden="{{ h1 }}" aria-roledescription="slide" aria-label="2 of 3">
+<div class="slide-photo" style="--fx: 62%; --fy: 70%"><img class="photo" src="/_blob/931d7e20b440917cbd82420657621028" alt="Ravens players huddle during a timeout in front of a packed crowd" loading="lazy" onError="{{ imgErr }}"></div>
+<div class="slide-scrim" aria-hidden="true"></div>
+<div class="slide-copy"><div class="wrap">
+<span class="kicker">Men's Basketball · Home Opener</span>
+<h2 class="headline display">
+<span class="lmask"><span class="w" style="--i: 0">Pack</span> <span class="w" style="--i: 1">the</span></span>
+<span class="lmask"><span class="w sweep" style="--i: 2">Ravens' Nest.</span></span>
+</h2>
+<p class="sub">Tip-off is Friday at Harmon Fieldhouse. Students get in free with a campus ID.</p>
+<div class="hero-cta">
+<a href="#tickets" class="btn-solid">Get tickets <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="btn-ghost"><span class="roll"><span>Gameday guide</span><span aria-hidden="true">Gameday guide</span></span></a>
+</div>
+</div></div>
+</article>
+
+<article class="slide {{ s2 }}" aria-hidden="{{ h2 }}" aria-roledescription="slide" aria-label="3 of 3">
+<div class="slide-photo" style="--fx: 62%; --fy: 35%"><img class="photo" src="/_blob/ddbb5c6197900cd05d6fae7b71f3503e" alt="A goalkeeper dives to make a save" loading="lazy" onError="{{ imgErr }}"></div>
+<div class="slide-scrim" aria-hidden="true"></div>
+<div class="slide-copy"><div class="wrap">
+<span class="kicker">Women's Soccer · NCAA Tournament</span>
+<h2 class="headline display">
+<span class="lmask"><span class="w" style="--i: 0">Onward</span> <span class="w" style="--i: 1">to</span></span>
+<span class="lmask"><span class="w" style="--i: 2">the</span> <span class="w sweep" style="--i: 3">Sweet 16.</span></span>
+</h2>
+<p class="sub">An overtime winner sends the Ravens to the third round for the first time in program history.</p>
+<div class="hero-cta">
+<a href="#" class="btn-solid">Watch highlights <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="btn-ghost"><span class="roll"><span>Bracket</span><span aria-hidden="true">Bracket</span></span></a>
+</div>
+</div></div>
+</article>
+
+<div class="hero-ctrl"><div class="wrap ctrl-in">
+<div class="hdots">
+<button class="hdot {{ d0 }}" onClick="{{ go0 }}" aria-label="Show slide 1: Track and Field" aria-current="{{ c0 }}"><span class="hdot-label">Track &amp; Field</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+<button class="hdot {{ d1 }}" onClick="{{ go1 }}" aria-label="Show slide 2: Men's Basketball" aria-current="{{ c1 }}"><span class="hdot-label">Basketball</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+<button class="hdot {{ d2 }}" onClick="{{ go2 }}" aria-label="Show slide 3: Women's Soccer" aria-current="{{ c2 }}"><span class="hdot-label">Women's Soccer</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+</div>
+<div class="count" aria-hidden="true">
+<span class="count-roll"><span class="count-strip" style="--s: {{ slide }}"><span>01</span><span>02</span><span>03</span></span></span>
+<span class="count-of">/ 03</span>
+</div>
+<div class="arrows">
+<button class="arrow-btn prev" onClick="{{ prev }}" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button class="arrow-btn next" onClick="{{ next }}" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div></div>
+</section>
+
+<section class="scores dark" id="scores" aria-labelledby="scores-title">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap">
+<div class="sec-head" data-io="">
+<div>
+<span class="eyebrow">Scoreboard</span>
+<h2 class="sec-title display rv-up" id="scores-title"><span>This week in Ravens</span></h2>
+</div>
+<div class="tabs" role="group" aria-label="Filter by sport" style="--idx: {{ tabIdx }}">
+<span class="tab-ind" aria-hidden="true"></span>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button>
+</sc-for>
+</div>
+</div>
+<div class="games" data-io="">
+<sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+<article class="game rv" style="--d: {{ g.d }}" onMouseMove="{{ spot }}">
+<div class="g-top"><span>{{ g.sport }}</span><span class="{{ g.statusCls }}"><span class="pulse"></span>{{ g.status }}</span></div>
+<sc-if value="{{ g.hasScore }}" hint-placeholder-val="{{ true }}">
+<div class="{{ g.awayCls }}"><span class="tcrest" style="background: {{ g.awayColor }}; color: {{ g.awayInk }}">{{ g.awayAbbr }}</span><span class="tname">{{ g.away }}</span><span class="score" style="--to: {{ g.awayScore }}"><span class="sr">{{ g.awayScore }}</span></span></div>
+<div class="{{ g.homeCls }}"><span class="tcrest" style="background: {{ g.homeColor }}; color: {{ g.homeInk }}">{{ g.homeAbbr }}</span><span class="tname">{{ g.home }}</span><span class="score" style="--to: {{ g.homeScore }}"><span class="sr">{{ g.homeScore }}</span></span></div>
+</sc-if>
+<sc-if value="{{ g.upcoming }}" hint-placeholder-val="{{ false }}">
+<div class="team"><span class="tcrest" style="background: {{ g.awayColor }}; color: {{ g.awayInk }}">{{ g.awayAbbr }}</span><span class="tname">{{ g.away }}</span><span></span></div>
+<div class="when"><span class="when-d">{{ g.when }}</span><span class="when-t">{{ g.time }}</span></div>
+</sc-if>
+<div class="g-meta"><span>{{ g.meta }}</span><a href="Game.dc.html">{{ g.link }}</a></div>
+</article>
+</sc-for>
+</div>
+<div class="scores-foot"><a href="Schedule.dc.html" class="more" style="color: #F3EFE6">Full schedule &amp; results <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</div>
+</section>
+
+<section class="stats" aria-label="Program at a glance">
+<div class="wrap stats-grid" data-io="">
+<div class="stat rv" style="--d: 0"><div class="stat-num"><span class="n" style="--to: 18; min-width: 2ch"><span class="sr">18</span></span></div><div class="stat-label">Varsity sports</div></div>
+<div class="stat rv" style="--d: 1"><div class="stat-num"><span class="n" style="--to: 430; min-width: 3ch"><span class="sr">430</span></span><span class="suf">+</span></div><div class="stat-label">Student-athletes</div></div>
+<div class="stat rv" style="--d: 2"><div class="stat-num"><span class="n" style="--to: 27; min-width: 2ch"><span class="sr">27</span></span></div><div class="stat-label">Conference championships</div></div>
+<div class="stat rv" style="--d: 3"><div class="stat-num"><span class="n" style="--to: 12; min-width: 2ch"><span class="sr">12</span></span></div><div class="stat-label">NCAA tournament trips since 2015</div></div>
+</div>
+</section>
+
+<section class="aotw dark" id="athletes" aria-labelledby="aotw-title">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap">
+<div class="sec-head" data-io="">
+<div>
+<span class="eyebrow">Weekly honors</span>
+<h2 class="sec-title display rv-up" id="aotw-title"><span>Athletes of the Week</span></h2>
+</div>
+<div class="head-side">
+<span class="week"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Week of Nov 23–29</span>
+<a href="#" class="more" style="color: #F3EFE6">Past honorees <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<div class="a-grid" data-io="">
+<a href="#" class="a-card rv" style="--d: 0">
+<div class="a-photo"><div class="art-p p-pitch"></div><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg><span class="jersey" aria-hidden="true">1</span><span class="chip">Women's Soccer</span></div>
+<div class="a-body">
+<h3 class="a-name display rv-up"><span><span class="a-first">Maya</span>Okafor</span></h3>
+<div class="a-meta"><span>Goalkeeper</span><i></i><span>Fr.</span><i></i><span>Columbus, Ohio</span></div>
+<div class="a-stats"><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 9; min-width: 1ch"><span class="sr">9</span></span></span><span class="a-stat-l">Saves</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 90; min-width: 2ch"><span class="sr">90</span></span><span class="suf">%</span></span><span class="a-stat-l">Save pct.</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 110; min-width: 3ch"><span class="sr">110</span></span></span><span class="a-stat-l">Minutes</span></div></div>
+<p class="a-blurb">Nine saves, including a diving stop in the 104th minute, as the Ravens beat Merrow 2–1 in overtime.</p>
+<div class="a-foot"><span>Full profile <small>· vs. Merrow</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</div>
+</a>
+<a href="#" class="a-card rv" style="--d: 1">
+<div class="a-photo"><div class="art-p p-field"></div><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg><span class="jersey" aria-hidden="true">22</span><span class="chip">Football</span></div>
+<div class="a-body">
+<h3 class="a-name display rv-up"><span><span class="a-first">Jalen</span>Brooks</span></h3>
+<div class="a-meta"><span>Running back</span><i></i><span>Jr.</span><i></i><span>Tulsa, Okla.</span></div>
+<div class="a-stats"><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 184; min-width: 3ch"><span class="sr">184</span></span></span><span class="a-stat-l">Rush yds</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 3; min-width: 1ch"><span class="sr">3</span></span></span><span class="a-stat-l">Touchdowns</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 27; min-width: 2ch"><span class="sr">27</span></span></span><span class="a-stat-l">Carries</span></div></div>
+<p class="a-blurb">A career-high 184 yards and three scores in the 31–24 conference semifinal win over Halston State.</p>
+<div class="a-foot"><span>Full profile <small>· vs. Halston State</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</div>
+</a>
+<a href="#" class="a-card rv" style="--d: 2">
+<div class="a-photo"><div class="art-p p-track"></div><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg><span class="jersey" aria-hidden="true">7</span><span class="chip">Track &amp; Field</span></div>
+<div class="a-body">
+<h3 class="a-name display rv-up"><span><span class="a-first">Priya</span>Raman</span></h3>
+<div class="a-meta"><span>Sprints</span><i></i><span>Sr.</span><i></i><span>Edison, N.J.</span></div>
+<div class="a-stats"><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 3; min-width: 1ch"><span class="sr">3</span></span></span><span class="a-stat-l">Golds</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 26; min-width: 2ch"><span class="sr">26</span></span></span><span class="a-stat-l">Team pts</span></div><div class="a-stat"><span class="a-stat-n"><span class="n" style="--to: 1; min-width: 1ch"><span class="sr">1</span></span></span><span class="a-stat-l">Meet record</span></div></div>
+<p class="a-blurb">Won the open 400m and anchored both winning relays to clinch a third straight conference title.</p>
+<div class="a-foot"><span>Full profile <small>· Conf. Championships</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="px" id="spotlight" data-io="" aria-roledescription="carousel" aria-label="Spotlight">
+<div class="px-layer" aria-hidden="true">
+<div class="px-art {{ pf0 }}"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Players gather courtside inside a packed arena" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Players gather courtside inside a packed arena</small></span></div>
+<div class="px-art {{ pf1 }}"><div class="art-p p-track"></div><img class="photo" src="/_blob/a349786f863b4684a45356df58417217" alt="Hurdles set out on an indoor track" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Hurdles set out on an indoor track</small></span></div>
+<div class="px-art {{ pf2 }}"><div class="art-p p-lights"></div><img class="photo" src="/_blob/2ca5294d7f3ea8d01a5099a01725375e" alt="A stadium under the lights at night" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>A stadium under the lights at night</small></span></div>
+</div>
+<div class="px-shade" aria-hidden="true"></div>
+<div class="px-words" aria-hidden="true"><span class="px-word {{ pf0 }}">Fieldhouse</span><span class="px-word {{ pf1 }}">Indoor 27</span><span class="px-word {{ pf2 }}">Hall of Fame</span></div>
+<div class="wrap px-in">
+<div class="pf-stack">
+<div class="pf {{ pf0 }}" aria-hidden="{{ pfh0 }}">
+<span class="eyebrow">Facility spotlight</span>
+<h2 class="px-title display"><span class="pf-line"><span style="--i: 0">Harmon Fieldhouse,</span></span><span class="pf-line"><span class="sweep" style="--i: 1">reimagined.</span></span></h2>
+<p class="pf-sub">New courtside seating, a center-hung videoboard and a student section that wraps the baseline. It reopens for Friday's home opener.</p>
+<div class="hero-cta"><a href="#" class="btn-solid">Take the virtual tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="#" class="btn-ghost"><span class="roll"><span>Plan your visit</span><span aria-hidden="true">Plan your visit</span></span></a></div>
+</div>
+<div class="pf {{ pf1 }}" aria-hidden="{{ pfh1 }}">
+<span class="eyebrow">Coming to Ashcombe</span>
+<h2 class="px-title display"><span class="pf-line"><span style="--i: 0">Conference Indoor</span></span><span class="pf-line"><span class="sweep" style="--i: 1">Championships.</span></span></h2>
+<div class="pf-count"><span class="n" style="--to: {{ daysTo }}; min-width: 3ch"><span class="sr">{{ daysTo }}</span></span><span class="l">Days to go</span></div>
+<p class="pf-sub">Feb 26–28, 2027 at the Ravens Indoor Track Center. All-session passes go on sale Dec 15.</p>
+<div class="hero-cta"><a href="#" class="btn-solid">Get all-session passes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="#" class="btn-ghost"><span class="roll"><span>Event info</span><span aria-hidden="true">Event info</span></span></a></div>
+</div>
+<div class="pf {{ pf2 }}" aria-hidden="{{ pfh2 }}">
+<span class="eyebrow">Ravens Hall of Fame</span>
+<h2 class="px-title display"><span class="pf-line"><span style="--i: 0">Meet the</span></span><span class="pf-line"><span class="sweep" style="--i: 1">Class of 2027.</span></span></h2>
+<p class="pf-sub">Seven Ravens greats, from a three-time All-American sprinter to the 1998 title-winning coach, will be inducted on January 23.</p>
+<div class="hero-cta"><a href="#" class="btn-solid">Meet the class <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="#" class="btn-ghost"><span class="roll"><span>Induction tickets</span><span aria-hidden="true">Induction tickets</span></span></a></div>
+</div>
+</div>
+</div>
+<div class="px-ctrl"><div class="wrap px-ctrl-in">
+<span class="px-num" aria-live="polite"><b>{{ pfNum }}</b> / 03</span>
+<button class="shuffle" onClick="{{ nextFeature }}">Show another <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"></path></svg></button>
+</div></div>
+</section>
+
+<section class="news" id="news" aria-labelledby="news-title">
+<div class="wrap">
+<div class="sec-head" data-io="">
+<div>
+<span class="eyebrow">Latest news</span>
+<h2 class="sec-title display rv-up" id="news-title"><span>From the sidelines</span></h2>
+</div>
+<a href="News.dc.html" class="more">All stories <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="news-grid" data-io="">
+<a href="Article.dc.html" class="card feat rv" style="--d: 0">
+<div class="thumb"><div class="art-p p-track"></div><img class="photo" src="/_blob/9ef4396cb91052da4b354d59154b11f8" alt="Empty red running track lanes" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Empty red running track lanes</small></span><span class="chip">Track &amp; Field</span></div>
+<h3 class="c-title"><span class="u">Ravens sweep the relays to clinch a third straight conference crown</span></h3>
+<div class="c-meta"><span>Nov 28, 2026</span><i></i><span>4 min read</span></div>
+<p class="c-dek">A season-best 4x400 on the final afternoon turned a two-point deficit into the program's most decisive title win in a decade.</p>
+<span class="read">Read story <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<div class="side">
+<a href="Article.dc.html" class="card row rv" style="--d: 1">
+<div class="thumb"><div class="art-p p-pitch"></div><img class="photo" src="/_blob/41bcc624812172498f152a9435b299e7" alt="A goalkeeper dives to make a save" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>A goalkeeper dives to make a save</small></span></div>
+<div><div class="c-meta"><span>Women's Soccer</span><i></i><span>Nov 26</span></div><h3 class="c-title"><span class="u">Freshman keeper named Conference Defensive Player of the Week</span></h3></div>
+</a>
+<a href="Article.dc.html" class="card row rv" style="--d: 2">
+<div class="thumb"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Players huddle during a timeout at the fieldhouse" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Players huddle during a timeout at the fieldhouse</small></span></div>
+<div><div class="c-meta"><span>Facilities</span><i></i><span>Nov 24</span></div><h3 class="c-title"><span class="u">Harmon Fieldhouse renovation enters its final phase</span></h3></div>
+</a>
+<a href="Article.dc.html" class="card row rv" style="--d: 3">
+<div class="thumb"><div class="art-p p-pool"></div><img class="photo" src="/_blob/b6f594b9356c867ab2b6392b46f48b85" alt="Swimmers on the starting blocks" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Swimmers on the starting blocks</small></span></div>
+<div><div class="c-meta"><span>Swimming &amp; Diving</span><i></i><span>Nov 22</span></div><h3 class="c-title"><span class="u">Swim &amp; Dive opens the season with a double-dual win</span></h3></div>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gallery dark" id="gallery" aria-labelledby="gallery-title">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span><span class="orb soft c o-3"></span></div>
+<div class="wrap">
+<div class="sec-head" data-io="">
+<div>
+<span class="eyebrow">Gallery</span>
+<h2 class="sec-title display rv-up" id="gallery-title"><span>Under the lights</span></h2>
+</div>
+<a href="#" class="more" style="color: #F3EFE6">All photo galleries <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="g-grid" data-io="">
+<a href="#" class="tile rv t-big" style="--d: 0"><div class="art-p p-lights"></div><img class="photo" src="/_blob/2ca5294d7f3ea8d01a5099a01725375e" alt="Stadium lights on Senior Night" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Stadium lights on Senior Night</small></span><span class="cap"><span class="cap-t">Senior Night</span><span class="cap-d">Football honors 24 seniors before the regular-season finale.</span></span></a>
+<a href="#" class="tile rv" style="--d: 1"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Team huddle in front of a packed crowd" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Team huddle in front of a packed crowd</small></span><span class="cap"><span class="cap-t">Midnight Madness</span><span class="cap-d">First practice, packed student section.</span></span></a>
+<a href="#" class="tile rv t-tall" style="--d: 2"><div class="art-p p-track"></div><img class="photo" src="/_blob/386bc19118669d127a51fd8094c6136e" alt="Swimmers launch a backstroke start" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Swimmers launch a backstroke start</small></span><span class="cap"><span class="cap-t">Backstroke start</span><span class="cap-d">Swim &amp; Dive opens the season at Linden Aquatic Center.</span></span></a>
+<a href="#" class="tile rv" style="--d: 3"><div class="art-p p-pool"></div><img class="photo" src="/_blob/b6f594b9356c867ab2b6392b46f48b85" alt="Swimmers ready on the blocks" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Swimmers ready on the blocks</small></span><span class="cap"><span class="cap-t">Off the blocks</span><span class="cap-d">Freestyle heats, double-dual opener.</span></span></a>
+<a href="#" class="tile rv t-wide" style="--d: 4"><div class="art-p p-pitch"></div><img class="photo" src="/_blob/41bcc624812172498f152a9435b299e7" alt="Goalkeeper diving save" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Goalkeeper diving save</small></span><span class="cap"><span class="cap-t">Golden goal</span><span class="cap-d">The overtime winner, from the north end.</span></span></a>
+<a href="#" class="tile rv" style="--d: 5"><div class="art-p p-crowd"></div><img class="photo" src="/_blob/ab38f0f4acba85b1a6b026cc0ba5eeaa" alt="Fans celebrating in the stands" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Fans celebrating in the stands</small></span><span class="cap"><span class="cap-t">The Nest</span><span class="cap-d">Student section at the home opener.</span></span></a>
+<a href="#" class="tile rv" style="--d: 6"><div class="art-p p-field"></div><img class="photo" src="./photos/missing-photo.jpg" alt="Goal-line stand, fourth quarter" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Goal-line stand, fourth quarter</small></span><span class="cap"><span class="cap-t">Goal-line stand</span><span class="cap-d">Fourth and one, fourth quarter.</span></span></a>
+</div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true">
+<div class="mq-row a"><span>Defend the Nest</span><span class="gem"></span><span>Ravens Rise</span><span class="gem"></span><span>Defend the Nest</span><span class="gem"></span><span>Ravens Rise</span><span class="gem"></span><span>Defend the Nest</span><span class="gem"></span><span>Ravens Rise</span><span class="gem"></span><span>Defend the Nest</span><span class="gem"></span><span>Ravens Rise</span><span class="gem"></span></div>
+<div class="mq-row b out"><span>Ashcombe Athletics</span><span class="gem"></span><span>Est. 1891</span><span class="gem"></span><span>Ashcombe Athletics</span><span class="gem"></span><span>Est. 1891</span><span class="gem"></span><span>Ashcombe Athletics</span><span class="gem"></span><span>Est. 1891</span><span class="gem"></span><span>Ashcombe Athletics</span><span class="gem"></span><span>Est. 1891</span><span class="gem"></span></div>
+</div>
+
+<section class="cta" id="tickets" aria-labelledby="cta-title">
+<div class="wrap">
+<div class="cta-box" data-io="">
+<div class="orbs" aria-hidden="true"><span class="orb a o-1"></span><span class="orb b o-2"></span></div>
+<div class="rv">
+<span class="cta-eyebrow">Season tickets · 2026–27</span>
+<h2 class="cta-title display" id="cta-title">Your seat for every <span class="rot"><span style="--i: 0">kickoff.</span><span style="--i: 1" aria-hidden="true">tip-off.</span><span style="--i: 2" aria-hidden="true">rivalry.</span></span></h2>
+</div>
+<div class="cta-side rv" style="--d: 2">
+<p class="cta-note">Lock in the same seats all season, plus early access to postseason tickets. Packages from [PRICE].</p>
+<a href="#" class="btn-glow">Get season tickets <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="link-ink">Single-game tickets</a>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"accent":{"editor":"color","default":"#FF5A1F","options":["#FF5A1F","#2563EB","#16A34A","#E11D48"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, filter: 'all', menu: false, feature: Math.floor(Math.random() * 3) };
+    var self = this;
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+    // Spotlight: batch pointer moves into one style write per frame.
+    this.spot = function (e) {
+      var el = e.currentTarget;
+      var x = e.clientX, y = e.clientY;
+      if (self.raf) cancelAnimationFrame(self.raf);
+      self.raf = requestAnimationFrame(function () {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (x - r.left) + 'px');
+        el.style.setProperty('--my', (y - r.top) + 'px');
+      });
+    };
+  }
+  componentDidMount() {
+    var root = this.root;
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Parallax fallback for browsers without scroll-driven animations (e.g. Firefox).
+    var sda = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+    if (!sda && !reduce) this.setupParallax(root);
+    // Start the hero only once the display font is in, so the headline never re-flows mid-animation.
+    var fontsDone = false;
+    var markFonts = function () { if (!fontsDone) { fontsDone = true; root.setAttribute('data-fonts', ''); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markFonts);
+    this.fontTimer = setTimeout(markFonts, 1200);
+    // Reveal each block once as it scrolls into view.
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  setupParallax(root) {
+    var sec = root.querySelector('.px');
+    if (!sec) return;
+    var layer = sec.querySelector('.px-layer');
+    var words = sec.querySelector('.px-words');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      if (root.classList.contains('motion-off')) { layer.style.transform = ''; words.style.transform = ''; return; }
+      var r = sec.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      if (r.bottom < 0 || r.top > vh) return;
+      var t = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+      layer.style.transform = 'translate3d(0,' + ((t * 2 - 1) * 12).toFixed(2) + '%,0)';
+      words.style.transform = 'translate3d(' + ((1 - t * 2) * 6).toFixed(2) + '%,0,0)';
+    };
+    this.onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    update();
+  }
+  componentWillUnmount() {
+    if (this.onScroll) { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); }
+    if (this.io) this.io.disconnect();
+    if (this.raf) cancelAnimationFrame(this.raf);
+    clearTimeout(this.fontTimer);
+  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state.slide;
+    var n = 3;
+    var go = function (i) { return function () { self.setState({ slide: ((i % n) + n) % n }); }; };
+    var accent = this.props.accent ?? '#FF5A1F';
+    var motion = this.props.motion ?? true;
+
+    var ticker = [
+      { tag: 'Final', text: 'Football — Ashcombe 31, Halston State 24' },
+      { tag: 'Live', text: "Men's Basketball — Ashcombe 58, Brookline Tech 52" },
+      { tag: 'Final/OT', text: "Women's Soccer — Ashcombe 2, Merrow 1" },
+      { tag: 'Sat 2:00 PM', text: "Women's Basketball vs. Calder" },
+      { tag: 'Final', text: 'Volleyball — Ashcombe 3, Dunmore 1' },
+      { tag: 'Final', text: 'Swim & Dive — Ashcombe 162, Pellham 138' }
+    ];
+
+    var ash = { abbr: 'ASH', color: 'var(--accent)', ink: '#0D1117' };
+    var all = [
+      { cat: 'fb', sport: 'Football', status: 'Final', live: false, hasScore: true,
+        away: 'Halston State', awayAbbr: 'HSU', awayColor: '#2563EB', awayInk: '#FFFFFF', awayScore: 24,
+        home: 'Ashcombe', homeAbbr: ash.abbr, homeColor: ash.color, homeInk: ash.ink, homeScore: 31,
+        meta: 'Conf. semifinal · Nov 28', link: 'Recap' },
+      { cat: 'bb', sport: "Men's Basketball", status: 'Live · 2H 12:41', live: true, hasScore: true,
+        away: 'Brookline Tech', awayAbbr: 'BRK', awayColor: '#7C3AED', awayInk: '#FFFFFF', awayScore: 52,
+        home: 'Ashcombe', homeAbbr: ash.abbr, homeColor: ash.color, homeInk: ash.ink, homeScore: 58,
+        meta: 'Harmon Fieldhouse', link: 'Watch' },
+      { cat: 'sc', sport: "Women's Soccer", status: 'Final / OT', live: false, hasScore: true,
+        away: 'Ashcombe', awayAbbr: ash.abbr, awayColor: ash.color, awayInk: ash.ink, awayScore: 2,
+        home: 'Merrow College', homeAbbr: 'MER', homeColor: '#0F766E', homeInk: '#FFFFFF', homeScore: 1,
+        meta: 'NCAA 2nd round · Nov 27', link: 'Highlights' },
+      { cat: 'bb', sport: "Women's Basketball", status: 'Upcoming', live: false, hasScore: false,
+        away: 'vs. Calder University', awayAbbr: 'CAL', awayColor: '#B45309', awayInk: '#FFFFFF',
+        when: 'Sat · Dec 5', time: '2:00 PM · Harmon Fieldhouse',
+        meta: 'Home game', link: 'Tickets' }
+    ];
+
+    var filters = [
+      { id: 'all', label: 'All' },
+      { id: 'fb', label: 'Football' },
+      { id: 'bb', label: 'Basketball' },
+      { id: 'sc', label: 'Soccer' }
+    ];
+    var f = this.state.filter;
+    var tabIdx = 0;
+    filters.forEach(function (x, i) { if (x.id === f) tabIdx = i; });
+
+    var games = all
+      .filter(function (g) { return f === 'all' || g.cat === f; })
+      .map(function (g, i) {
+        var aw = g.hasScore && g.awayScore > g.homeScore;
+        var hw = g.hasScore && g.homeScore > g.awayScore;
+        return Object.assign({}, g, {
+          d: i,
+          upcoming: !g.hasScore,
+          statusCls: g.live ? 'status live' : 'status',
+          awayCls: aw ? 'team win' : 'team',
+          homeCls: hw ? 'team win' : 'team'
+        });
+      });
+
+    return {
+      setRoot: this.setRoot,
+      imgErr: this.imgErr,
+      pf0: this.state.feature === 0 ? 'is-active' : '', pf1: this.state.feature === 1 ? 'is-active' : '', pf2: this.state.feature === 2 ? 'is-active' : '',
+      pfh0: this.state.feature !== 0, pfh1: this.state.feature !== 1, pfh2: this.state.feature !== 2,
+      pfNum: '0' + (this.state.feature + 1),
+      nextFeature: function () { self.setState({ feature: (self.state.feature + 1) % 3 }); },
+      daysTo: Math.max(0, Math.ceil((Date.UTC(2027, 1, 26) - Date.now()) / 86400000)),
+      rootCls: motion ? 'ath' : 'ath motion-off',
+      accent: accent,
+      accentStyle: this.props.accent ? '--accent: ' + this.props.accent : '',
+      theme: this.props.theme ?? 'stadium',
+      ticker: ticker,
+      slide: s,
+      s0: s === 0 ? 'is-active' : '', s1: s === 1 ? 'is-active' : '', s2: s === 2 ? 'is-active' : '',
+      h0: s !== 0, h1: s !== 1, h2: s !== 2,
+      d0: s === 0 ? 'is-active' : '', d1: s === 1 ? 'is-active' : '', d2: s === 2 ? 'is-active' : '',
+      c0: s === 0 ? 'true' : 'false', c1: s === 1 ? 'true' : 'false', c2: s === 2 ? 'true' : 'false',
+      go0: go(0), go1: go(1), go2: go(2),
+      prev: go(s - 1), next: go(s + 1),
+      filters: filters.map(function (x) {
+        return { label: x.label, on: x.id === f, cls: x.id === f ? 'tab is-on' : 'tab',
+          pick: function () { self.setState({ filter: x.id }); } };
+      }),
+      tabIdx: tabIdx,
+      games: games,
+      spot: this.spot,
+      menuOpen: this.state.menu,
+      menuCls: this.state.menu ? 'is-open' : '',
+      toggleMenu: function () { self.setState({ menu: !self.state.menu }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

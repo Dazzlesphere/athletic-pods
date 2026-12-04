@@ -1,0 +1,234 @@
+// Builds the static presentation site: 14 pages x 4 themes, server-rendered
+// HTML that becomes interactive in the browser.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { h } from 'preact';
+import { renderToString } from 'preact-render-to-string';
+import { compileFile } from './compile.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const SRC = path.join(ROOT, 'src/canvas');
+const PHOTOS = path.join(ROOT, 'src/photos');
+const OUT = path.join(ROOT, 'docs');
+const NM = path.join(ROOT, 'node_modules');
+const JS = path.join(OUT, 'assets/js/dc');
+
+export const THEMES = [
+  { id: 'stadium', name: 'Stadium', tag: 'Bold & dark', blurb: 'Night-game energy: deep ink, signal orange, condensed display type and slow gradient orbs.', fonts: 'Barlow Condensed · Inter', swatch: ['#0D1117', '#FF5A1F', '#F3EFE6'] },
+  { id: 'heritage', name: 'Heritage', tag: 'Classic collegiate', blurb: 'Navy and gold with slab serifs, pinstripes, double rules and squared corners.', fonts: 'Zilla Slab · Source Sans 3', swatch: ['#0F1C38', '#C9A44C', '#F5F0E3'] },
+  { id: 'electric', name: 'Electric Glass', tag: 'Modern & trendy', blurb: 'Aurora gradients, frosted glass cards, volt accents and angled sections.', fonts: 'Archivo · Manrope', swatch: ['#070B22', '#C6FF3D', '#3A63FF'] },
+  { id: 'linen', name: 'Linen', tag: 'Minimal & neutral', blurb: 'Quiet sand and charcoal, sentence-case type, tapered shadows and woven textures.', fonts: 'Inter Tight', swatch: ['#1F1E1B', '#D6CDBB', '#F2F0EB'] }
+];
+
+export const PAGES = [
+  { src: 'Main', file: 'index.html', label: 'Home', group: 'Department' },
+  { src: 'Sports', file: 'sports.html', label: 'All sports', group: 'Department' },
+  { src: 'News', file: 'news.html', label: 'News', group: 'Department' },
+  { src: 'Article', file: 'article.html', label: 'Article', group: 'Department' },
+  { src: 'Tickets', file: 'tickets.html', label: 'Tickets', group: 'Department' },
+  { src: 'Facilities', file: 'facilities.html', label: 'Facilities', group: 'Department' },
+  { src: 'Staff', file: 'staff.html', label: 'Staff directory', group: 'Department' },
+  { src: 'Sport', file: 'sport.html', label: 'Sport hub', group: "Men's Basketball" },
+  { src: 'Schedule', file: 'schedule.html', label: 'Schedule', group: "Men's Basketball" },
+  { src: 'Roster', file: 'roster.html', label: 'Roster', group: "Men's Basketball" },
+  { src: 'Player', file: 'player.html', label: 'Player bio', group: "Men's Basketball" },
+  { src: 'Stats', file: 'stats.html', label: 'Stats', group: "Men's Basketball" },
+  { src: 'Game', file: 'game.html', label: 'Box score', group: "Men's Basketball" },
+  { src: 'Coach', file: 'coach.html', label: 'Coach bio', group: "Men's Basketball" }
+];
+
+const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap';
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+function copy(from, to) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
+
+function shell({ theme, page, title, ssr }) {
+  const nav = { theme: theme.id, page: page.file, themes: THEMES.map(t => ({ id: t.id, name: t.name, color: t.swatch[1] })), pages: PAGES.map(p => ({ file: p.file, label: p.label, group: p.group })) };
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · ${esc(theme.name)} theme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${esc(FONTS)}">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/presenter.css">
+<style>body{margin:0}</style>
+<script type="importmap">{"imports":{"preact":"../assets/js/vendor/preact.mjs"}}</script>
+<link rel="modulepreload" href="../assets/js/dc/${page.src}.js">
+</head>
+<body data-theme-folder="${theme.id}">
+<div id="app">${ssr}</div>
+<script type="module">
+import { mount } from '../assets/js/dc/runtime.js';
+import Page from '../assets/js/dc/${page.src}.js';
+mount(Page, { theme: ${JSON.stringify(theme.id)} }, document.getElementById('app'));
+</script>
+<script id="presenter-data" type="application/json">${JSON.stringify(nav)}</script>
+<script src="../assets/presenter.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const REPO = 'https://github.com/Dazzlesphere/athletic-pods';
+
+function landing() {
+  const cards = THEMES.map((t, i) => `
+    <article class="card" style="--d:${i * 70}ms">
+      <a class="shot" href="${t.id}/index.html" aria-label="Open the ${esc(t.name)} home page">
+        <img src="assets/previews/${t.id}.jpg" alt="" width="1200" height="750" loading="${i < 2 ? 'eager' : 'lazy'}">
+      </a>
+      <div class="meta">
+        <div class="row"><h2>${esc(t.name)}</h2><span class="tag">${esc(t.tag)}</span></div>
+        <p>${esc(t.blurb)}</p>
+        <div class="row small"><span class="sw">${t.swatch.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>${esc(t.fonts)}</span></div>
+        <div class="links"><a class="go" href="${t.id}/index.html">Open home <span aria-hidden="true">→</span></a><a href="${t.id}/sport.html">Sport hub</a><a href="${t.id}/player.html">Player bio</a></div>
+      </div>
+    </article>`).join('');
+  let lastGroup = '';
+  const rows = PAGES.map(p => {
+    const head = p.group !== lastGroup ? `<tr class="grp"><th colspan="5" scope="colgroup">${esc(p.group)}</th></tr>` : '';
+    lastGroup = p.group;
+    return head + `<tr><th scope="row">${esc(p.label)}</th>${THEMES.map(t => `<td><a href="${t.id}/${p.file}">${esc(t.name)}</a></td>`).join('')}</tr>`;
+  }).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashcombe Athletics · Website mockups</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
+<style>
+:root{--bg:#F4F3EF;--card:#fff;--ink:#16171A;--text2:#5B5D63;--line:#E2E0D9;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{padding:64px 0 40px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+h1{font:700 clamp(36px,5vw,58px)/1.04 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;margin:14px 0 18px;max-width:14ch}
+.lede{max-width:62ch;color:var(--text2);font-size:16.5px;margin:0}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--text2)}
+.hint b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:72px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:rise .8s var(--ease) both;animation-delay:var(--d)}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#E9E7E0;border-bottom:1px solid var(--line)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .9s var(--ease)}
+.shot:hover img{transform:scale(1.025)}
+.meta{padding:22px 24px 24px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font:700 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.tag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--text2)}
+.meta p{margin:10px 0 14px;color:var(--text2)}
+.small{font-size:13px;color:var(--text2)}
+.sw{display:inline-flex}
+.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);margin-right:-5px}
+.sw i:last-child{margin-right:4px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--text2)}
+.links a:hover{color:var(--ink)}
+.links .go{color:var(--ink);font-weight:600}
+.links .go span{display:inline-block;transition:transform .3s var(--ease)}
+.links .go:hover span{transform:translateX(3px)}
+section.pages{padding:8px 0 72px}
+h3{font:700 26px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.015em;margin:0 0 6px}
+.sub{color:var(--text2);margin:0 0 22px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:11px 18px;border-top:1px solid var(--line)}
+tr:first-child th,tr:first-child td{border-top:0}
+tbody th{font-weight:500}
+.grp th{background:#FAF9F6;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);padding-top:9px;padding-bottom:9px}
+td a{color:var(--text2);text-decoration:none;border-bottom:1px solid transparent}
+td a:hover{color:var(--ink);border-color:currentColor}
+section.dev{padding:0 0 80px}
+.dev ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dev li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--text2);font-size:14px}
+.dev li b{display:block;color:var(--ink);margin-bottom:4px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.grid,.dev ul{grid-template-columns:1fr}header.top{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.shot img,.links .go span{transition:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="kicker">Ashcombe Ravens · Website mockups</div>
+  <h1>Four themes, one athletics site.</h1>
+  <p class="lede">The same content and the same ${PAGES.length} pages, from the home page to box scores and coach bios, styled four ways. Every link keeps you in the theme you are viewing.</p>
+  <div class="hint">Use the <b>bar at the bottom</b> of any page to switch theme on the same page.</div>
+</header>
+<main>
+  <div class="wrap grid">${cards}
+  </div>
+  <section class="pages wrap" aria-labelledby="pages-h">
+    <h3 id="pages-h">Every page, every theme</h3>
+    <p class="sub">The department pages, then a full set for one sport (Men's Basketball).</p>
+    <div class="tw"><table><tbody>${rows}</tbody></table></div>
+  </section>
+  <section class="dev wrap" aria-labelledby="dev-h">
+    <h3 id="dev-h">For developers</h3>
+    <p class="sub">Notes for turning the mockups into theme-builder components.</p>
+    <ul>
+      <li><b>Theme tokens</b>Each theme as JSON data, plus a Tailwind v4 bridge. <a href="${REPO}/tree/main/docs/theme">theme/</a></li>
+      <li><b>Stylesheet</b>One token-driven stylesheet shared by all four themes. <a href="assets/site.css">assets/site.css</a></li>
+      <li><b>Markup</b>Pages are server-rendered HTML, then made interactive in the browser. View the source of any page. <a href="${REPO}">Repository</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Mockups for review. Ashcombe University and all names, teams and results are fictional. Photos from Pexels.</footer>
+</body>
+</html>
+`;
+}
+
+export async function build() {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(JS, { recursive: true });
+
+  copy(path.join(SRC, 'site.css'), path.join(OUT, 'assets/site.css'));
+  copy(path.join(NM, 'preact/dist/preact.mjs'), path.join(OUT, 'assets/js/vendor/preact.mjs'));
+  copy(path.join(HERE, 'runtime.js'), path.join(JS, 'runtime.js'));
+  copy(path.join(HERE, 'presenter.js'), path.join(OUT, 'assets/presenter.js'));
+  copy(path.join(HERE, 'presenter.css'), path.join(OUT, 'assets/presenter.css'));
+  for (const f of fs.readdirSync(PHOTOS)) {
+    copy(path.join(PHOTOS, f), path.join(OUT, 'assets/photos', f));
+  }
+
+  const meta = {};
+  for (const n of ['SiteHeader', 'SiteFooter', 'SportNav', ...PAGES.map(p => p.src)]) {
+    meta[n] = compileFile(path.join(SRC, n + '.dc.html'), JS, '../assets/photos/');
+  }
+
+  let count = 0;
+  for (const page of PAGES) {
+    const mod = await import(pathToFileURL(path.join(JS, page.src + '.js')).href);
+    for (const theme of THEMES) {
+      const ssr = renderToString(h(mod.default, { theme: theme.id }));
+      const html = shell({ theme, page, title: meta[page.src].title, ssr });
+      const file = path.join(OUT, theme.id, page.file);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, html);
+      count++;
+    }
+  }
+  fs.cpSync(path.join(HERE, 'static'), OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'index.html'), landing());
+  fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+  return count;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const n = await build();
+  console.log('Built', n, 'pages into', path.relative(process.cwd(), OUT) || '.');
+}

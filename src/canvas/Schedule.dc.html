@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Men's Basketball schedule — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="sports" hint-size="100%,112px"></dc-import></div>
+<dc-import name="SportNav" active="schedule" hint-size="100%,360px"></dc-import>
+<main class="pg">
+<div class="wrap">
+<div class="h-row" data-io="">
+<div class="rv"><span class="eyebrow">2026–27 season</span><h2 class="h2">Schedule &amp; results</h2></div>
+<div class="toolbar rv" style="--d: 1">
+<label class="sr" for="season">Season</label><span class="sel"><select id="season"><option>2026–27</option><option>2025–26</option><option>2024–25</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+<div class="seg" role="group" aria-label="View">
+<button class="{{ vList }}" onClick="{{ setList }}" aria-pressed="{{ isList }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>List</button>
+<button class="{{ vCal }}" onClick="{{ setCal }}" aria-pressed="{{ isCal }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendar</button>
+</div>
+</div>
+</div>
+
+<div class="h-row" style="margin-bottom: 18px">
+<div class="chips" role="group" aria-label="Filter games">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button></sc-for>
+</div>
+<div class="legend" style="margin-top: 0"><span><b style="color: var(--l-ink)">6–1</b> overall</span><span>Home 3–0</span><span>Away 2–1</span><span>Neutral 1–0</span><span>Conf. 2–0</span></div>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div class="sch view-in" data-io="">
+<sc-for list="{{ months }}" as="mo" hint-placeholder-count="3">
+<h3 class="sch-month">{{ mo.name }}</h3>
+<sc-for list="{{ mo.games }}" as="g" hint-placeholder-count="5">
+<article class="{{ g.rowCls }}" style="--d: {{ g.i }}">
+<div class="gr-date"><b>{{ g.d }}</b><span>{{ g.dow }}</span></div>
+<span class="gr-crest" style="background: {{ g.col }}">{{ g.ab }}</span>
+<div class="gr-opp"><b>{{ g.vs }} {{ g.opp }}</b><span><span class="{{ g.haCls }}">{{ g.haLbl }}</span><sc-if value="{{ g.conf }}" hint-placeholder-val="{{ false }}"><span class="badge conf">Conf</span></sc-if>{{ g.venue }}</span></div>
+<div class="gr-res">
+<sc-if value="{{ g.played }}" hint-placeholder-val="{{ true }}"><b><span class="{{ g.resCls }}">{{ g.res }}</span> {{ g.score }}</b><small>Final</small></sc-if>
+<sc-if value="{{ g.upcoming }}" hint-placeholder-val="{{ false }}"><b>{{ g.time }}</b><small>{{ g.tv }}</small></sc-if>
+</div>
+<div class="gr-links">
+<sc-if value="{{ g.played }}" hint-placeholder-val="{{ true }}"><a href="Game.dc.html" class="tlink">Box score</a><a href="Article.dc.html" class="tlink">Recap</a><a href="#" class="tlink">Photos</a></sc-if>
+<sc-if value="{{ g.upcoming }}" hint-placeholder-val="{{ false }}"><a href="#" class="tlink">Tickets</a><a href="#" class="tlink">Preview</a><a href="#" class="tlink">Watch</a></sc-if>
+</div>
+</article>
+</sc-for>
+</sc-for>
+<sc-if value="{{ noGames }}" hint-placeholder-val="{{ false }}"><p class="box box-pad" style="margin: 0; color: var(--mute-d)">No games match this filter.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCal }}" hint-placeholder-val="{{ false }}">
+<div class="box cal view-in">
+<div class="box-h">
+<button onClick="{{ calPrev }}" aria-label="Previous month" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--l-line3); background: var(--l-card); color: var(--l-ink); display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<h3>{{ calTitle }}</h3>
+<button onClick="{{ calNext }}" aria-label="Next month" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--l-line3); background: var(--l-card); color: var(--l-ink); display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+<div class="cal-grid">
+<sc-for list="{{ dows }}" as="w" hint-placeholder-count="7"><div class="cal-dow">{{ w }}</div></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><div class="{{ c.cls }}"><span class="cal-n">{{ c.n }}</span><sc-for list="{{ c.evs }}" as="e" hint-placeholder-count="0"><a href="{{ e.href }}" class="{{ e.cls }}"><b>{{ e.t }}</b>{{ e.m }}</a></sc-for></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div class="legend">
+<span><span class="badge home">Home</span> Harmon Fieldhouse</span>
+<span><span class="badge away">Away</span></span>
+<span><span class="badge neutral">Neutral</span> Tournament site</span>
+<span><span class="badge conf">Conf</span> Conference game</span>
+<span style="margin-left: auto; gap: 12px"><a href="#" class="btn-line">Add to calendar</a><a href="#" class="btn-dark">Print schedule <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></span>
+</div>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { view: 'list', filter: 'all', cal: 1 };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var sched = [
+      { m: 'November', d: 'Nov 6', dow: 'Fri', opp: 'Wexford College', ab: 'WEX', col: '#475569', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', res: 'W', score: '88–61' },
+      { m: 'November', d: 'Nov 10', dow: 'Tue', opp: 'Dunmore', ab: 'DUN', col: '#9333EA', ha: 'away', conf: false, venue: 'Dunmore, Pa.', res: 'W', score: '74–70' },
+      { m: 'November', d: 'Nov 14', dow: 'Sat', opp: 'Ostrander', ab: 'OST', col: '#B91C1C', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', res: 'W', score: '79–58' },
+      { m: 'November', d: 'Nov 18', dow: 'Wed', opp: 'Calder University', ab: 'CAL', col: '#B45309', ha: 'away', conf: false, venue: 'Calder, Vt.', res: 'L', score: '66–71' },
+      { m: 'November', d: 'Nov 21', dow: 'Sat', opp: 'Merrow College', ab: 'MER', col: '#0F766E', ha: 'neutral', conf: false, venue: 'Lakeside Classic · Albany, N.Y.', res: 'W', score: '70–63' },
+      { m: 'November', d: 'Nov 25', dow: 'Wed', opp: 'Halston State', ab: 'HSU', col: '#2563EB', ha: 'away', conf: true, venue: 'Halston, Mass.', res: 'W', score: '77–72' },
+      { m: 'November', d: 'Nov 30', dow: 'Mon', opp: 'Brookline Tech', ab: 'BRK', col: '#7C3AED', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', res: 'W', score: '81–70' },
+      { m: 'December', d: 'Dec 9', dow: 'Wed', opp: 'Pellham', ab: 'PEL', col: '#0F766E', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', time: '7:00 PM', tv: 'Ravens TV' },
+      { m: 'December', d: 'Dec 12', dow: 'Sat', opp: 'Ridgeway', ab: 'RDG', col: '#1D4ED8', ha: 'away', conf: true, venue: 'Ridgeway, Conn.', time: '4:00 PM', tv: 'ESPN+' },
+      { m: 'December', d: 'Dec 19', dow: 'Sat', opp: 'Kessler', ab: 'KES', col: '#BE123C', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', time: '2:00 PM', tv: 'Ravens TV' },
+      { m: 'December', d: 'Dec 22', dow: 'Tue', opp: 'Whitcombe', ab: 'WHT', col: '#4D7C0F', ha: 'neutral', conf: false, venue: 'Holiday Showcase · Boston, Mass.', time: '6:30 PM', tv: 'NESN' },
+      { m: 'January', d: 'Jan 2', dow: 'Sat', opp: 'Marlowe State', ab: 'MAR', col: '#A16207', ha: 'away', conf: true, venue: 'Marlowe, N.H.', time: '1:00 PM', tv: 'ESPN+' },
+      { m: 'January', d: 'Jan 6', dow: 'Wed', opp: 'Dunmore', ab: 'DUN', col: '#9333EA', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', time: '7:00 PM', tv: 'Ravens TV' },
+      { m: 'January', d: 'Jan 9', dow: 'Sat', opp: 'Halston State', ab: 'HSU', col: '#2563EB', ha: 'home', conf: true, venue: 'Harmon Fieldhouse · Rivalry Night', time: '7:00 PM', tv: 'NESN' }
+    ];
+    var f = s.filter;
+    var hit = function (g) { return f === 'all' || (f === 'conf' ? g.conf : g.ha === f); };
+    var dec = function (g, i) {
+      return Object.assign({}, g, {
+        i: i,
+        rowCls: 'game-row rv',
+        vs: g.ha === 'away' ? 'at' : 'vs.',
+        haCls: 'badge ' + g.ha,
+        haLbl: g.ha === 'home' ? 'Home' : (g.ha === 'away' ? 'Away' : 'Neutral'),
+        played: !!g.res, upcoming: !g.res,
+        resCls: g.res === 'W' ? 'w-txt' : 'l-txt'
+      });
+    };
+    var names = [['November', 'November 2026'], ['December', 'December 2026'], ['January', 'January 2027']];
+    var months = names.map(function (nm) {
+      return { name: nm[1], games: sched.filter(function (g) { return g.m === nm[0] && hit(g); }).map(dec) };
+    }).filter(function (mo) { return mo.games.length; });
+    var filters = [['all', 'All games'], ['home', 'Home'], ['away', 'Away'], ['conf', 'Conference']].map(function (x) {
+      return { label: x[1], on: f === x[0], cls: f === x[0] ? 'chip-btn is-on' : 'chip-btn', pick: function () { self.setState({ filter: x[0] }); } };
+    });
+    // Calendar: Nov 2026 – Jan 2027
+    var cm = [[2026, 10, 'November 2026'], [2026, 11, 'December 2026'], [2027, 0, 'January 2027']][s.cal];
+    var mon = { Nov: 10, Dec: 11, Jan: 0 };
+    var first = new Date(cm[0], cm[1], 1).getDay();
+    var days = new Date(cm[0], cm[1] + 1, 0).getDate();
+    var prevDays = new Date(cm[0], cm[1], 0).getDate();
+    var now = new Date();
+    var cells = [];
+    for (var k = 0; k < first; k++) cells.push({ n: prevDays - first + 1 + k, cls: 'cal-day out', evs: [] });
+    for (var d = 1; d <= days; d++) {
+      var evs = sched.filter(function (g) { var p = g.d.split(' '); return mon[p[0]] === cm[1] && +p[1] === d && hit(g); }).map(function (g) {
+        return { href: g.res ? 'Game.dc.html' : '#', cls: g.ha === 'home' ? 'cal-ev' : 'cal-ev away', t: (g.ha === 'away' ? 'at ' : 'vs. ') + g.opp, m: g.res ? (g.res + ' ' + g.score) : g.time };
+      });
+      var today = now.getFullYear() === cm[0] && now.getMonth() === cm[1] && now.getDate() === d;
+      cells.push({ n: d, cls: today ? 'cal-day today' : 'cal-day', evs: evs });
+    }
+    var tail = (7 - cells.length % 7) % 7;
+    for (var t = 1; t <= tail; t++) cells.push({ n: t, cls: 'cal-day out', evs: [] });
+    return {
+      setRoot: this.setRoot,
+      isList: s.view === 'list', isCal: s.view === 'cal',
+      vList: s.view === 'list' ? 'is-on' : '', vCal: s.view === 'cal' ? 'is-on' : '',
+      setList: function () { self.setState({ view: 'list' }); },
+      setCal: function () { self.setState({ view: 'cal' }); },
+      filters: filters, months: months, noGames: months.length === 0,
+      calTitle: cm[2], dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], cells: cells,
+      calPrev: function () { self.setState({ cal: Math.max(0, s.cal - 1) }); },
+      calNext: function () { self.setState({ cal: Math.min(2, s.cal + 1) }); }
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

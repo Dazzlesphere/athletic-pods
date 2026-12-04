@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Malik Hayes — Men's Basketball — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="sports" hint-size="100%,112px"></dc-import></div>
+<section class="bio-hero" aria-labelledby="pl-name">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<span class="bio-num" aria-hidden="true">0</span>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><a href="Sport.dc.html">Men's Basketball</a><i>/</i><a href="Roster.dc.html">Roster</a><i>/</i><span>Malik Hayes</span></nav>
+<div class="bio-grid">
+<div class="bio-photo"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg><span class="ph" style="top: 14px; bottom: auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="4"></circle></svg>Headshot placeholder</span></div>
+<div class="bio-main" data-io="">
+<span class="eyebrow">#0 · Guard</span>
+<h1 class="bio-name display rv-up" id="pl-name"><span><small>Malik</small>Hayes</span></h1>
+<div class="bio-tags rv" style="--d: 1"><span>Junior</span><span>6'3"</span><span>190 lbs</span><span>Baltimore, Md.</span></div>
+<div class="facts rv" style="--d: 2">
+<div class="fact"><span>High school</span><b>Calvert Hall</b></div>
+<div class="fact"><span>Major</span><b>Kinesiology</b></div>
+<div class="fact"><span>Career pts</span><b>1,042</b></div>
+<div class="fact"><span>Starts</span><b>66</b></div>
+</div>
+<div class="avgs">
+<div class="avg rv" style="--d: 3"><b>18.4</b><span>Points / game</span></div>
+<div class="avg rv" style="--d: 4"><b>5.3</b><span>Assists / game</span></div>
+<div class="avg rv" style="--d: 5"><b>4.1</b><span>Rebounds / game</span></div>
+<div class="avg rv" style="--d: 6"><b>39.1</b><span>3-point %</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<main class="pg">
+<div class="wrap">
+<div class="split">
+<div>
+<div class="tabs-l" role="tablist" aria-label="Player sections">
+<button role="tab" class="{{ tBio }}" aria-selected="{{ isBio }}" onClick="{{ goBio }}">Biography</button>
+<button role="tab" class="{{ tStats }}" aria-selected="{{ isStats }}" onClick="{{ goStats }}">Career stats</button>
+<button role="tab" class="{{ tLog }}" aria-selected="{{ isLog }}" onClick="{{ goLog }}">Game log</button>
+</div>
+
+<sc-if value="{{ isBio }}" hint-placeholder-val="{{ true }}">
+<div class="prose view-in" role="tabpanel">
+<h3>2026–27 · Junior</h3>
+<p class="dropcap">Named to the preseason All-Conference team and leads the Ravens in scoring (18.4) and assists (5.3) through seven games. Earned Conference Player of the Week honors on Nov. 23 after averaging 20.5 points in road wins at Dunmore and Halston State.</p>
+<p>Scored a season-high 24 points with seven assists in the 81–70 win over Brookline Tech, hitting 3 of 6 from beyond the arc.</p>
+<h3>2025–26 · Sophomore</h3>
+<p>All-Conference Second Team selection. Started all 32 games and averaged 14.7 points and 4.6 assists. Led the conference in free-throw percentage (88.1).</p>
+<h3>2024–25 · Freshman</h3>
+<p>Conference All-Freshman Team. Played in 31 games with 27 starts, averaging 9.8 points. Hit the game-winning jumper against Marlowe State in the conference quarterfinals.</p>
+<h3>High school</h3>
+<p>Three-year starter at Calvert Hall College High School. Averaged 21.3 points as a senior and was named first-team All-Metro.</p>
+<h3>Personal</h3>
+<p>Son of Andrea and Curtis Hayes. Majoring in kinesiology. Volunteers with the Ravens Reading Buddies program at Ashcombe Elementary.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+<div class="tbl-wrap view-in" role="tabpanel">
+<table class="tbl">
+<thead><tr><th>Season</th><th class="num">GP</th><th class="num">GS</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">PPG</th><th class="num">REB</th><th class="num">AST</th><th class="num">STL</th><th class="num">FG%</th><th class="num">3P%</th><th class="num">FT%</th></tr></thead>
+<tbody>
+<sc-for list="{{ career }}" as="r" hint-placeholder-count="3"><tr><td><b>{{ r.s }}</b></td><td class="num">{{ r.gp }}</td><td class="num">{{ r.gs }}</td><td class="num">{{ r.min }}</td><td class="num">{{ r.pts }}</td><td class="num is-sort">{{ r.ppg }}</td><td class="num">{{ r.reb }}</td><td class="num">{{ r.ast }}</td><td class="num">{{ r.stl }}</td><td class="num">{{ r.fg }}</td><td class="num">{{ r.tp }}</td><td class="num">{{ r.ft }}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td>Career</td><td class="num">70</td><td class="num">66</td><td class="num">2,128</td><td class="num">1,042</td><td class="num">14.9</td><td class="num">283</td><td class="num">304</td><td class="num">81</td><td class="num">45.4</td><td class="num">37.6</td><td class="num">86.2</td></tr></tfoot>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+<div class="tbl-wrap view-in" role="tabpanel">
+<table class="tbl">
+<thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th class="num">MIN</th><th class="num">FG</th><th class="num">3PT</th><th class="num">FT</th><th class="num">REB</th><th class="num">AST</th><th class="num">PTS</th></tr></thead>
+<tbody>
+<sc-for list="{{ log }}" as="g" hint-placeholder-count="7"><tr><td>{{ g.d }}</td><td><a href="Game.dc.html" class="pl">{{ g.opp }}</a></td><td><span class="{{ g.rc }}">{{ g.r }}</span></td><td class="num">{{ g.min }}</td><td class="num">{{ g.fg }}</td><td class="num">{{ g.tp }}</td><td class="num">{{ g.ft }}</td><td class="num">{{ g.reb }}</td><td class="num">{{ g.ast }}</td><td class="num is-sort">{{ g.pts }}</td></tr></sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+</div>
+
+<aside class="sticky" style="display: flex; flex-direction: column; gap: 18px">
+<div class="box">
+<div class="box-h"><h3>Quick facts</h3></div>
+<ul class="side-list">
+<li><span>Jersey</span><b>0</b></li>
+<li><span>Position</span><b>Guard</b></li>
+<li><span>Height / weight</span><b>6'3" · 190</b></li>
+<li><span>Class</span><b>Junior</b></li>
+<li><span>Hometown</span><b>Baltimore, Md.</b></li>
+<li><span>High school</span><b>Calvert Hall</b></li>
+</ul>
+</div>
+<div class="box">
+<div class="box-h"><h3>Honors</h3></div>
+<div style="padding: 4px 22px 10px">
+<div class="honor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><div><b>Preseason All-Conference</b><span>2026–27</span></div></div>
+<div class="honor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><div><b>Conference Player of the Week</b><span>Nov 23, 2026</span></div></div>
+<div class="honor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><div><b>All-Conference Second Team</b><span>2025–26</span></div></div>
+<div class="honor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><div><b>Conference All-Freshman Team</b><span>2024–25</span></div></div>
+</div>
+</div>
+</aside>
+</div>
+
+<section class="pg-sec">
+<nav class="pn-nav" aria-label="Roster navigation">
+<a href="Player.dc.html" class="box pn prev lift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span><small>Previous · #44</small><b>Owen Fitzgerald</b></span></a>
+<a href="Player.dc.html" class="box pn next lift"><span><small>Next · #1</small><b>Theo Brandt</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</nav>
+</section>
+
+<section class="pg-sec" data-io="">
+<div class="h-row"><div class="rv"><span class="eyebrow">In the news</span><h2 class="h2">More on Malik</h2></div><a href="News.dc.html" class="more">All stories <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div class="n-grid">
+<a href="Article.dc.html" class="card n-card rv" style="--d: 0"><div class="thumb"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Hayes scores 24 as Ravens pull away from Brookline Tech" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Hayes scores 24 as Ravens pull away from Brookline Tech</small></span><span class="chip">Men's Basketball</span></div><h3 class="c-title"><span class="u">Hayes scores 24 as Ravens pull away from Brookline Tech</span></h3><div class="c-meta"><span>Nov 30, 2026</span></div></a>
+<a href="Article.dc.html" class="card n-card rv" style="--d: 1"><div class="thumb"><div class="art-p p-crowd"></div><img class="photo" src="/_blob/ab38f0f4acba85b1a6b026cc0ba5eeaa" alt="Hayes named Conference Player of the Week" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Hayes named Conference Player of the Week</small></span><span class="chip">Men's Basketball</span></div><h3 class="c-title"><span class="u">Hayes named Conference Player of the Week</span></h3><div class="c-meta"><span>Nov 23, 2026</span></div></a>
+<a href="Article.dc.html" class="card n-card rv" style="--d: 2"><div class="thumb"><div class="art-p p-lights"></div><img class="photo" src="/_blob/2ca5294d7f3ea8d01a5099a01725375e" alt="Five things to know before the season opener" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Five things to know before the season opener</small></span><span class="chip">Men's Basketball</span></div><h3 class="c-title"><span class="u">Five things to know before the season opener</span></h3><div class="c-meta"><span>Nov 4, 2026</span></div></a>
+</div>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { tab: 'bio' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var tab = s.tab;
+    var go = function (t) { return function () { self.setState({ tab: t }); }; };
+    var log = [
+      { d: 'Nov 6', opp: 'vs. Wexford', r: 'W 88–61', min: 26, fg: '8-12', tp: '3-4', ft: '2-2', reb: 3, ast: 6, pts: 21 },
+      { d: 'Nov 10', opp: 'at Dunmore', r: 'W 74–70', min: 35, fg: '6-14', tp: '2-6', ft: '2-2', reb: 5, ast: 4, pts: 16 },
+      { d: 'Nov 14', opp: 'vs. Ostrander', r: 'W 79–58', min: 28, fg: '7-11', tp: '2-4', ft: '3-4', reb: 4, ast: 5, pts: 19 },
+      { d: 'Nov 18', opp: 'at Calder', r: 'L 66–71', min: 36, fg: '5-15', tp: '1-6', ft: '3-3', reb: 4, ast: 5, pts: 14 },
+      { d: 'Nov 21', opp: 'vs. Merrow', r: 'W 70–63', min: 33, fg: '6-13', tp: '2-5', ft: '3-4', reb: 3, ast: 6, pts: 17 },
+      { d: 'Nov 25', opp: 'at Halston State', r: 'W 77–72', min: 36, fg: '6-12', tp: '2-5', ft: '4-4', reb: 5, ast: 4, pts: 18 },
+      { d: 'Nov 30', opp: 'vs. Brookline Tech', r: 'W 81–70', min: 34, fg: '8-15', tp: '3-6', ft: '5-5', reb: 5, ast: 7, pts: 24 }
+    ].map(function (g) { return Object.assign({}, g, { rc: g.r.charAt(0) === 'W' ? 'w-txt' : 'l-txt' }); });
+    return {
+      setRoot: this.setRoot,
+      isBio: tab === 'bio', isStats: tab === 'stats', isLog: tab === 'log',
+      tBio: tab === 'bio' ? 'tab-l is-on' : 'tab-l', tStats: tab === 'stats' ? 'tab-l is-on' : 'tab-l', tLog: tab === 'log' ? 'tab-l is-on' : 'tab-l',
+      goBio: go('bio'), goStats: go('stats'), goLog: go('log'),
+      career: [
+        { s: '2024–25', gp: 31, gs: 27, min: 812, pts: 304, ppg: '9.8', reb: 87, ast: 99, stl: 24, fg: '43.1', tp: '35.2', ft: '84.4' },
+        { s: '2025–26', gp: 32, gs: 32, min: 1088, pts: 470, ppg: '14.7', reb: 167, ast: 168, stl: 46, fg: '45.8', tp: '37.9', ft: '88.1' },
+        { s: '2026–27', gp: 7, gs: 7, min: 228, pts: 129, ppg: '18.4', reb: 29, ast: 37, stl: 11, fg: '47.2', tp: '39.1', ft: '86.0' }
+      ],
+      log: log
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

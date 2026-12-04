@@ -1,0 +1,36 @@
+{
+  "id": "stadium",
+  "name": "Stadium",
+  "tokens": {
+    "accent": "#FF5A1F",
+    "accentDark": "color-mix(in srgb, var(--accent) 68%, #000)",
+    "onAccent": "#0D1117",
+    "ink": "#0D1117",
+    "ink2": "#151B24",
+    "ink3": "#1C2430",
+    "inkDeep": "#07090D",
+    "chalk": "#F3EFE6",
+    "mute": "#A3ABB8",
+    "muteDark": "#555B66",
+    "paper": "#F3EFE6",
+    "card": "#fff",
+    "text": "#12161C",
+    "strong": "#12161C",
+    "text2": "#3E444E",
+    "line1": "#E4DDCF",
+    "line2": "#DCD4C4",
+    "line3": "#CFC6B5",
+    "line4": "#EFE9DE",
+    "soft": "#FAF8F3",
+    "soft2": "#E9E3D7",
+    "fontDisplay": "'Barlow Condensed','Arial Narrow',Impact,sans-serif",
+    "fontBody": "Inter,system-ui,-apple-system,sans-serif"
+  },
+  "styles": {
+    "cards": "solid",
+    "headings": "caps",
+    "texture": "orbs",
+    "shadows": "standard",
+    "sections": "straight"
+  }
+}

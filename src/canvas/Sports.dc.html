@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All sports — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="sports" hint-size="100%,112px"></dc-import></div>
+<section class="pg-hero">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap" data-io="">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><span>Sports</span></nav>
+<h1 class="pg-title display rv-up"><span>18 programs. One flock.</span></h1>
+<p class="pg-lede rv" style="--d: 1">Every Ashcombe varsity team in one place — schedules, rosters, results and news.</p>
+</div>
+</section>
+<main class="pg">
+<div class="wrap">
+<div class="h-row">
+<div class="chips" role="group" aria-label="Filter sports">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><button class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }} <span style="opacity: .6">{{ f.count }}</span></button></sc-for>
+</div>
+<div class="legend" style="margin-top: 0"><span><span class="sp-st" style="color: var(--l-ink)"><i></i>In season</span></span><span><span class="sp-st off" style="color: var(--mute-d)"><i></i>Off-season</span></span></div>
+</div>
+<div class="sp-grid" data-io="">
+<sc-for list="{{ sports }}" as="sp" hint-placeholder-count="18">
+<a href="Sport.dc.html" class="sp-card rv" style="--d: {{ sp.d }}">
+<div class="art-p {{ sp.pat }}"></div><sc-if value="{{ sp.src }}" hint-placeholder-val="{{ true }}"><img class="photo" src="{{ sp.src }}" alt="" loading="lazy" onError="{{ imgErr }}"></sc-if>
+<div class="sp-top"><span class="sp-g">{{ sp.g }}</span><span class="{{ sp.stCls }}"><i></i>{{ sp.st }}</span></div>
+<div class="sp-body">
+<span class="sp-name">{{ sp.name }}</span>
+<span class="sp-rec">{{ sp.rec }}</span>
+<span class="sp-links"><span>Schedule</span><span>Roster</span><span>News</span></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { g: 'all' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var PH = {"track": "/_blob/9ef4396cb91052da4b354d59154b11f8", "hurdles": "/_blob/a349786f863b4684a45356df58417217", "stadium": "/_blob/2ca5294d7f3ea8d01a5099a01725375e", "huddle": "/_blob/3cae6a85fde52032e38da44153288cf6", "keeper": "/_blob/41bcc624812172498f152a9435b299e7", "swim": "/_blob/b6f594b9356c867ab2b6392b46f48b85", "backstroke": "/_blob/386bc19118669d127a51fd8094c6136e", "fans": "/_blob/ab38f0f4acba85b1a6b026cc0ba5eeaa", "broken": "./photos/missing-photo.jpg"};
+    var PIC = { Basketball: 'huddle', Soccer: 'keeper', 'Swimming & Diving': 'swim', 'Track & Field': 'track', 'Cross Country': 'hurdles', Football: 'stadium' };
+    var S = [
+      ['m', 'Baseball', 'p-field', false, 'Season opens Feb 20'],
+      ['m', 'Basketball', 'p-court', true, '6–1 · 2–0 conference'],
+      ['m', 'Cross Country', 'p-track', false, '3rd at conference championships'],
+      ['m', 'Football', 'p-field', true, '9–2 · Conference final Dec 5'],
+      ['m', 'Golf', 'p-pitch', false, 'Spring season opens Mar 6'],
+      ['m', 'Soccer', 'p-pitch', false, '11–5–2 · NCAA first round'],
+      ['m', 'Swimming & Diving', 'p-pool', true, '3–0 in dual meets'],
+      ['m', 'Track & Field', 'p-track', true, 'Indoor season opens Jan 9'],
+      ['w', 'Basketball', 'p-court', true, '5–2 · Next: vs. Calder, Dec 5'],
+      ['w', 'Cross Country', 'p-track', false, 'Conference champions'],
+      ['w', 'Golf', 'p-pitch', false, 'Spring season opens Mar 6'],
+      ['w', 'Lacrosse', 'p-pitch', false, 'Season opens Feb 14'],
+      ['w', 'Soccer', 'p-pitch', true, '15–3–1 · NCAA Sweet 16'],
+      ['w', 'Softball', 'p-field', false, 'Season opens Feb 21'],
+      ['w', 'Swimming & Diving', 'p-pool', true, '2–1 in dual meets'],
+      ['w', 'Tennis', 'p-court', false, 'Spring season opens Feb 7'],
+      ['w', 'Track & Field', 'p-track', true, 'Conference champions · Indoor opens Jan 9'],
+      ['w', 'Volleyball', 'p-court', true, '22–6 · Conference tournament']
+    ];
+    var f = s.g;
+    var list = S.filter(function (x) { return f === 'all' || x[0] === f; });
+    var count = function (k) { return S.filter(function (x) { return k === 'all' || x[0] === k; }).length; };
+    return {
+      setRoot: this.setRoot,
+      filters: [['all', 'All sports'], ['m', "Men's"], ['w', "Women's"]].map(function (x) {
+        return { label: x[1], count: count(x[0]), on: f === x[0], cls: f === x[0] ? 'chip-btn is-on' : 'chip-btn', pick: function () { self.setState({ g: x[0] }); } };
+      }),
+      sports: list.map(function (x, i) {
+        return { g: x[0] === 'm' ? "Men's" : "Women's", name: x[1], pat: x[2], src: PH[PIC[x[1]]] || '', st: x[3] ? 'In season' : 'Off-season', stCls: x[3] ? 'sp-st' : 'sp-st off', rec: x[4], d: i % 4 };
+      })
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header with mega menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="site-header" style="font-family: var(--f-body); color: #F3EFE6" onKeyDown="{{ onKey }}">
+
+<div class="topbar">
+<div class="wrap topbar-in">
+<span class="tk-label"><span class="tk-dot"></span>Latest</span>
+<div class="ticker">
+<div class="tk-track">
+<sc-for list="{{ ticker }}" as="t" hint-placeholder-count="6">
+<span class="tk-item"><b>{{ t.tag }}</b><span>{{ t.text }}</span></span>
+</sc-for>
+<sc-for list="{{ ticker }}" as="t" hint-placeholder-count="6">
+<span class="tk-item" aria-hidden="true"><b>{{ t.tag }}</b><span>{{ t.text }}</span></span>
+</sc-for>
+</div>
+</div>
+<nav class="util" aria-label="Utility">
+<a href="Tickets.dc.html">Tickets</a>
+<a href="#">Shop</a>
+<a href="#">Camps</a>
+<a href="#">Give</a>
+</nav>
+</div>
+</div>
+
+<header class="header" onMouseLeave="{{ leaveAll }}">
+<div class="wrap header-in">
+<a href="Main.dc.html" class="brand" aria-label="Ashcombe Athletics home" onPointerEnter="{{ hNone }}">
+<svg class="crest" width="40" height="44" viewBox="0 0 48 52" aria-hidden="true">
+<path class="crest-fill" d="M24 4 L43 10 V25 C43 37 34 44 24 48 C14 44 5 37 5 25 V10 Z" opacity=".16"></path>
+<path class="crest-line" pathLength="1" d="M24 4 L43 10 V25 C43 37 34 44 24 48 C14 44 5 37 5 25 V10 Z"></path>
+<text class="crest-letter" x="24" y="33" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#F3EFE6">A</text>
+</svg>
+<span class="brand-txt"><span class="brand-name">Ashcombe Ravens</span><span class="brand-sub">University Athletics</span></span>
+</a>
+
+<nav class="nav" aria-label="Main">
+<div class="nv-item">
+<button class="{{ cSports }}" aria-expanded="{{ oSports }}" aria-controls="mega-sports" onClick="{{ tSports }}" onPointerEnter="{{ hSports }}">Sports <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<a href="Schedule.dc.html" class="{{ cSchedule }}" onPointerEnter="{{ hNone }}">Schedule</a>
+<div class="nv-item">
+<button class="{{ cTickets }}" aria-expanded="{{ oTickets }}" onClick="{{ tTickets }}" onPointerEnter="{{ hTickets }}">Tickets <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="panel dd {{ pTickets }}">
+<a href="Tickets.dc.html" style="--r: 0">Buy tickets <small>All sports</small></a>
+<a href="Tickets.dc.html" style="--r: 1">Season tickets <small>2026–27</small></a>
+<a href="Tickets.dc.html" style="--r: 2">Student tickets</a>
+<a href="Tickets.dc.html" style="--r: 3">Group &amp; hospitality</a>
+<a href="Facilities.dc.html" style="--r: 4">Parking &amp; directions</a>
+</div>
+</div>
+<div class="nv-item">
+<button class="{{ cFans }}" aria-expanded="{{ oFans }}" onClick="{{ tFans }}" onPointerEnter="{{ hFans }}">Fan Zone <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="panel dd {{ pFans }}">
+<a href="#" style="--r: 0">Gameday guide</a>
+<a href="#" style="--r: 1">Ravens TV <small>Live &amp; replays</small></a>
+<a href="#" style="--r: 2">Ravens Club</a>
+<a href="#" style="--r: 3">Kids Club</a>
+<a href="#" style="--r: 4">Team store</a>
+</div>
+</div>
+<a href="News.dc.html" class="{{ cNews }}" onPointerEnter="{{ hNone }}">News</a>
+<div class="nv-item">
+<button class="{{ cDept }}" aria-expanded="{{ oDept }}" onClick="{{ tDept }}" onPointerEnter="{{ hDept }}">Department <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="panel dd {{ pDept }}">
+<a href="#" style="--r: 0">About Ashcombe Athletics</a>
+<a href="Staff.dc.html" style="--r: 1">Staff directory</a>
+<a href="Facilities.dc.html" style="--r: 2">Facilities</a>
+<a href="#" style="--r: 3">Student-athlete services</a>
+<a href="#" style="--r: 4">Compliance</a>
+<a href="#" style="--r: 5">Careers</a>
+</div>
+</div>
+</nav>
+
+<button class="{{ cSearch }}" aria-label="Search" aria-expanded="{{ oSearch }}" onClick="{{ tSearch }}" onPointerEnter="{{ hNone }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+<a href="Tickets.dc.html" class="btn-roll"><span class="roll"><span>Buy tickets</span><span aria-hidden="true">Buy tickets</span></span></a>
+<button class="menu-btn {{ mobileCls }}" onClick="{{ tMobile }}" aria-expanded="{{ mobile }}" aria-label="Menu"><span class="mb-l"></span><span class="mb-l"></span><span class="mb-l"></span></button>
+</div>
+
+<div class="panel mega {{ pSports }}" id="mega-sports" onPointerEnter="{{ keep }}">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span></div>
+<div class="wrap mega-in">
+<div>
+<h3 class="mega-h">Men's sports <span>8 programs</span></h3>
+<ul class="mega-list">
+<sc-for list="{{ mens }}" as="sp" hint-placeholder-count="8">
+<li class="mega-row" style="--c: 0; --r: {{ sp.i }}"><a class="mega-sport" href="Sport.dc.html"><i></i>{{ sp.name }}</a><span class="mega-quick"><a href="Schedule.dc.html">Schedule</a><a href="Roster.dc.html">Roster</a><a href="News.dc.html">News</a></span></li>
+</sc-for>
+</ul>
+</div>
+<div>
+<h3 class="mega-h">Women's sports <span>10 programs</span></h3>
+<ul class="mega-list">
+<sc-for list="{{ womens }}" as="sp" hint-placeholder-count="10">
+<li class="mega-row" style="--c: 1; --r: {{ sp.i }}"><a class="mega-sport" href="Sport.dc.html"><i></i>{{ sp.name }}</a><span class="mega-quick"><a href="Schedule.dc.html">Schedule</a><a href="Roster.dc.html">Roster</a><a href="News.dc.html">News</a></span></li>
+</sc-for>
+</ul>
+</div>
+<div class="mega-feat" style="--c: 2">
+<h3 class="mega-h">Up next at home</h3>
+<a href="Game.dc.html" class="feat-card" style="--r: 1">
+<div class="feat-art"><div class="art-p p-court"></div><img class="photo" src="/_blob/3cae6a85fde52032e38da44153288cf6" alt="Basketball team huddle at Harmon Fieldhouse" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Basketball team huddle at Harmon Fieldhouse</small></span></div>
+<div class="feat-body">
+<span class="feat-k">Women's Basketball · Sat, Dec 5</span>
+<span class="feat-t">Ravens vs. Calder</span>
+<span class="feat-m">2:00 PM · Harmon Fieldhouse · Ravens TV</span>
+</div>
+</a>
+<div class="feat-links" style="--r: 2">
+<a href="Sports.dc.html" class="feat-link">All sports <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="Schedule.dc.html" class="feat-link">Full schedule <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="feat-link">Ravens TV <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="feat-link">Camps &amp; clinics <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel search-panel {{ pSearch }}" onPointerEnter="{{ keep }}">
+<div class="wrap">
+<label class="sr" for="site-search">Search the site</label>
+<div class="search-box">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A3ABB8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="site-search" type="search" placeholder="Search players, teams, stories…" autocomplete="off">
+</div>
+<div class="search-sugg"><span>Popular:</span><a href="Schedule.dc.html">Basketball schedule</a><a href="Roster.dc.html">Basketball roster</a><a href="Tickets.dc.html">Season tickets</a><a href="Facilities.dc.html">Harmon Fieldhouse</a></div>
+</div>
+</div>
+</header>
+
+<div class="nav-scrim {{ scrimCls }}" onClick="{{ closeAll }}" aria-hidden="true"></div>
+
+<sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+<nav class="drawer" aria-label="Mobile">
+<button class="acc-btn {{ accCls }}" style="--i: 0" onClick="{{ tAcc }}" aria-expanded="{{ acc }}">Sports <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<sc-if value="{{ acc }}" hint-placeholder-val="{{ false }}">
+<div class="acc-panel">
+<h4>Men's</h4>
+<sc-for list="{{ mens }}" as="sp" hint-placeholder-count="8"><a href="Sport.dc.html">{{ sp.name }}</a></sc-for>
+<h4>Women's</h4>
+<sc-for list="{{ womens }}" as="sp" hint-placeholder-count="10"><a href="Sport.dc.html">{{ sp.name }}</a></sc-for>
+</div>
+</sc-if>
+<a href="Schedule.dc.html" class="drawer-link" style="--i: 1">Schedule</a>
+<a href="News.dc.html" class="drawer-link" style="--i: 2">News</a>
+<a href="Tickets.dc.html" class="drawer-link" style="--i: 3">Tickets</a>
+<a href="#" class="drawer-link" style="--i: 4">Fan Zone</a>
+<a href="Staff.dc.html" class="drawer-link" style="--i: 5">Department</a>
+<a href="Tickets.dc.html" class="btn-solid">Buy tickets <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["none","sports","schedule","tickets","news","dept"],"default":"none"},"demoMobile":{"editor":"boolean","default":false},"demoOpen":{"editor":"enum","options":["none","sports","tickets","fans","dept","search"],"default":"none"},"$preview":{"width":1440,"height":112}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var demo = props.demoOpen && props.demoOpen !== 'none' ? props.demoOpen : null;
+    var dm = props.demoMobile === true || props.demoMobile === 'true';
+    this.state = { open: demo, mobile: dm, acc: dm };
+    this.timer = null;
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    var self = this;
+    var open = this.state.open;
+    var current = this.props.current ?? 'none';
+    var clear = function () { clearTimeout(self.timer); };
+    var setOpen = function (name) { clear(); self.setState({ open: name }); };
+    var toggle = function (name) { return function () { setOpen(self.state.open === name ? null : name); }; };
+    // Hover intent: a short pause before opening; instant switch once a menu is already open.
+    var hover = function (name) {
+      return function (e) {
+        if (e && e.pointerType && e.pointerType !== 'mouse') return;
+        clear();
+        if (self.state.open && self.state.open !== 'search') { self.setState({ open: name }); return; }
+        if (self.state.open === 'search') return;
+        self.timer = setTimeout(function () { self.setState({ open: name }); }, 120);
+      };
+    };
+    var btn = function (name) {
+      return 'nv-btn' + (open === name ? ' is-open' : '') + (current === name ? ' is-current' : '');
+    };
+    var mens = ['Baseball', 'Basketball', 'Cross Country', 'Football', 'Golf', 'Soccer', 'Swimming & Diving', 'Track & Field'];
+    var womens = ['Basketball', 'Cross Country', 'Golf', 'Lacrosse', 'Soccer', 'Softball', 'Swimming & Diving', 'Tennis', 'Track & Field', 'Volleyball'];
+    var mk = function (arr) { return arr.map(function (n, i) { return { name: n, i: i }; }); };
+    return {
+      imgErr: this.imgErr,
+      ticker: [
+        { tag: 'Final', text: 'Football — Ashcombe 31, Halston State 24' },
+        { tag: 'Final', text: "Men's Basketball — Ashcombe 81, Brookline Tech 70" },
+        { tag: 'Final/OT', text: "Women's Soccer — Ashcombe 2, Merrow 1" },
+        { tag: 'Sat 2:00 PM', text: "Women's Basketball vs. Calder" },
+        { tag: 'Final', text: 'Volleyball — Ashcombe 3, Dunmore 1' },
+        { tag: 'Final', text: 'Swim & Dive — Ashcombe 162, Pellham 138' }
+      ],
+      mens: mk(mens),
+      womens: mk(womens),
+      cSports: btn('sports'), cTickets: btn('tickets'), cFans: btn('fans'), cDept: btn('dept'),
+      cSchedule: current === 'schedule' ? 'is-current' : '',
+      cNews: current === 'news' ? 'is-current' : '',
+      cSearch: 'icon-btn' + (open === 'search' ? ' is-open' : ''),
+      oSports: open === 'sports', oTickets: open === 'tickets', oFans: open === 'fans', oDept: open === 'dept', oSearch: open === 'search',
+      pSports: open === 'sports' ? 'is-open' : '', pTickets: open === 'tickets' ? 'is-open' : '',
+      pFans: open === 'fans' ? 'is-open' : '', pDept: open === 'dept' ? 'is-open' : '', pSearch: open === 'search' ? 'is-open' : '',
+      scrimCls: open === 'sports' || open === 'search' ? 'is-on' : '',
+      tSports: toggle('sports'), tTickets: toggle('tickets'), tFans: toggle('fans'), tDept: toggle('dept'), tSearch: toggle('search'),
+      hSports: hover('sports'), hTickets: hover('tickets'), hFans: hover('fans'), hDept: hover('dept'),
+      hNone: function (e) { if (e && e.pointerType && e.pointerType !== 'mouse') return; if (self.state.open !== 'search') { clear(); self.timer = setTimeout(function () { self.setState({ open: null }); }, 120); } },
+      keep: clear,
+      leaveAll: function () { if (self.state.open === 'search') return; clear(); self.timer = setTimeout(function () { self.setState({ open: null }); }, 200); },
+      closeAll: function () { setOpen(null); },
+      onKey: function (e) { if (e.key === 'Escape') setOpen(null); },
+      mobile: this.state.mobile,
+      mobileCls: this.state.mobile ? 'is-open' : '',
+      tMobile: function () { self.setState({ mobile: !self.state.mobile }); },
+      acc: this.state.acc,
+      accCls: this.state.acc ? 'is-open' : '',
+      tAcc: function () { self.setState({ acc: !self.state.acc }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

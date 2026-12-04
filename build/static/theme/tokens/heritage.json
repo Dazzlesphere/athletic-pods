@@ -1,0 +1,36 @@
+{
+  "id": "heritage",
+  "name": "Heritage",
+  "tokens": {
+    "accent": "#C9A44C",
+    "accentDark": "#7A5C14",
+    "onAccent": "#0F1C38",
+    "ink": "#0F1C38",
+    "ink2": "#14244A",
+    "ink3": "#1B2E58",
+    "inkDeep": "#0A1429",
+    "chalk": "#F5F0E3",
+    "mute": "#AEB8CC",
+    "muteDark": "#56607A",
+    "paper": "#F5F0E3",
+    "card": "#FFFDF7",
+    "text": "#0F1C38",
+    "strong": "#0F1C38",
+    "text2": "#34405A",
+    "line1": "#E3D9C4",
+    "line2": "#D9CCB0",
+    "line3": "#C4B38E",
+    "line4": "#EDE5D3",
+    "soft": "#FAF5EA",
+    "soft2": "#ECE3CF",
+    "fontDisplay": "'Zilla Slab',Rockwell,Georgia,serif",
+    "fontBody": "'Source Sans 3',system-ui,sans-serif"
+  },
+  "styles": {
+    "cards": "solid",
+    "headings": "caps",
+    "texture": "pinstripe",
+    "shadows": "standard",
+    "sections": "double-rule"
+  }
+}

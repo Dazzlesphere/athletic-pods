@@ -1,0 +1,60 @@
+/*
+ * Tailwind v4 bridge for the Ashcombe theme tokens.
+ *
+ * Tailwind utilities point at CSS variables, so `bg-paper`, `text-strong` or
+ * `font-display` follow whichever theme is active. The builder writes the
+ * active theme's tokens (tokens/<id>.json) as CSS variables and its style
+ * switches as data-* attributes on <html>, e.g.
+ *   <html data-cards="glass" data-headings="caps-italic" data-shadows="glow">
+ *
+ * Variable names match site.css, so the mockup stylesheet and Tailwind
+ * markup can live side by side while components are ported.
+ */
+@import "tailwindcss";
+
+/* Style switches become variants: glass:backdrop-blur-lg, tapered:shadow-taper … */
+@custom-variant glass (&:where([data-cards="glass"], [data-cards="glass"] *));
+@custom-variant tapered (&:where([data-shadows="tapered"], [data-shadows="tapered"] *));
+@custom-variant sentence (&:where([data-headings="sentence"], [data-headings="sentence"] *));
+@custom-variant angled (&:where([data-sections="angled"], [data-sections="angled"] *));
+
+@theme inline {
+  /* Brand */
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--acc-d);
+  --color-on-accent: var(--on-accent);
+
+  /* Dark surfaces (header, scoreboard, footer) */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink2);
+  --color-ink-3: var(--ink3);
+  --color-ink-deep: var(--ink-deep);
+  --color-chalk: var(--chalk);
+  --color-mute: var(--mute);
+  --color-mute-dark: var(--mute-d);
+
+  /* Light surfaces (news, tables, bios) */
+  --color-paper: var(--paper);
+  --color-card: var(--l-card);
+  --color-text: var(--l-ink);
+  --color-strong: var(--l-strong);
+  --color-text-2: var(--l-text2);
+  --color-line-1: var(--l-line1);
+  --color-line-2: var(--l-line2);
+  --color-line-3: var(--l-line3);
+  --color-line-4: var(--l-line4);
+  --color-soft: var(--l-soft);
+  --color-soft-2: var(--l-soft2);
+
+  /* Type */
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+
+  /* Motion */
+  --ease-out-soft: var(--ease);
+  --ease-in-out-soft: var(--ease-io);
+
+  /* Linen's tapered shadows (fall back to none in other themes) */
+  --shadow-taper: var(--taper, none);
+  --shadow-taper-hi: var(--taper-hi, none);
+}

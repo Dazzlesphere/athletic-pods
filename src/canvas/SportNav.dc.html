@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sport banner and sub-navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<section class="sb" style="font-family: var(--f-body); color: #F3EFE6" aria-label="Men's Basketball">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><a href="Sports.dc.html">Sports</a><i>/</i><span>Men's Basketball</span></nav>
+<div class="sb-row">
+<div>
+<h1 class="sb-title display">Men's Basketball</h1>
+<div class="sb-meta"><span>2026–27 season</span><span><b>6–1</b> overall</span><span><b>2–0</b> conference</span><span>Head coach <b>Dana Whitfield</b></span></div>
+</div>
+<a href="Schedule.dc.html" class="next-mini">
+<span class="tcrest" style="background: #0F766E; color: #FFFFFF">PEL</span>
+<span><span class="nm-k">Next game</span><span class="nm-t">vs. Pellham</span><span class="nm-m">Wed, Dec 9 · 7:00 PM · Harmon Fieldhouse</span></span>
+</a>
+</div>
+<nav class="stabs" aria-label="Men's Basketball sections">
+<a href="Sport.dc.html" class="{{ tHome }}" aria-current="{{ aHome }}">Overview</a>
+<a href="Schedule.dc.html" class="{{ tSchedule }}" aria-current="{{ aSchedule }}">Schedule</a>
+<a href="Roster.dc.html" class="{{ tRoster }}" aria-current="{{ aRoster }}">Roster</a>
+<a href="Stats.dc.html" class="{{ tStats }}" aria-current="{{ aStats }}">Stats</a>
+<a href="News.dc.html" class="{{ tNews }}" aria-current="{{ aNews }}">News</a>
+<a href="Coach.dc.html" class="stab">Coaches</a>
+<a href="Tickets.dc.html" class="stab">Tickets</a>
+<a href="#" class="stab">Archives</a>
+</nav>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","schedule","roster","stats","news"],"default":"home"},"$preview":{"width":1440,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var a = this.props.active ?? 'home';
+    var t = function (k) { return a === k ? 'stab is-on' : 'stab'; };
+    var c = function (k) { return a === k ? 'page' : 'false'; };
+    return {
+      tHome: t('home'), tSchedule: t('schedule'), tRoster: t('roster'), tStats: t('stats'), tNews: t('news'),
+      aHome: c('home'), aSchedule: c('schedule'), aRoster: c('roster'), aStats: c('stats'), aNews: c('news')
+    };
+  }
+}
+</script>
+</body>
+</html>

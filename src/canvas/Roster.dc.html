@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Men's Basketball roster — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="sports" hint-size="100%,112px"></dc-import></div>
+<dc-import name="SportNav" active="roster" hint-size="100%,360px"></dc-import>
+<main class="pg">
+<div class="wrap">
+<div class="h-row" data-io="">
+<div class="rv"><span class="eyebrow">2026–27 roster</span><h2 class="h2">Meet the Ravens</h2></div>
+<div class="toolbar rv" style="--d: 1">
+<label class="sr" for="season">Season</label><span class="sel"><select id="season"><option>2026–27</option><option>2025–26</option><option>2024–25</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+<div class="seg" role="group" aria-label="View">
+<button class="{{ vGrid }}" onClick="{{ setGrid }}" aria-pressed="{{ isGrid }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Grid</button>
+<button class="{{ vTable }}" onClick="{{ setTable }}" aria-pressed="{{ isTable }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Table</button>
+</div>
+<a href="#" class="btn-line">Roster PDF</a>
+</div>
+</div>
+<div class="chips" role="group" aria-label="Filter by position" style="margin-bottom: 26px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }} <span style="opacity: .6">{{ f.count }}</span></button></sc-for>
+</div>
+
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+<div class="r-grid view-in" data-io="">
+<sc-for list="{{ players }}" as="p" hint-placeholder-count="14">
+<a href="Player.dc.html" class="r-card rv" style="--d: {{ p.d }}">
+<div class="r-photo"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg><span class="r-num" aria-hidden="true">{{ p.n }}</span><span class="r-cta">View bio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+<div class="r-info">
+<h3 class="r-name"><small>{{ p.first }}</small>{{ p.last }}</h3>
+<div class="r-meta"><span class="r-pos">{{ p.pos }}</span><span>{{ p.ht }}</span><span>{{ p.yr }}</span><span>{{ p.home }}</span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+<div class="tbl-wrap view-in">
+<table class="tbl">
+<thead><tr><th>#</th><th>Name</th><th>Pos.</th><th>Ht.</th><th class="num">Wt.</th><th>Yr.</th><th>Hometown</th><th>High school / previous</th></tr></thead>
+<tbody>
+<sc-for list="{{ players }}" as="p" hint-placeholder-count="14">
+<tr><td><span class="jn">{{ p.n }}</span></td><td><a href="Player.dc.html" class="pl">{{ p.first }} {{ p.last }}</a></td><td>{{ p.posLong }}</td><td>{{ p.ht }}</td><td class="num">{{ p.wt }}</td><td>{{ p.yr }}</td><td>{{ p.home }}</td><td>{{ p.prev }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+<section class="pg-sec" id="coaches" data-io="">
+<div class="h-row"><div class="rv"><span class="eyebrow">Staff</span><h2 class="h2">Coaching staff</h2></div></div>
+<div class="c-grid">
+<a href="Coach.dc.html" class="box coach lift rv" style="--d: 0"><span class="avatar" style="width: 72px; height: 72px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><span><b>Dana Whitfield</b><span>Head Coach · 6th season</span></span></a>
+<a href="#" class="box coach lift rv" style="--d: 1"><span class="avatar" style="width: 72px; height: 72px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><span><b>Chris Alvarez</b><span>Associate Head Coach</span></span></a>
+<a href="#" class="box coach lift rv" style="--d: 2"><span class="avatar" style="width: 72px; height: 72px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><span><b>Jamal Turner</b><span>Assistant Coach</span></span></a>
+<a href="#" class="box coach lift rv" style="--d: 3"><span class="avatar" style="width: 72px; height: 72px"><svg class="sil" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42" fill="currentColor"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z" fill="currentColor"></path></svg></span><span><b>Kate Sorensen</b><span>Director of Basketball Operations</span></span></a>
+</div>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { view: 'grid', pos: 'all' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var all = [
+      { n: 0, first: 'Malik', last: 'Hayes', pos: 'G', ht: "6'3\"", wt: 190, yr: 'Jr.', home: 'Baltimore, Md.', prev: 'Calvert Hall', pg: 'g' },
+      { n: 1, first: 'Theo', last: 'Brandt', pos: 'G', ht: "6'1\"", wt: 175, yr: 'So.', home: 'Portland, Ore.', prev: 'Jesuit HS', pg: 'g' },
+      { n: 3, first: 'Ezra', last: 'Collins', pos: 'G', ht: "6'4\"", wt: 195, yr: 'Sr.', home: 'Raleigh, N.C.', prev: 'Broughton HS', pg: 'g' },
+      { n: 4, first: 'Jordan', last: 'Price', pos: 'G', ht: "6'2\"", wt: 180, yr: 'Fr.', home: 'Dayton, Ohio', prev: 'Chaminade Julienne', pg: 'g' },
+      { n: 5, first: 'Andre', last: 'Lucas', pos: 'F', ht: "6'7\"", wt: 215, yr: 'Sr.', home: 'Atlanta, Ga.', prev: 'Westlake HS', pg: 'f' },
+      { n: 10, first: 'Sam', last: 'Okoro', pos: 'F', ht: "6'8\"", wt: 225, yr: 'Jr.', home: 'Lagos, Nigeria', prev: 'Montverde Academy', pg: 'f' },
+      { n: 11, first: 'Ben', last: 'Whitaker', pos: 'G', ht: "6'5\"", wt: 190, yr: 'So.', home: 'Boise, Idaho', prev: 'Borah HS', pg: 'g' },
+      { n: 12, first: 'Luca', last: 'Romano', pos: 'F', ht: "6'6\"", wt: 205, yr: 'Fr.', home: 'Milan, Italy', prev: 'Olimpia Academy', pg: 'f' },
+      { n: 14, first: 'Isaiah', last: 'Grant', pos: 'G', ht: "6'0\"", wt: 170, yr: 'Jr.', home: 'Memphis, Tenn.', prev: 'East HS', pg: 'g' },
+      { n: 21, first: 'Caleb', last: 'Moore', pos: 'F', ht: "6'9\"", wt: 230, yr: 'Sr.', home: 'Omaha, Neb.', prev: 'Creighton Prep', pg: 'f' },
+      { n: 22, first: 'Devin', last: 'Shaw', pos: 'G', ht: "6'3\"", wt: 185, yr: 'Fr.', home: 'Phoenix, Ariz.', prev: 'Brophy Prep', pg: 'g' },
+      { n: 24, first: 'Noah', last: 'Ellis', pos: 'F', ht: "6'7\"", wt: 210, yr: 'So.', home: 'Madison, Wis.', prev: 'Memorial HS', pg: 'f' },
+      { n: 32, first: 'Marcus', last: 'Reed', pos: 'C', ht: "6'11\"", wt: 245, yr: 'Jr.', home: 'Houston, Texas', prev: 'Westbury Christian', pg: 'c' },
+      { n: 44, first: 'Owen', last: 'Fitzgerald', pos: 'C', ht: "7'0\"", wt: 250, yr: 'Fr.', home: 'Toronto, Ont.', prev: 'Orangeville Prep', pg: 'c' }
+    ];
+    var long = { G: 'Guard', F: 'Forward', C: 'Center' };
+    var f = s.pos;
+    var players = all.filter(function (p) { return f === 'all' || p.pg === f; }).map(function (p, i) {
+      return Object.assign({}, p, { d: i % 5, posLong: long[p.pos] });
+    });
+    var count = function (k) { return all.filter(function (p) { return k === 'all' || p.pg === k; }).length; };
+    var filters = [['all', 'All'], ['g', 'Guards'], ['f', 'Forwards'], ['c', 'Centers']].map(function (x) {
+      return { label: x[1], count: count(x[0]), on: f === x[0], cls: f === x[0] ? 'chip-btn is-on' : 'chip-btn', pick: function () { self.setState({ pos: x[0] }); } };
+    });
+    return {
+      setRoot: this.setRoot,
+      isGrid: s.view === 'grid', isTable: s.view === 'table',
+      vGrid: s.view === 'grid' ? 'is-on' : '', vTable: s.view === 'table' ? 'is-on' : '',
+      setGrid: function () { self.setState({ view: 'grid' }); },
+      setTable: function () { self.setState({ view: 'table' }); },
+      filters: filters, players: players
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

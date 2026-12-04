@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Facilities — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ath" id="top" data-theme="{{ theme }}" ref="{{ setRoot }}">
+<div class="site-head"><dc-import name="SiteHeader" current="dept" hint-size="100%,112px"></dc-import></div>
+<section class="pg-hero">
+<div class="orbs" aria-hidden="true"><span class="orb warm a o-1"></span><span class="orb cool b o-2"></span></div>
+<div class="wrap" data-io="">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><i>/</i><a href="Staff.dc.html">Department</a><i>/</i><span>Facilities</span></nav>
+<h1 class="pg-title display rv-up"><span>Where Ravens play</span></h1>
+<p class="pg-lede rv" style="--d: 1">Six venues on one campus, from the newly renovated Harmon Fieldhouse to the banked indoor track.</p>
+</div>
+</section>
+<main class="pg">
+<div class="wrap">
+<section class="fac">
+<div class="fac-list" role="tablist" aria-label="Facilities">
+<sc-for list="{{ facs }}" as="f" hint-placeholder-count="6">
+<button role="tab" class="{{ f.itemCls }}" aria-selected="{{ f.on }}" onClick="{{ f.pick }}"><span class="fac-thumb"><span class="art-p {{ f.pat }}"></span><sc-if value="{{ f.src }}" hint-placeholder-val="{{ true }}"><img class="photo" src="{{ f.src }}" alt="" loading="lazy" onError="{{ imgErr }}"></sc-if></span><span><b>{{ f.name }}</b><small>{{ f.kind }}</small></span></button>
+</sc-for>
+</div>
+<div>
+<sc-for list="{{ facs }}" as="f" hint-placeholder-count="1">
+<sc-if value="{{ f.on }}" hint-placeholder-val="{{ false }}">
+<article class="box fac-detail view-in" role="tabpanel">
+<div class="fac-hero"><div class="art-p {{ f.pat }}"></div><sc-if value="{{ f.src }}" hint-placeholder-val="{{ true }}"><img class="photo" src="{{ f.src }}" alt="{{ f.name }}" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>{{ f.name }}</small></span></sc-if><sc-if value="{{ f.noPhoto }}" hint-placeholder-val="{{ false }}"><span class="ph" style="top: 14px; bottom: auto; z-index: 2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="4"></circle></svg>Photo coming soon</span></sc-if>
+<div class="fac-hero-txt"><span class="eyebrow">{{ f.kind }}</span><h2>{{ f.name }}</h2></div></div>
+<div class="fac-facts"><div><span>Capacity</span><b>{{ f.cap }}</b></div><div><span>Opened</span><b>{{ f.opened }}</b></div><div><span>Renovated</span><b>{{ f.reno }}</b></div><div><span>Home of</span><b>{{ f.teamsCount }}</b></div></div>
+<div class="fac-body">
+<div>
+<p>{{ f.about }}</p>
+<ul class="amen"><sc-for list="{{ f.amen }}" as="a" hint-placeholder-count="6"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{ a }}</li></sc-for></ul>
+</div>
+<div>
+<span class="lbl">Home of</span>
+<div class="hosts"><sc-for list="{{ f.teams }}" as="t" hint-placeholder-count="3"><span>{{ t }}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px"><a href="#" class="btn-dark">Virtual tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="Tickets.dc.html" class="btn-line">Events &amp; tickets</a></div>
+</div>
+</div>
+</article>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+<section class="pg-sec" data-io="">
+<div class="h-row"><div class="rv"><span class="eyebrow">Getting here</span><h2 class="h2">Campus map &amp; parking</h2></div></div>
+<div class="box map-box rv">
+<div class="box-pad" style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font: 800 28px/1 var(--f-display); text-transform: uppercase">{{ selName }}</h3>
+<ul class="side-list" style="padding: 0">
+<li><span>Address</span><b>[ADDRESS]</b></li>
+<li><span>Parking</span><b>{{ selPark }}</b></li>
+<li><span>Gates open</span><b>{{ selGates }}</b></li>
+<li><span>Accessible drop-off</span><b>Main entrance</b></li>
+</ul>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="#" class="btn-dark">Get directions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="#" class="btn-line">Parking map (PDF)</a></div>
+</div>
+<div class="map-art">
+<span class="road" style="left: 0; right: 0; top: 48%; height: 18px"></span>
+<span class="road" style="top: 0; bottom: 0; left: 38%; width: 18px"></span>
+<span class="road" style="top: 0; bottom: 0; left: 72%; width: 12px"></span>
+<span class="road" style="left: 38%; right: 0; top: 18%; height: 10px"></span>
+<sc-for list="{{ facs }}" as="f" hint-placeholder-count="6"><button class="{{ f.pinCls }}" style="left: {{ f.x }}; top: {{ f.y }}; border: 0; cursor: pointer" onClick="{{ f.pick }}" aria-label="{{ f.name }}"><span>{{ f.n }}</span></button></sc-for>
+</div>
+</div>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,720px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["stadium","heritage","electric","linen"],"default":"stadium"},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { f: 0 };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    // Reveal each block once as it scrolls into view (shared pattern across pages).
+    var root = this.root;
+    if (!root) return;
+
+    root.setAttribute('data-fonts', '');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect();  }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var out = (function () {
+    var PH = {"track": "/_blob/9ef4396cb91052da4b354d59154b11f8", "hurdles": "/_blob/a349786f863b4684a45356df58417217", "stadium": "/_blob/2ca5294d7f3ea8d01a5099a01725375e", "huddle": "/_blob/3cae6a85fde52032e38da44153288cf6", "keeper": "/_blob/41bcc624812172498f152a9435b299e7", "swim": "/_blob/b6f594b9356c867ab2b6392b46f48b85", "backstroke": "/_blob/386bc19118669d127a51fd8094c6136e", "fans": "/_blob/ab38f0f4acba85b1a6b026cc0ba5eeaa", "broken": "./photos/missing-photo.jpg"};
+    var F = [
+      { name: 'Harmon Fieldhouse', kind: 'Basketball & volleyball arena', pat: 'p-court', cap: '4,200', opened: '1968', reno: '2026', teams: ["Men's Basketball", "Women's Basketball", 'Volleyball'],
+        about: 'The heart of Ravens athletics, reopening this winter after a two-year renovation that brought fans closer to the floor and added a wraparound student section.',
+        amen: ['Center-hung videoboard', 'Courtside club seating', 'The Nest student section', 'Accessible seating on every level', 'Practice gym and film room', 'Hall of Fame concourse'], park: 'Lots B and C', gates: '60 min before tip-off', x: '52%', y: '40%', ph: 'huddle' },
+      { name: 'Ravens Stadium', kind: 'Football & lacrosse stadium', pat: 'p-field', cap: '12,500', opened: '1952', reno: '2019', teams: ['Football', "Women's Lacrosse"],
+        about: 'A horseshoe stadium with a synthetic field, lights for night games and a west-side club level added in 2019.',
+        amen: ['Synthetic turf field', 'LED field lighting', 'West-side club level', 'Family zone and kids area', 'Video scoreboard', 'Team store'], park: 'Lots A and D', gates: '90 min before kickoff', x: '22%', y: '22%', ph: 'stadium' },
+      { name: 'Ravens Indoor Track Center', kind: 'Indoor track & field', pat: 'p-track', cap: '1,800', opened: '2014', reno: '—', teams: ["Men's Track & Field", "Women's Track & Field"],
+        about: 'A 200-meter hydraulically banked track that will host the 2027 Conference Indoor Championships.',
+        amen: ['200m banked track', 'Eight-lane straightaway', 'Jumps and throws areas', 'Fully automatic timing', 'Warm-up track', 'Spectator balcony'], park: 'Lot E', gates: '60 min before first event', x: '76%', y: '62%', ph: 'hurdles' },
+      { name: 'Linden Aquatic Center', kind: 'Swimming & diving', pat: 'p-pool', cap: '900', opened: '2009', reno: '2022', teams: ["Men's Swimming & Diving", "Women's Swimming & Diving"],
+        about: 'An eight-lane, 50-meter pool with a separate diving well and seating along the full length of the deck.',
+        amen: ['50m eight-lane pool', 'Diving well with 1m and 3m boards', 'Underwater cameras', 'Deck-level seating', 'Recovery room', 'Video board'], park: 'Lot C', gates: '45 min before first event', x: '44%', y: '74%', ph: 'swim' },
+      { name: 'Northfield Soccer Complex', kind: 'Soccer', pat: 'p-pitch', cap: '2,000', opened: '2016', reno: '—', teams: ["Men's Soccer", "Women's Soccer"],
+        about: 'A natural-grass match pitch with a covered grandstand and a lighted practice field next door.',
+        amen: ['Natural grass pitch', 'Covered grandstand', 'Lighted practice field', 'Press box', 'Concessions', 'Berm seating'], park: 'Lot F', gates: '60 min before kickoff', x: '14%', y: '66%', ph: 'keeper' },
+      { name: 'Ashcombe Ballpark', kind: 'Baseball & softball', pat: 'p-lights', cap: '1,500', opened: '2011', reno: '2024', teams: ['Baseball', 'Softball'],
+        about: 'Side-by-side diamonds sharing a central concourse, clubhouse and indoor batting cages.',
+        amen: ['Twin diamonds', 'Shared concourse', 'Indoor batting cages', 'Bullpens on both fields', 'Picnic terrace', 'Video scoreboard'], park: 'Lot G', gates: '60 min before first pitch', x: '84%', y: '24%' }
+    ];
+    var sel = F[s.f];
+    return {
+      setRoot: this.setRoot,
+      facs: F.map(function (f, i) {
+        var on = s.f === i;
+        return Object.assign({}, f, { n: i + 1, on: on, src: PH[f.ph] || '', noPhoto: !PH[f.ph], teamsCount: f.teams.length + (f.teams.length === 1 ? ' team' : ' teams'),
+          itemCls: on ? 'fac-item is-on' : 'fac-item', pinCls: on ? 'map-pin is-on' : 'map-pin',
+          pick: function () { self.setState({ f: i }); } });
+      }),
+      selName: sel.name, selPark: sel.park, selGates: sel.gates
+    };
+    }).call(this);
+    out.imgErr = this.imgErr;
+    out.theme = this.props.theme ?? 'stadium';
+    return out;
+  }
+}
+</script>
+</body>
+</html>
