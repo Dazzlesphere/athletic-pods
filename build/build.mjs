@@ -39,6 +39,23 @@ export const PAGES = [
   { src: 'Coach', file: 'coach.html', label: 'Coach bio', group: "Men's Basketball" }
 ];
 
+// Switchable section views per page, shown in the presenter bar. The first
+// option of each is the default. A choice is kept for the browser tab and
+// can be shared as ?hero=rail&scores=table on the page URL.
+export const VIEWS = {
+  'index.html': [
+    { key: 'hero', label: 'Hero', options: [['classic', 'Full-bleed'], ['rail', 'Preview rail'], ['split', 'Split editorial']] },
+    { key: 'scores', label: 'Scoreboard', options: [['cards', 'Game cards'], ['spotlight', 'Spotlight'], ['table', 'Results table']] }
+  ]
+};
+
+// Applies the stored or linked views to <html> before first paint.
+function viewsScript(views) {
+  if (!views || !views.length) return '';
+  const map = Object.fromEntries(views.map(v => [v.key, v.options.map(o => o[0])]));
+  return `<script>(function(){var V=${JSON.stringify(map)},q=new URLSearchParams(location.search),d=document.documentElement;for(var k in V){var v=q.get(k);try{if(v)sessionStorage.setItem('pz-view-'+k,v);else v=sessionStorage.getItem('pz-view-'+k)}catch(e){}if(v&&v!==V[k][0]&&V[k].indexOf(v)>0)d.setAttribute('data-'+k+'-view',v)}})()</script>`;
+}
+
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -46,7 +63,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function copy(from, to) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
 
 function shell({ theme, page, title, ssr }) {
-  const nav = { theme: theme.id, page: page.file, themes: THEMES.map(t => ({ id: t.id, name: t.name, color: t.swatch[1] })), pages: PAGES.map(p => ({ file: p.file, label: p.label, group: p.group })) };
+  const views = VIEWS[page.file] || [];
+  const nav = { theme: theme.id, page: page.file, views, themes: THEMES.map(t => ({ id: t.id, name: t.name, color: t.swatch[1] })), pages: PAGES.map(p => ({ file: p.file, label: p.label, group: p.group })) };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -59,6 +77,7 @@ function shell({ theme, page, title, ssr }) {
 <link rel="stylesheet" href="${esc(FONTS)}">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/presenter.css">
+${viewsScript(views)}
 <style>body{margin:0}</style>
 <script type="importmap">{"imports":{"preact":"../assets/js/vendor/preact.mjs"}}</script>
 <link rel="modulepreload" href="../assets/js/dc/${page.src}.js">

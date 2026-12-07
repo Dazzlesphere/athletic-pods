@@ -55,6 +55,86 @@
   label.appendChild(sel);
   bar.appendChild(label);
 
+  // Section views (only on pages that offer them): switch live, no reload.
+  var views = d.views || [];
+  if (views.length) {
+    var vwrap = document.createElement('div');
+    vwrap.className = 'pz-vw';
+    var vbtn = document.createElement('button');
+    vbtn.type = 'button';
+    vbtn.className = 'pz-vbtn';
+    vbtn.setAttribute('aria-expanded', 'false');
+    vbtn.setAttribute('aria-controls', 'pz-views');
+    vbtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Views</span>';
+    var panel = document.createElement('div');
+    panel.className = 'pz-views';
+    panel.id = 'pz-views';
+    panel.hidden = true;
+    panel.setAttribute('role', 'group');
+    panel.setAttribute('aria-label', 'Section views');
+    var current = function (v) {
+      var a = document.documentElement.getAttribute('data-' + v.key + '-view');
+      return a || v.options[0][0];
+    };
+    var setView = function (v, val) {
+      var root = document.documentElement;
+      if (val === v.options[0][0]) root.removeAttribute('data-' + v.key + '-view');
+      else root.setAttribute('data-' + v.key + '-view', val);
+      store.set('pz-view-' + v.key, val);
+      try {
+        var u = new URL(window.location.href);
+        if (val === v.options[0][0]) u.searchParams.delete(v.key); else u.searchParams.set(v.key, val);
+        window.history.replaceState(null, '', u);
+      } catch (e) {}
+      syncLinks();
+    };
+    views.forEach(function (v) {
+      var row = document.createElement('div');
+      row.className = 'pz-vrow';
+      var lab = document.createElement('span');
+      lab.className = 'pz-vlabel';
+      lab.id = 'pz-vl-' + v.key;
+      lab.textContent = v.label;
+      var segv = document.createElement('div');
+      segv.className = 'pz-vseg';
+      segv.setAttribute('role', 'group');
+      segv.setAttribute('aria-labelledby', lab.id);
+      v.options.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o[1];
+        b.setAttribute('aria-pressed', String(current(v) === o[0]));
+        b.addEventListener('click', function () {
+          setView(v, o[0]);
+          segv.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+        segv.appendChild(b);
+      });
+      row.appendChild(lab);
+      row.appendChild(segv);
+      panel.appendChild(row);
+    });
+    var open = function (v) {
+      panel.hidden = !v;
+      vbtn.setAttribute('aria-expanded', String(v));
+      vbtn.classList.toggle('is-on', v);
+    };
+    vbtn.addEventListener('click', function () { open(panel.hidden); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); vbtn.focus(); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !vwrap.contains(e.target)) open(false); });
+    vwrap.appendChild(vbtn);
+    vwrap.appendChild(panel);
+    bar.appendChild(vwrap);
+  }
+
+  // Theme links carry the current view choice, so a copied link shows the same views.
+  function syncLinks() {
+    seg.querySelectorAll('a').forEach(function (a) {
+      a.href = a.getAttribute('href').split('?')[0] + window.location.search;
+    });
+  }
+  syncLinks();
+
   var hide = document.createElement('button');
   hide.type = 'button';
   hide.className = 'pz-hide';

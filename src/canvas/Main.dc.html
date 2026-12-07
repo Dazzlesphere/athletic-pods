@@ -73,10 +73,11 @@
 </article>
 
 <div class="hero-ctrl"><div class="wrap ctrl-in">
+<span class="rail-h" aria-hidden="true">Featured stories</span>
 <div class="hdots">
-<button class="hdot {{ d0 }}" onClick="{{ go0 }}" aria-label="Show slide 1: Track and Field" aria-current="{{ c0 }}"><span class="hdot-label">Track &amp; Field</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
-<button class="hdot {{ d1 }}" onClick="{{ go1 }}" aria-label="Show slide 2: Men's Basketball" aria-current="{{ c1 }}"><span class="hdot-label">Basketball</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
-<button class="hdot {{ d2 }}" onClick="{{ go2 }}" aria-label="Show slide 3: Women's Soccer" aria-current="{{ c2 }}"><span class="hdot-label">Women's Soccer</span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+<button class="hdot {{ d0 }}" onClick="{{ go0 }}" aria-label="Show slide 1: Track and Field" aria-current="{{ c0 }}"><span class="hdot-thumb"><img src="/_blob/ec79bace14b9baf6a8e5d9bcf1a1279d" alt="" loading="lazy" onError="{{ imgErr }}"></span><span class="hdot-txt"><span class="hdot-label">Track &amp; Field</span><span class="hdot-title display">Three straight. One final lap.</span></span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+<button class="hdot {{ d1 }}" onClick="{{ go1 }}" aria-label="Show slide 2: Men's Basketball" aria-current="{{ c1 }}"><span class="hdot-thumb"><img src="/_blob/931d7e20b440917cbd82420657621028" alt="" loading="lazy" onError="{{ imgErr }}"></span><span class="hdot-txt"><span class="hdot-label">Basketball</span><span class="hdot-title display">Pack the Ravens' Nest.</span></span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
+<button class="hdot {{ d2 }}" onClick="{{ go2 }}" aria-label="Show slide 3: Women's Soccer" aria-current="{{ c2 }}"><span class="hdot-thumb"><img src="/_blob/ddbb5c6197900cd05d6fae7b71f3503e" alt="" loading="lazy" onError="{{ imgErr }}"></span><span class="hdot-txt"><span class="hdot-label">Women's Soccer</span><span class="hdot-title display">Onward to the Sweet 16.</span></span><span class="bar"><span class="fill" onAnimationEnd="{{ next }}"></span></span></button>
 </div>
 <div class="count" aria-hidden="true">
 <span class="count-roll"><span class="count-strip" style="--s: {{ slide }}"><span>01</span><span>02</span><span>03</span></span></span>
@@ -119,6 +120,47 @@
 <div class="g-meta"><span>{{ g.meta }}</span><a href="Game.dc.html">{{ g.link }}</a></div>
 </article>
 </sc-for>
+</div>
+
+<div class="spot {{ spotCls }}" data-io="">
+<article class="spot-main rv" onMouseMove="{{ spot }}">
+<div class="g-top"><span>{{ feat.sport }}</span><span class="{{ feat.statusCls }}"><span class="pulse"></span>{{ feat.status }}</span></div>
+<div class="spot-teams">
+<div class="{{ feat.lCls }}"><span class="tcrest" style="background: {{ feat.lColor }}; color: {{ feat.lInk }}">{{ feat.lAbbr }}</span><span class="spot-name">{{ feat.lName }}</span></div>
+<sc-if value="{{ feat.hasScore }}" hint-placeholder-val="{{ true }}">
+<div class="spot-mid"><span class="{{ feat.lScoreCls }}" style="--to: {{ feat.lScore }}"><span class="sr">{{ feat.lScore }}</span></span><span class="spot-dash" aria-hidden="true">–</span><span class="{{ feat.rScoreCls }}" style="--to: {{ feat.rScore }}"><span class="sr">{{ feat.rScore }}</span></span></div>
+</sc-if>
+<sc-if value="{{ feat.upcoming }}" hint-placeholder-val="{{ false }}">
+<div class="spot-mid spot-when"><span class="when-d">{{ feat.when }}</span><span class="when-t">{{ feat.time }}</span></div>
+</sc-if>
+<div class="{{ feat.rCls }}"><span class="tcrest" style="background: {{ feat.rColor }}; color: {{ feat.rInk }}">{{ feat.rAbbr }}</span><span class="spot-name">{{ feat.rName }}</span></div>
+</div>
+<div class="spot-foot"><span class="spot-meta">{{ feat.meta }}</span><div class="spot-actions"><a href="Game.dc.html" class="btn-solid">{{ feat.cta }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="Game.dc.html" class="btn-ghost"><span class="roll"><span>{{ feat.cta2 }}</span><span aria-hidden="true">{{ feat.cta2 }}</span></span></a></div></div>
+</article>
+<div class="spot-list">
+<span class="spot-list-h">Also this week</span>
+<sc-for list="{{ rest }}" as="r" hint-placeholder-count="3">
+<a href="Game.dc.html" class="spot-row rv" style="--d: {{ r.d }}"><span class="tcrest" style="background: {{ r.oppColor }}; color: {{ r.oppInk }}">{{ r.oppAbbr }}</span><span class="sr-txt"><span class="sr-opp">{{ r.ha }} {{ r.oppName }}</span><span class="sr-sub">{{ r.sport }} · {{ r.date }}</span></span><span class="{{ r.resWrap }}"><span class="{{ r.resCls }}">{{ r.res }}</span>{{ r.scoreTxt }}</span></a>
+</sc-for>
+</div>
+</div>
+
+<div class="sb-tbl" data-io="">
+<table class="sb-table rv">
+<caption class="sr">Results and upcoming games this week</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Sport</th><th scope="col">Opponent</th><th scope="col">Result</th><th scope="col"><span class="sr">Links</span></th></tr></thead>
+<tbody>
+<sc-for list="{{ tableRows }}" as="g" hint-placeholder-count="4">
+<tr class="{{ g.rowCls }}">
+<td class="sb-date">{{ g.date }}</td>
+<td class="sb-sport">{{ g.sport }}</td>
+<td class="sb-opp"><span class="sb-team"><span class="tcrest" style="background: {{ g.oppColor }}; color: {{ g.oppInk }}">{{ g.oppAbbr }}</span><span><span class="sb-ha">{{ g.ha }}</span> {{ g.oppName }}</span></span></td>
+<td class="sb-res"><span class="{{ g.resWrap }}"><span class="{{ g.resCls }}">{{ g.res }}</span>{{ g.scoreTxt }}</span></td>
+<td class="sb-link"><a href="Game.dc.html" class="more">{{ g.link }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
 </div>
 <div class="scores-foot"><a href="Schedule.dc.html" class="more" style="color: #F3EFE6">Full schedule &amp; results <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
@@ -347,7 +389,21 @@ class Component extends DCLogic {
     this.observeAll();
     root.setAttribute('data-ready', '');
   }
-  componentDidUpdate() { this.observeAll(); }
+  componentDidUpdate(pp, ps) {
+    this.observeAll();
+    if (ps && ps.slide !== this.state.slide) this.syncRail();
+  }
+  // Preview-rail hero on phones: scroll the strip so the active story stays in view.
+  syncRail() {
+    var root = this.root;
+    var dots = root && root.querySelector('.hero .hdots');
+    if (!dots || dots.scrollWidth <= dots.clientWidth + 2) return;
+    var card = dots.children[this.state.slide];
+    if (!card) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pad = parseFloat(getComputedStyle(dots).paddingLeft) || 0;
+    dots.scrollTo({ left: card.offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
+  }
   setupParallax(root) {
     var sec = root.querySelector('.px');
     if (!sec) return;
@@ -402,19 +458,19 @@ class Component extends DCLogic {
       { cat: 'fb', sport: 'Football', status: 'Final', live: false, hasScore: true,
         away: 'Halston State', awayAbbr: 'HSU', awayColor: '#2563EB', awayInk: '#FFFFFF', awayScore: 24,
         home: 'Ashcombe', homeAbbr: ash.abbr, homeColor: ash.color, homeInk: ash.ink, homeScore: 31,
-        meta: 'Conf. semifinal · Nov 28', link: 'Recap' },
+        meta: 'Conf. semifinal · Nov 28', date: 'Nov 28', ord: 2, link: 'Recap' },
       { cat: 'bb', sport: "Men's Basketball", status: 'Live · 2H 12:41', live: true, hasScore: true,
         away: 'Brookline Tech', awayAbbr: 'BRK', awayColor: '#7C3AED', awayInk: '#FFFFFF', awayScore: 52,
         home: 'Ashcombe', homeAbbr: ash.abbr, homeColor: ash.color, homeInk: ash.ink, homeScore: 58,
-        meta: 'Harmon Fieldhouse', link: 'Watch' },
+        meta: 'Harmon Fieldhouse', date: 'Today', ord: 3, link: 'Watch' },
       { cat: 'sc', sport: "Women's Soccer", status: 'Final / OT', live: false, hasScore: true,
         away: 'Ashcombe', awayAbbr: ash.abbr, awayColor: ash.color, awayInk: ash.ink, awayScore: 2,
         home: 'Merrow College', homeAbbr: 'MER', homeColor: '#0F766E', homeInk: '#FFFFFF', homeScore: 1,
-        meta: 'NCAA 2nd round · Nov 27', link: 'Highlights' },
+        meta: 'NCAA 2nd round · Nov 27', date: 'Nov 27', ord: 1, link: 'Highlights' },
       { cat: 'bb', sport: "Women's Basketball", status: 'Upcoming', live: false, hasScore: false,
         away: 'vs. Calder University', awayAbbr: 'CAL', awayColor: '#B45309', awayInk: '#FFFFFF',
         when: 'Sat · Dec 5', time: '2:00 PM · Harmon Fieldhouse',
-        meta: 'Home game', link: 'Tickets' }
+        meta: 'Home game', date: 'Dec 5', ord: 4, link: 'Tickets' }
     ];
 
     var filters = [
@@ -432,14 +488,49 @@ class Component extends DCLogic {
       .map(function (g, i) {
         var aw = g.hasScore && g.awayScore > g.homeScore;
         var hw = g.hasScore && g.homeScore > g.awayScore;
+        // Ashcombe's side of the game, for the spotlight and results-table views.
+        var atHome = !g.hasScore || g.home === 'Ashcombe';
+        var opp = !g.hasScore
+          ? { name: g.away.replace(/^vs\. /, ''), abbr: g.awayAbbr, color: g.awayColor, ink: g.awayInk }
+          : atHome ? { name: g.away, abbr: g.awayAbbr, color: g.awayColor, ink: g.awayInk, score: g.awayScore }
+          : { name: g.home, abbr: g.homeAbbr, color: g.homeColor, ink: g.homeInk, score: g.homeScore };
+        var mine = g.hasScore ? (atHome ? g.homeScore : g.awayScore) : null;
+        var res = !g.hasScore ? '' : g.live ? 'Live' : mine > opp.score ? 'W' : 'L';
         return Object.assign({}, g, {
           d: i,
           upcoming: !g.hasScore,
           statusCls: g.live ? 'status live' : 'status',
           awayCls: aw ? 'team win' : 'team',
-          homeCls: hw ? 'team win' : 'team'
+          homeCls: hw ? 'team win' : 'team',
+          ha: atHome ? 'vs.' : 'at',
+          oppName: opp.name, oppAbbr: opp.abbr, oppColor: opp.color, oppInk: opp.ink,
+          res: res,
+          resCls: res === 'W' ? 'res-tag w' : res === 'L' ? 'res-tag l' : res === 'Live' ? 'res-tag live' : 'res-tag none',
+          resWrap: g.hasScore ? 'res' : 'res up',
+          scoreTxt: g.hasScore ? mine + '–' + opp.score : (g.time || '').split(' · ')[0],
+          rowCls: g.live ? 'is-live' : ''
         });
       });
+
+    // Spotlight view: the live game leads, then the next game, then the latest result.
+    var feat = games.filter(function (g) { return g.live; })[0] || games.filter(function (g) { return g.upcoming; })[0] || games[0];
+    var rest = games.filter(function (g) { return g !== feat; }).map(function (g, i) { return Object.assign({}, g, { d: i + 1 }); });
+    var side = function (name, abbr, color, ink, score, won) {
+      return { name: name, abbr: abbr, color: color, ink: ink, score: score, cls: won ? 'spot-team win' : 'spot-team', scoreCls: won || !feat.hasScore || feat.live ? 'score' : 'score dim' };
+    };
+    var L = feat.hasScore ? side(feat.away, feat.awayAbbr, feat.awayColor, feat.awayInk, feat.awayScore, !feat.live && feat.awayScore > feat.homeScore)
+      : side(feat.oppName, feat.oppAbbr, feat.oppColor, feat.oppInk, null, false);
+    var R = feat.hasScore ? side(feat.home, feat.homeAbbr, feat.homeColor, feat.homeInk, feat.homeScore, !feat.live && feat.homeScore > feat.awayScore)
+      : side('Ashcombe', ash.abbr, ash.color, ash.ink, null, false);
+    var ctas = { Watch: 'Watch live', Recap: 'Read the recap', Highlights: 'Watch highlights', Tickets: 'Get tickets' };
+    var spotFeat = {
+      sport: feat.sport, status: feat.status, statusCls: feat.statusCls, meta: feat.meta,
+      hasScore: feat.hasScore, upcoming: feat.upcoming, when: feat.when, time: feat.time,
+      lName: L.name, lAbbr: L.abbr, lColor: L.color, lInk: L.ink, lScore: L.score, lCls: L.cls, lScoreCls: L.scoreCls,
+      rName: R.name, rAbbr: R.abbr, rColor: R.color, rInk: R.ink, rScore: R.score, rCls: R.cls, rScoreCls: R.scoreCls,
+      cta: ctas[feat.link] || feat.link,
+      cta2: feat.hasScore ? 'Box score' : 'Game preview'
+    };
 
     return {
       setRoot: this.setRoot,
@@ -467,6 +558,10 @@ class Component extends DCLogic {
       }),
       tabIdx: tabIdx,
       games: games,
+      tableRows: games.slice().sort(function (a, b) { return a.ord - b.ord; }),
+      feat: spotFeat,
+      rest: rest,
+      spotCls: rest.length ? '' : 'solo',
       spot: this.spot,
       menuOpen: this.state.menu,
       menuCls: this.state.menu ? 'is-open' : '',
