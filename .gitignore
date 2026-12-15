@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+check-report.json
+before.json
+after.json
+shots/

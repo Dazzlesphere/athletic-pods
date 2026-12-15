@@ -44,6 +44,7 @@ docs/            Built site, served by GitHub Pages
 src/canvas/      Source designs (.dc.html) from the Claude design canvas
 src/photos/      Source photos
 build/           Build scripts
+tools/check/     Page checks: render and console errors, spacing, screenshots
 ```
 
 ## How the build works
@@ -61,6 +62,7 @@ npm install
 npm run tokens   # optional: refresh docs/theme/tokens from site.css
 npm run build    # writes docs/
 npm run serve    # http://localhost:8080
+npm run check    # every page renders, no console errors, section spacing (see tools/check/)
 ```
 
 ## Theme-builder notes
