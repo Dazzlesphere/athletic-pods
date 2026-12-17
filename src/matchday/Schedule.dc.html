@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Men's Basketball Schedule — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./matchday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ rootCls }}" data-theme="{{ theme }}" id="top" ref="{{ setRoot }}">
+<dc-import name="MdHeader" current="scores" hint-size="100%,69px"></dc-import>
+<dc-import name="MdSportNav" active="schedule" hint-size="100%,240px"></dc-import>
+
+<section class="md-sec" aria-labelledby="sched-h">
+<div class="md-wrap">
+<div class="md-toolbar">
+<h2 class="md-d md-h2" id="sched-h">Schedule &amp; results</h2>
+<div class="md-push md-toolbar" style="margin: 0">
+<label class="md-select"><span>Season</span><select><option>2026–27</option><option>2025–26</option><option>2024–25</option></select></label>
+<div class="md-seg" role="group" aria-label="View">
+<button type="button" onClick="{{ setList }}" aria-pressed="{{ isListS }}">List</button>
+<button type="button" onClick="{{ setCal }}" aria-pressed="{{ isCalS }}">Calendar</button>
+</div>
+</div>
+</div>
+<div class="md-toolbar">
+<div class="md-chips" role="group" aria-label="Filter games">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" class="md-chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button></sc-for>
+</div>
+<div class="md-chiprow md-push"><span><b>6–1</b> overall</span><span>Home 3–0</span><span>Away 2–1</span><span>Neutral 1–0</span><span>Conf. 2–0</span></div>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div data-io="">
+<sc-for list="{{ months }}" as="mo" hint-placeholder-count="3">
+<h3 class="md-d md-month">{{ mo.name }}</h3>
+<div class="md-games">
+<sc-for list="{{ mo.games }}" as="g" hint-placeholder-count="5">
+<article class="md-tile md-grow rv" style="--d: {{ g.dd }}">
+<div class="md-gdate"><b>{{ g.d }}</b><span>{{ g.dow }}</span></div>
+<span class="md-crest lg" style="background: {{ g.col }}" aria-hidden="true">{{ g.ab }}</span>
+<div class="md-gopp"><b>{{ g.vs }} {{ g.opp }}</b><span><span class="{{ g.haCls }}">{{ g.haLbl }}</span><sc-if value="{{ g.conf }}" hint-placeholder-val="{{ false }}"><span class="md-ha">Conf</span></sc-if>{{ g.venue }}</span></div>
+<div class="md-gres">
+<sc-if value="{{ g.played }}" hint-placeholder-val="{{ true }}"><b><span class="{{ g.resCls }}">{{ g.res }}</span> {{ g.score }}</b><small>Final</small></sc-if>
+<sc-if value="{{ g.upcoming }}" hint-placeholder-val="{{ false }}"><b>{{ g.time }}</b><small>{{ g.tv }}</small></sc-if>
+</div>
+<div class="md-glinks">
+<sc-if value="{{ g.played }}" hint-placeholder-val="{{ true }}"><a href="Game.dc.html">Box score</a><a href="Article.dc.html">Recap</a><a href="#">Photos</a></sc-if>
+<sc-if value="{{ g.upcoming }}" hint-placeholder-val="{{ false }}"><a href="Tickets.dc.html">Tickets</a><a href="#">Preview</a><a href="#">Watch</a></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ noGames }}" hint-placeholder-val="{{ false }}"><p class="md-tile md-empty">No games match this filter.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCal }}" hint-placeholder-val="{{ false }}">
+<div class="md-tile md-cal">
+<div class="md-cal-head">
+<button type="button" class="md-icon" onClick="{{ calPrev }}" aria-label="Previous month" disabled="{{ calFirst }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<h3 class="md-d" aria-live="polite">{{ calTitle }}</h3>
+<button type="button" class="md-icon" onClick="{{ calNext }}" aria-label="Next month" disabled="{{ calLast }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div class="md-cal-grid">
+<sc-for list="{{ dows }}" as="w" hint-placeholder-count="7"><div class="md-cal-dow">{{ w }}</div></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><div class="{{ c.cls }}"><span>{{ c.n }}</span><sc-for list="{{ c.evs }}" as="e" hint-placeholder-count="0"><a href="{{ e.href }}" class="{{ e.cls }}"><b>{{ e.t }}</b><span>{{ e.m }}</span></a></sc-for></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div class="md-legend">
+<span><span class="md-ha home">Home</span> Harmon Fieldhouse</span>
+<span><span class="md-ha">Away</span></span>
+<span><span class="md-ha">Neutral</span> Tournament site</span>
+<span><span class="md-ha">Conf</span> Conference game</span>
+<span class="md-push"><a href="#">Add to calendar</a><a href="#">Print schedule</a></span>
+</div>
+</div>
+</section>
+
+<dc-import name="MdFooter" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["floodlight","clubhouse","scorecard","spirit"],"default":"floodlight"},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { view: 'list', filter: 'all', cal: 0 };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+  }
+  componentDidMount() {
+    var root = this.root;
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var motion = this.props.motion ?? true;
+    var sched = [
+      { m: 'November', d: 'Nov 6', dow: 'Fri', opp: 'Wexford College', ab: 'WEX', col: '#475569', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', res: 'W', score: '88–61' },
+      { m: 'November', d: 'Nov 10', dow: 'Tue', opp: 'Dunmore', ab: 'DUN', col: '#9333EA', ha: 'away', conf: false, venue: 'Dunmore, Pa.', res: 'W', score: '74–70' },
+      { m: 'November', d: 'Nov 14', dow: 'Sat', opp: 'Ostrander', ab: 'OST', col: '#B91C1C', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', res: 'W', score: '79–58' },
+      { m: 'November', d: 'Nov 18', dow: 'Wed', opp: 'Calder University', ab: 'CAL', col: '#B45309', ha: 'away', conf: false, venue: 'Calder, Vt.', res: 'L', score: '66–71' },
+      { m: 'November', d: 'Nov 21', dow: 'Sat', opp: 'Merrow College', ab: 'MER', col: '#0F766E', ha: 'neutral', conf: false, venue: 'Lakeside Classic · Albany, N.Y.', res: 'W', score: '70–63' },
+      { m: 'November', d: 'Nov 25', dow: 'Wed', opp: 'Halston State', ab: 'HSU', col: '#2563EB', ha: 'away', conf: true, venue: 'Halston, Mass.', res: 'W', score: '77–72' },
+      { m: 'November', d: 'Nov 30', dow: 'Mon', opp: 'Brookline Tech', ab: 'BRK', col: '#7C3AED', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', res: 'W', score: '81–70' },
+      { m: 'December', d: 'Dec 9', dow: 'Wed', opp: 'Pellham', ab: 'PEL', col: '#0F766E', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', time: '7:00 PM', tv: 'Ravens TV' },
+      { m: 'December', d: 'Dec 12', dow: 'Sat', opp: 'Ridgeway', ab: 'RDG', col: '#1D4ED8', ha: 'away', conf: true, venue: 'Ridgeway, Conn.', time: '4:00 PM', tv: 'ESPN+' },
+      { m: 'December', d: 'Dec 19', dow: 'Sat', opp: 'Kessler', ab: 'KES', col: '#BE123C', ha: 'home', conf: false, venue: 'Harmon Fieldhouse', time: '2:00 PM', tv: 'Ravens TV' },
+      { m: 'December', d: 'Dec 22', dow: 'Tue', opp: 'Whitcombe', ab: 'WHT', col: '#4D7C0F', ha: 'neutral', conf: false, venue: 'Holiday Showcase · Boston, Mass.', time: '6:30 PM', tv: 'NESN' },
+      { m: 'January', d: 'Jan 2', dow: 'Sat', opp: 'Marlowe State', ab: 'MAR', col: '#A16207', ha: 'away', conf: true, venue: 'Marlowe, N.H.', time: '1:00 PM', tv: 'ESPN+' },
+      { m: 'January', d: 'Jan 6', dow: 'Wed', opp: 'Dunmore', ab: 'DUN', col: '#9333EA', ha: 'home', conf: true, venue: 'Harmon Fieldhouse', time: '7:00 PM', tv: 'Ravens TV' },
+      { m: 'January', d: 'Jan 9', dow: 'Sat', opp: 'Halston State', ab: 'HSU', col: '#2563EB', ha: 'home', conf: true, venue: 'Harmon Fieldhouse · Rivalry Night', time: '7:00 PM', tv: 'NESN' }
+    ];
+    var f = s.filter;
+    var hit = function (g) { return f === 'all' || (f === 'conf' ? g.conf : g.ha === f); };
+    var dec = function (g, i) {
+      return Object.assign({}, g, {
+        dd: i % 6,
+        vs: g.ha === 'away' ? 'at' : 'vs.',
+        haCls: 'md-ha ' + g.ha,
+        haLbl: g.ha === 'home' ? 'Home' : (g.ha === 'away' ? 'Away' : 'Neutral'),
+        played: !!g.res, upcoming: !g.res,
+        resCls: g.res === 'W' ? 'md-w' : 'md-l'
+      });
+    };
+    var names = [['November', 'November 2026'], ['December', 'December 2026'], ['January', 'January 2027']];
+    var months = names.map(function (nm) {
+      return { name: nm[1], games: sched.filter(function (g) { return g.m === nm[0] && hit(g); }).map(dec) };
+    }).filter(function (mo) { return mo.games.length; });
+    var filters = [['all', 'All games'], ['home', 'Home'], ['away', 'Away'], ['conf', 'Conference']].map(function (x) {
+      return { label: x[1], on: f === x[0] ? 'true' : 'false', pick: function () { self.setState({ filter: x[0] }); } };
+    });
+    // Calendar: Nov 2026 – Jan 2027
+    var cm = [[2026, 10, 'November 2026'], [2026, 11, 'December 2026'], [2027, 0, 'January 2027']][s.cal];
+    var mon = { Nov: 10, Dec: 11, Jan: 0 };
+    var first = new Date(cm[0], cm[1], 1).getDay();
+    var days = new Date(cm[0], cm[1] + 1, 0).getDate();
+    var prevDays = new Date(cm[0], cm[1], 0).getDate();
+    var now = new Date();
+    var cells = [];
+    for (var k = 0; k < first; k++) cells.push({ n: prevDays - first + 1 + k, cls: 'md-day out', evs: [] });
+    for (var d = 1; d <= days; d++) {
+      var evs = sched.filter(function (g) { var p = g.d.split(' '); return mon[p[0]] === cm[1] && +p[1] === d && hit(g); }).map(function (g) {
+        return { href: g.res ? 'Game.dc.html' : 'Tickets.dc.html', cls: g.ha === 'home' ? 'md-ev' : 'md-ev away', t: (g.ha === 'away' ? 'at ' : 'vs. ') + g.ab, m: g.res ? (g.res + ' ' + g.score) : g.time };
+      });
+      var today = now.getFullYear() === cm[0] && now.getMonth() === cm[1] && now.getDate() === d;
+      cells.push({ n: d, cls: today ? 'md-day today' : 'md-day', evs: evs });
+    }
+    var tail = (7 - cells.length % 7) % 7;
+    for (var t = 1; t <= tail; t++) cells.push({ n: t, cls: 'md-day out', evs: [] });
+    return {
+      setRoot: this.setRoot,
+      rootCls: motion ? 'ath md' : 'ath md motion-off',
+      theme: this.props.theme ?? 'floodlight',
+      isList: s.view === 'list', isCal: s.view === 'cal',
+      isListS: s.view === 'list' ? 'true' : 'false', isCalS: s.view === 'cal' ? 'true' : 'false',
+      setList: function () { self.setState({ view: 'list' }); },
+      setCal: function () { self.setState({ view: 'cal' }); },
+      filters: filters, months: months, noGames: months.length === 0,
+      calTitle: cm[2], dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], cells: cells,
+      calFirst: s.cal === 0, calLast: s.cal === 2,
+      calPrev: function () { self.setState({ cal: Math.max(0, s.cal - 1) }); },
+      calNext: function () { self.setState({ cal: Math.min(2, s.cal + 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

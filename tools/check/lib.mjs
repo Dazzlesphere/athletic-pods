@@ -60,6 +60,15 @@ const FONT_FILES = [
   ['@fontsource-variable/archivo', ['wdth', 'wdth-italic'], [["'Archivo Variable'", "'Archivo'"]]],
   ['@fontsource/manrope', ['400', '500', '600', '700', '800']],
   ['@fontsource/inter-tight', ['500', '600', '700', '800']],
+  // Matchday family
+  ['@fontsource/big-shoulders-display', ['700', '800', '900']],
+  ['@fontsource/ibm-plex-sans', ['400', '500', '600', '700']],
+  ['@fontsource/ibm-plex-mono', ['500', '600']],
+  ['@fontsource/fraunces', ['500', '600', '700']],
+  ['@fontsource/work-sans', ['400', '500', '600', '700']],
+  ['@fontsource/space-grotesk', ['400', '500', '600', '700']],
+  ['@fontsource/bricolage-grotesque', ['600', '800']],
+  ['@fontsource/dm-sans', ['400', '500', '700']],
 ];
 let fontCss = null;
 function buildFontCss() {

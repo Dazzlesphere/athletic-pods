@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matchday sport header and section tabs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./matchday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<section class="md-sq" aria-label="Men's Basketball">
+<div class="md-wrap">
+<nav class="md-crumbs" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a><span aria-hidden="true">/</span><a href="Sports.dc.html">Sports</a><span aria-hidden="true">/</span><span>Men's Basketball</span></nav>
+<div class="md-tile md-sq-card">
+<div class="md-sq-id">
+<span class="md-mark" aria-hidden="true">A</span>
+<div>
+<h1 class="md-d">Men's Basketball</h1>
+<div class="md-chiprow"><span>2026–27 season</span><span><b>6–1</b> overall</span><span><b>2–0</b> conference</span><span>Head coach <b>Dana Whitfield</b></span></div>
+</div>
+</div>
+<a href="Schedule.dc.html" class="md-sq-next">
+<span class="md-crest lg" style="background: #0F766E" aria-hidden="true">PEL</span>
+<span><small>Next game</small><b>vs. Pellham</b><small>Wed, Dec 9 · 7:00 PM · Harmon Fieldhouse</small></span>
+</a>
+</div>
+</div>
+<div class="md-tabs">
+<div class="md-wrap">
+<nav aria-label="Men's Basketball sections">
+<a href="Sport.dc.html" aria-current="{{ aHome }}">Overview</a>
+<a href="Schedule.dc.html" aria-current="{{ aSchedule }}">Schedule</a>
+<a href="Roster.dc.html" aria-current="{{ aRoster }}">Roster</a>
+<a href="Stats.dc.html" aria-current="{{ aStats }}">Stats</a>
+<a href="News.dc.html" aria-current="{{ aNews }}">News</a>
+<a href="Coach.dc.html" aria-current="{{ aCoach }}">Coaches</a>
+<a href="Tickets.dc.html">Tickets</a>
+<a href="#">Archives</a>
+</nav>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","schedule","roster","stats","news","coach"],"default":"home"},"$preview":{"width":1440,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var a = this.props.active ?? 'home';
+    var on = function (k) { return a === k ? 'page' : null; };
+    return { aHome: on('home'), aSchedule: on('schedule'), aRoster: on('roster'), aStats: on('stats'), aNews: on('news'), aCoach: on('coach') };
+  }
+}
+</script>
+</body>
+</html>

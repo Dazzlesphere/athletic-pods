@@ -1,5 +1,5 @@
-// Presenter bar: switch theme on the same page, jump between pages,
-// or hide the bar. Not part of the site design.
+// Presenter bar: switch family or theme on the same page, jump between
+// pages, or hide the bar. Not part of the site design.
 (function () {
   var dataEl = document.getElementById('presenter-data');
   if (!dataEl) return;
@@ -16,10 +16,33 @@
 
   var home = document.createElement('a');
   home.className = 'pz-home';
-  home.href = '../index.html';
-  home.title = 'All themes and pages';
+  var root = d.root || '../';
+  home.href = root + 'index.html';
+  home.title = 'All families, themes and pages';
   home.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Mockups</span>';
   bar.appendChild(home);
+
+  // Family switch: same page in the other family (its home if it doesn't have
+  // that page yet), in the variation at the same position.
+  var fams = d.families || [];
+  if (fams.length > 1) {
+    var flab = document.createElement('label');
+    flab.className = 'pz-pages pz-fam';
+    var fsel = document.createElement('select');
+    fsel.setAttribute('aria-label', 'Theme family');
+    var pos = Math.max(0, d.themes.map(function (t) { return t.id; }).indexOf(d.theme));
+    fams.forEach(function (f) {
+      var o = document.createElement('option');
+      var v = f.variations[Math.min(pos, f.variations.length - 1)];
+      o.value = f.id === d.family ? '' : root + f.dir + v + '/' + (f.pages.indexOf(d.page) >= 0 ? d.page : 'index.html');
+      o.textContent = f.name;
+      if (f.id === d.family) o.selected = true;
+      fsel.appendChild(o);
+    });
+    fsel.addEventListener('change', function () { if (fsel.value) window.location.href = fsel.value + window.location.search; });
+    flab.appendChild(fsel);
+    bar.appendChild(flab);
+  }
 
   var seg = document.createElement('div');
   seg.className = 'pz-seg';

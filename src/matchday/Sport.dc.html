@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Men's Basketball — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./matchday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ rootCls }}" data-theme="{{ theme }}" id="top" ref="{{ setRoot }}">
+<dc-import name="MdHeader" current="sports" hint-size="100%,69px"></dc-import>
+<dc-import name="MdSportNav" active="home" hint-size="100%,240px"></dc-import>
+
+<section class="md-sec" aria-label="Next game and latest result">
+<div class="md-wrap md-grid" data-io="">
+<div class="md-tile md-nextgame c7 rv">
+<span class="md-game-top"><span>Next game · Conference</span><span class="md-ha home">Home</span></span>
+<div class="md-vs"><span class="md-crest lg ash" aria-hidden="true">ASH</span><em>vs.</em><span class="md-crest lg" style="background: #0F766E" aria-hidden="true">PEL</span></div>
+<h2 class="md-d">Ravens vs. Pellham</h2>
+<span class="md-meta" style="font-size: 15px">Wed, Dec 9 · 7:00 PM · Harmon Fieldhouse · Ravens TV</span>
+<div class="md-clock" aria-label="Time until tip-off">
+<div><b>{{ cdD }}</b><span>Days</span></div>
+<div><b>{{ cdH }}</b><span>Hours</span></div>
+<div><b>{{ cdM }}</b><span>Mins</span></div>
+</div>
+<div class="md-acts" style="margin-top: auto"><a href="Tickets.dc.html" class="md-btn">Get tickets</a><a href="#" class="md-btn ghost">Game preview</a></div>
+</div>
+
+<div class="md-tile md-result c5 rv" style="--d: 1">
+<span class="md-game-top"><span>Latest result · Mon, Nov 30</span><span class="md-pill">Final</span></span>
+<div class="md-result-row win"><span class="md-crest lg ash" aria-hidden="true">ASH</span><b>Ashcombe</b><strong class="md-num">81</strong></div>
+<div class="md-result-row"><span class="md-crest lg" style="background: #7C3AED" aria-hidden="true">BRK</span><b>Brookline Tech</b><strong class="md-num">70</strong></div>
+<a href="Player.dc.html" class="md-perf"><span class="md-avatar" aria-hidden="true"><svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="42"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z"></path></svg></span><div><b>Malik Hayes</b><span>24 pts · 7 ast · 3-6 3PT</span></div></a>
+<a href="Player.dc.html" class="md-perf"><span class="md-avatar" aria-hidden="true"><svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="42"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z"></path></svg></span><div><b>Sam Okoro</b><span>16 pts · 11 reb</span></div></a>
+<div class="md-links" style="margin-top: auto"><a href="Game.dc.html">Box score</a><a href="Article.dc.html">Recap</a><a href="#">Highlights</a></div>
+</div>
+</div>
+</section>
+
+<section class="md-sec" aria-labelledby="upc-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="upc-h">On the schedule</h2><a href="Schedule.dc.html" class="md-more">Full schedule →</a></div>
+<div class="md-rail" data-io="">
+<sc-for list="{{ upcoming }}" as="g" hint-placeholder-count="5">
+<a href="#" class="md-tile md-upc rv" style="--d: {{ g.d }}">
+<span class="md-game-top"><span class="md-crest" style="background: {{ g.col }}" aria-hidden="true">{{ g.ab }}</span><span class="{{ g.haCls }}">{{ g.ha }}</span></span>
+<b>{{ g.opp }}</b><small>{{ g.when }}</small><small>{{ g.tv }}</small>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="md-sec" aria-labelledby="num-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="num-h">By the numbers</h2><a href="Stats.dc.html" class="md-more">Full stats →</a></div>
+<div class="md-statgrid4" data-io="">
+<div class="md-tile md-bigstat rv"><span class="md-num">76.4</span><span>Points per game</span></div>
+<div class="md-tile md-bigstat rv" style="--d: 1"><span class="md-num">+10.0</span><span>Scoring margin</span></div>
+<div class="md-tile md-bigstat rv" style="--d: 2"><span class="md-num">48.9%</span><span>Field goal percentage</span></div>
+<div class="md-tile md-bigstat rv" style="--d: 3"><span class="md-num">W3</span><span>Current streak</span></div>
+</div>
+</div>
+</section>
+
+<section class="md-sec" aria-labelledby="five-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="five-h">Starting five</h2><a href="Roster.dc.html" class="md-more">Full roster →</a></div>
+<div class="md-rail md-players" data-io="">
+<sc-for list="{{ five }}" as="p" hint-placeholder-count="5">
+<a href="Player.dc.html" class="md-tile md-player rv" style="--d: {{ p.d }}">
+<span class="md-avatar" aria-hidden="true"><svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="42"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z"></path></svg><i>{{ p.n }}</i></span>
+<h3 class="md-d"><small>{{ p.first }}</small>{{ p.last }}</h3>
+<span class="md-chiprow"><span>{{ p.pos }}</span><span>{{ p.ht }}</span><span>{{ p.yr }}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="md-sec" aria-labelledby="mnews-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="mnews-h">Men's Basketball news</h2><a href="News.dc.html" class="md-more">All stories →</a></div>
+<div class="md-newscards md-swipe" data-io="">
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
+<a href="Article.dc.html" class="md-tile md-ncard rv" style="--d: {{ n.d }}">
+<span class="md-thumb"><span class="md-art" aria-hidden="true"></span><img class="md-photo" src="{{ n.src }}" alt="{{ n.title }}" loading="lazy" onError="{{ imgErr }}"><span class="md-fail"><b>Image unavailable</b>{{ n.title }}</span></span>
+<div class="md-tbody"><span class="md-meta">{{ n.meta }}</span><h3>{{ n.title }}</h3></div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="MdFooter" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["floodlight","clubhouse","scorecard","spirit"],"default":"floodlight"},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { t: 0 };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+    // If a photo fails to load, mark its frame so the designed fallback shows.
+    this.imgErr = function (e) { var box = e.currentTarget.parentElement; if (box) box.classList.add('is-broken'); };
+  }
+  componentDidMount() {
+    var root = this.root, me = this;
+    if (!root) return;
+    this.tick = setInterval(function () { me.setState({ t: Date.now() }); }, 30000);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); clearInterval(this.tick); }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+  renderVals() {
+    var motion = this.props.motion ?? true;
+    var tip = new Date(2026, 11, 9, 19, 0, 0).getTime();
+    var left = Math.max(0, tip - Date.now());
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var up = [
+      ['RDG', '#1D4ED8', 'at Ridgeway', 'away', 'Sat, Dec 12 · 4:00 PM', 'ESPN+'],
+      ['KES', '#BE123C', 'vs. Kessler', 'home', 'Sat, Dec 19 · 2:00 PM', 'Ravens TV'],
+      ['WHT', '#4D7C0F', 'vs. Whitcombe', 'neutral', 'Tue, Dec 22 · 6:30 PM', 'Holiday Showcase · NESN'],
+      ['MAR', '#A16207', 'at Marlowe State', 'away', 'Sat, Jan 2 · 1:00 PM', 'ESPN+'],
+      ['DUN', '#9333EA', 'vs. Dunmore', 'home', 'Wed, Jan 6 · 7:00 PM', 'Ravens TV']
+    ];
+    var five = [
+      [0, 'Malik', 'Hayes', 'G', "6'3\"", 'Jr.'], [3, 'Ezra', 'Collins', 'G', "6'4\"", 'Sr.'], [5, 'Andre', 'Lucas', 'F', "6'7\"", 'Sr.'],
+      [10, 'Sam', 'Okoro', 'F', "6'8\"", 'Jr.'], [32, 'Marcus', 'Reed', 'C', "6'11\"", 'Jr.']
+    ];
+    var news = [
+      ['Hayes scores 24 as Ravens pull away from Brookline Tech', 'Recap · Nov 30, 2026', '/_blob/3cae6a85fde52032e38da44153288cf6'],
+      ['Okoro posts third double-double in road win at Halston State', 'Recap · Nov 25, 2026', '/_blob/ab38f0f4acba85b1a6b026cc0ba5eeaa'],
+      ['Pellham preview: Ravens open December with a conference test', 'Preview · Dec 1, 2026', '/_blob/2ca5294d7f3ea8d01a5099a01725375e']
+    ];
+    return {
+      setRoot: this.setRoot,
+      imgErr: this.imgErr,
+      rootCls: motion ? 'ath md' : 'ath md motion-off',
+      theme: this.props.theme ?? 'floodlight',
+      cdD: pad(Math.floor(left / 86400000)),
+      cdH: pad(Math.floor(left / 3600000) % 24),
+      cdM: pad(Math.floor(left / 60000) % 60),
+      upcoming: up.map(function (g, i) {
+        return { ab: g[0], col: g[1], opp: g[2], ha: g[3] === 'home' ? 'Home' : (g[3] === 'away' ? 'Away' : 'Neutral'), haCls: 'md-ha ' + g[3], when: g[4], tv: g[5], d: i };
+      }),
+      five: five.map(function (p, i) { return { n: p[0], first: p[1], last: p[2], pos: p[3], ht: p[4], yr: p[5], d: i }; }),
+      news: news.map(function (n, i) { return { title: n[0], meta: n[1], src: n[2], d: i }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

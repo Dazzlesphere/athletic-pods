@@ -56,6 +56,17 @@ section.dev{padding:0 0 80px}
 .dev li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--text2);font-size:14px}
 .dev li b{display:block;color:var(--ink);margin-bottom:4px;font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);font-size:13px}
+.fam{padding:8px 0 72px}
+.fam-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px;padding-top:28px;border-top:1px solid var(--line)}
+.fam-head h2{font-size:34px;letter-spacing:-.02em;margin-top:6px}
+.fam-head p{max-width:46ch;margin:0;color:var(--text2)}
+.fam .grid{padding-bottom:0}
+.meta h3{font-size:22px;letter-spacing:-.01em;margin:0}
+.jump{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.jump a{display:flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;min-width:200px}
+.jump a span{font-size:13px;color:var(--text2)}
+.jump a:hover{border-color:var(--ink)}
+.gap{height:40px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:860px){.grid,.dev ul{grid-template-columns:1fr}header.top{padding-top:44px}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}.shot img,.links .go span{transition:none}}
@@ -64,18 +75,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);f
 <body>
 <header class="top wrap">
   <div class="kicker">Ashcombe Ravens · Website mockups</div>
-  <h1>Four themes, one athletics site.</h1>
-  <p class="lede">The same content and the same 14 pages, from the home page to box scores and coach bios, styled four ways. Every link keeps you in the theme you are viewing.</p>
-  <div class="hint">Use the <b>bar at the bottom</b> of any page to switch theme on the same page.</div>
+  <h1>One athletics site, two theme families.</h1>
+  <p class="lede">Each family is its own layout with four variations on it, over the same content and the same 14 pages, from the home page to box scores and coach bios. Every link keeps you in the family and theme you are viewing.</p>
+  <nav class="jump" aria-label="Families"><a href="#arena"><b>Arena</b><span>Full-bleed &amp; editorial</span></a><a href="#matchday"><b>Matchday</b><span>App-like &amp; scores first</span></a></nav>
+  <div class="hint">Use the <b>bar at the bottom</b> of any page to switch family or theme on the same page.</div>
 </header>
 <main>
-  <div class="wrap grid">
+  <section class="fam wrap" id="arena" aria-labelledby="fam-arena">
+    <div class="fam-head"><div><span class="kicker">Family 1 · 14 pages</span><h2 id="fam-arena">Arena</h2></div><p>A full-bleed hero carousel, a mega menu, scrolling bands and big condensed headlines.</p></div>
+    <div class="grid">
     <article class="card" style="--d:0ms">
       <a class="shot" href="stadium/index.html" aria-label="Open the Stadium home page">
         <img src="assets/previews/stadium.jpg" alt="" width="1200" height="750" loading="eager">
       </a>
       <div class="meta">
-        <div class="row"><h2>Stadium</h2><span class="tag">Bold &amp; dark</span></div>
+        <div class="row"><h3>Stadium</h3><span class="tag">Bold &amp; dark</span></div>
         <p>Night-game energy: deep ink, signal orange, condensed display type and slow gradient orbs.</p>
         <div class="row small"><span class="sw"><i style="background:#0D1117"></i><i style="background:#FF5A1F"></i><i style="background:#F3EFE6"></i></span><span>Barlow Condensed · Inter</span></div>
         <div class="links"><a class="go" href="stadium/index.html">Open home <span aria-hidden="true">→</span></a><a href="stadium/sport.html">Sport hub</a><a href="stadium/player.html">Player bio</a></div>
@@ -86,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);f
         <img src="assets/previews/heritage.jpg" alt="" width="1200" height="750" loading="eager">
       </a>
       <div class="meta">
-        <div class="row"><h2>Heritage</h2><span class="tag">Classic collegiate</span></div>
+        <div class="row"><h3>Heritage</h3><span class="tag">Classic collegiate</span></div>
         <p>Navy and gold with slab serifs, pinstripes, double rules and squared corners.</p>
         <div class="row small"><span class="sw"><i style="background:#0F1C38"></i><i style="background:#C9A44C"></i><i style="background:#F5F0E3"></i></span><span>Zilla Slab · Source Sans 3</span></div>
         <div class="links"><a class="go" href="heritage/index.html">Open home <span aria-hidden="true">→</span></a><a href="heritage/sport.html">Sport hub</a><a href="heritage/player.html">Player bio</a></div>
@@ -97,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);f
         <img src="assets/previews/electric.jpg" alt="" width="1200" height="750" loading="lazy">
       </a>
       <div class="meta">
-        <div class="row"><h2>Electric Glass</h2><span class="tag">Modern &amp; trendy</span></div>
+        <div class="row"><h3>Electric Glass</h3><span class="tag">Modern &amp; trendy</span></div>
         <p>Aurora gradients, frosted glass cards, volt accents and angled sections.</p>
         <div class="row small"><span class="sw"><i style="background:#070B22"></i><i style="background:#C6FF3D"></i><i style="background:#3A63FF"></i></span><span>Archivo · Manrope</span></div>
         <div class="links"><a class="go" href="electric/index.html">Open home <span aria-hidden="true">→</span></a><a href="electric/sport.html">Sport hub</a><a href="electric/player.html">Player bio</a></div>
@@ -108,24 +122,78 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--text2);f
         <img src="assets/previews/linen.jpg" alt="" width="1200" height="750" loading="lazy">
       </a>
       <div class="meta">
-        <div class="row"><h2>Linen</h2><span class="tag">Minimal &amp; neutral</span></div>
+        <div class="row"><h3>Linen</h3><span class="tag">Minimal &amp; neutral</span></div>
         <p>Quiet sand and charcoal, sentence-case type, tapered shadows and woven textures.</p>
         <div class="row small"><span class="sw"><i style="background:#1F1E1B"></i><i style="background:#D6CDBB"></i><i style="background:#F2F0EB"></i></span><span>Inter Tight</span></div>
         <div class="links"><a class="go" href="linen/index.html">Open home <span aria-hidden="true">→</span></a><a href="linen/sport.html">Sport hub</a><a href="linen/player.html">Player bio</a></div>
       </div>
     </article>
-  </div>
-  <section class="pages wrap" aria-labelledby="pages-h">
-    <h3 id="pages-h">Every page, every theme</h3>
+    </div>
+  </section>
+  <section class="fam wrap" id="matchday" aria-labelledby="fam-matchday">
+    <div class="fam-head"><div><span class="kicker">Family 2 · 9 pages</span><h2 id="fam-matchday">Matchday</h2></div><p>Scores up front, bento tiles, rails that scroll sideways and a tab bar on phones.</p></div>
+    <div class="grid">
+    <article class="card" style="--d:0ms">
+      <a class="shot" href="matchday/floodlight/index.html" aria-label="Open the Floodlight home page">
+        <img src="assets/previews/matchday-floodlight.jpg" alt="" width="1200" height="750" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="row"><h3>Floodlight</h3><span class="tag">Night game</span></div>
+        <p>Slate and signal red, LED-amber scores and tall condensed caps.</p>
+        <div class="row small"><span class="sw"><i style="background:#0B0F14"></i><i style="background:#FF3B30"></i><i style="background:#FFC53D"></i></span><span>Big Shoulders Display · IBM Plex Sans</span></div>
+        <div class="links"><a class="go" href="matchday/floodlight/index.html">Open home <span aria-hidden="true">→</span></a><a href="matchday/floodlight/sport.html">Sport hub</a><a href="matchday/floodlight/player.html">Player bio</a></div>
+      </div>
+    </article>
+    <article class="card" style="--d:70ms">
+      <a class="shot" href="matchday/clubhouse/index.html" aria-label="Open the Clubhouse home page">
+        <img src="assets/previews/matchday-clubhouse.jpg" alt="" width="1200" height="750" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="row"><h3>Clubhouse</h3><span class="tag">Warm &amp; classic</span></div>
+        <p>Cream, forest green and brick, soft rounded tiles and a serif display.</p>
+        <div class="row small"><span class="sw"><i style="background:#FAF6EE"></i><i style="background:#1F5D3A"></i><i style="background:#C2502E"></i></span><span>Fraunces · Work Sans</span></div>
+        <div class="links"><a class="go" href="matchday/clubhouse/index.html">Open home <span aria-hidden="true">→</span></a><a href="matchday/clubhouse/sport.html">Sport hub</a><a href="matchday/clubhouse/player.html">Player bio</a></div>
+      </div>
+    </article>
+    <article class="card" style="--d:140ms">
+      <a class="shot" href="matchday/scorecard/index.html" aria-label="Open the Scorecard home page">
+        <img src="assets/previews/matchday-scorecard.jpg" alt="" width="1200" height="750" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="row"><h3>Scorecard</h3><span class="tag">Swiss &amp; data-first</span></div>
+        <p>White, black and cobalt on a hairline grid, square tiles, mono numbers.</p>
+        <div class="row small"><span class="sw"><i style="background:#FFFFFF"></i><i style="background:#0A0A0A"></i><i style="background:#1446FF"></i></span><span>Space Grotesk · IBM Plex Mono</span></div>
+        <div class="links"><a class="go" href="matchday/scorecard/index.html">Open home <span aria-hidden="true">→</span></a><a href="matchday/scorecard/sport.html">Sport hub</a><a href="matchday/scorecard/player.html">Player bio</a></div>
+      </div>
+    </article>
+    <article class="card" style="--d:210ms">
+      <a class="shot" href="matchday/spirit/index.html" aria-label="Open the Spirit home page">
+        <img src="assets/previews/matchday-spirit.jpg" alt="" width="1200" height="750" loading="lazy">
+      </a>
+      <div class="meta">
+        <div class="row"><h3>Spirit</h3><span class="tag">Student energy</span></div>
+        <p>Pale sky, hot pink and deep purple, pill shapes and sticker shadows.</p>
+        <div class="row small"><span class="sw"><i style="background:#E9F1FF"></i><i style="background:#FF3D8B"></i><i style="background:#24135F"></i></span><span>Bricolage Grotesque · DM Sans</span></div>
+        <div class="links"><a class="go" href="matchday/spirit/index.html">Open home <span aria-hidden="true">→</span></a><a href="matchday/spirit/sport.html">Sport hub</a><a href="matchday/spirit/player.html">Player bio</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section class="pages wrap" aria-label="All pages">
+    <h3 id="pages-arena">Every page in Arena</h3>
     <p class="sub">The department pages, then a full set for one sport (Men's Basketball).</p>
-    <div class="tw"><table><tbody><tr class="grp"><th colspan="5" scope="colgroup">Department</th></tr><tr><th scope="row">Home</th><td><a href="stadium/index.html">Stadium</a></td><td><a href="heritage/index.html">Heritage</a></td><td><a href="electric/index.html">Electric Glass</a></td><td><a href="linen/index.html">Linen</a></td></tr><tr><th scope="row">All sports</th><td><a href="stadium/sports.html">Stadium</a></td><td><a href="heritage/sports.html">Heritage</a></td><td><a href="electric/sports.html">Electric Glass</a></td><td><a href="linen/sports.html">Linen</a></td></tr><tr><th scope="row">News</th><td><a href="stadium/news.html">Stadium</a></td><td><a href="heritage/news.html">Heritage</a></td><td><a href="electric/news.html">Electric Glass</a></td><td><a href="linen/news.html">Linen</a></td></tr><tr><th scope="row">Article</th><td><a href="stadium/article.html">Stadium</a></td><td><a href="heritage/article.html">Heritage</a></td><td><a href="electric/article.html">Electric Glass</a></td><td><a href="linen/article.html">Linen</a></td></tr><tr><th scope="row">Tickets</th><td><a href="stadium/tickets.html">Stadium</a></td><td><a href="heritage/tickets.html">Heritage</a></td><td><a href="electric/tickets.html">Electric Glass</a></td><td><a href="linen/tickets.html">Linen</a></td></tr><tr><th scope="row">Facilities</th><td><a href="stadium/facilities.html">Stadium</a></td><td><a href="heritage/facilities.html">Heritage</a></td><td><a href="electric/facilities.html">Electric Glass</a></td><td><a href="linen/facilities.html">Linen</a></td></tr><tr><th scope="row">Staff directory</th><td><a href="stadium/staff.html">Stadium</a></td><td><a href="heritage/staff.html">Heritage</a></td><td><a href="electric/staff.html">Electric Glass</a></td><td><a href="linen/staff.html">Linen</a></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Men's Basketball</th></tr><tr><th scope="row">Sport hub</th><td><a href="stadium/sport.html">Stadium</a></td><td><a href="heritage/sport.html">Heritage</a></td><td><a href="electric/sport.html">Electric Glass</a></td><td><a href="linen/sport.html">Linen</a></td></tr><tr><th scope="row">Schedule</th><td><a href="stadium/schedule.html">Stadium</a></td><td><a href="heritage/schedule.html">Heritage</a></td><td><a href="electric/schedule.html">Electric Glass</a></td><td><a href="linen/schedule.html">Linen</a></td></tr><tr><th scope="row">Roster</th><td><a href="stadium/roster.html">Stadium</a></td><td><a href="heritage/roster.html">Heritage</a></td><td><a href="electric/roster.html">Electric Glass</a></td><td><a href="linen/roster.html">Linen</a></td></tr><tr><th scope="row">Player bio</th><td><a href="stadium/player.html">Stadium</a></td><td><a href="heritage/player.html">Heritage</a></td><td><a href="electric/player.html">Electric Glass</a></td><td><a href="linen/player.html">Linen</a></td></tr><tr><th scope="row">Stats</th><td><a href="stadium/stats.html">Stadium</a></td><td><a href="heritage/stats.html">Heritage</a></td><td><a href="electric/stats.html">Electric Glass</a></td><td><a href="linen/stats.html">Linen</a></td></tr><tr><th scope="row">Box score</th><td><a href="stadium/game.html">Stadium</a></td><td><a href="heritage/game.html">Heritage</a></td><td><a href="electric/game.html">Electric Glass</a></td><td><a href="linen/game.html">Linen</a></td></tr><tr><th scope="row">Coach bio</th><td><a href="stadium/coach.html">Stadium</a></td><td><a href="heritage/coach.html">Heritage</a></td><td><a href="electric/coach.html">Electric Glass</a></td><td><a href="linen/coach.html">Linen</a></td></tr></tbody></table></div>
+    <div class="tw"><table aria-labelledby="pages-arena"><tbody><tr class="grp"><th colspan="5" scope="colgroup">Department</th></tr><tr><th scope="row">Home</th><td><a href="stadium/index.html">Stadium</a></td><td><a href="heritage/index.html">Heritage</a></td><td><a href="electric/index.html">Electric Glass</a></td><td><a href="linen/index.html">Linen</a></td></tr><tr><th scope="row">All sports</th><td><a href="stadium/sports.html">Stadium</a></td><td><a href="heritage/sports.html">Heritage</a></td><td><a href="electric/sports.html">Electric Glass</a></td><td><a href="linen/sports.html">Linen</a></td></tr><tr><th scope="row">News</th><td><a href="stadium/news.html">Stadium</a></td><td><a href="heritage/news.html">Heritage</a></td><td><a href="electric/news.html">Electric Glass</a></td><td><a href="linen/news.html">Linen</a></td></tr><tr><th scope="row">Article</th><td><a href="stadium/article.html">Stadium</a></td><td><a href="heritage/article.html">Heritage</a></td><td><a href="electric/article.html">Electric Glass</a></td><td><a href="linen/article.html">Linen</a></td></tr><tr><th scope="row">Tickets</th><td><a href="stadium/tickets.html">Stadium</a></td><td><a href="heritage/tickets.html">Heritage</a></td><td><a href="electric/tickets.html">Electric Glass</a></td><td><a href="linen/tickets.html">Linen</a></td></tr><tr><th scope="row">Facilities</th><td><a href="stadium/facilities.html">Stadium</a></td><td><a href="heritage/facilities.html">Heritage</a></td><td><a href="electric/facilities.html">Electric Glass</a></td><td><a href="linen/facilities.html">Linen</a></td></tr><tr><th scope="row">Staff directory</th><td><a href="stadium/staff.html">Stadium</a></td><td><a href="heritage/staff.html">Heritage</a></td><td><a href="electric/staff.html">Electric Glass</a></td><td><a href="linen/staff.html">Linen</a></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Men's Basketball</th></tr><tr><th scope="row">Sport hub</th><td><a href="stadium/sport.html">Stadium</a></td><td><a href="heritage/sport.html">Heritage</a></td><td><a href="electric/sport.html">Electric Glass</a></td><td><a href="linen/sport.html">Linen</a></td></tr><tr><th scope="row">Schedule</th><td><a href="stadium/schedule.html">Stadium</a></td><td><a href="heritage/schedule.html">Heritage</a></td><td><a href="electric/schedule.html">Electric Glass</a></td><td><a href="linen/schedule.html">Linen</a></td></tr><tr><th scope="row">Roster</th><td><a href="stadium/roster.html">Stadium</a></td><td><a href="heritage/roster.html">Heritage</a></td><td><a href="electric/roster.html">Electric Glass</a></td><td><a href="linen/roster.html">Linen</a></td></tr><tr><th scope="row">Player bio</th><td><a href="stadium/player.html">Stadium</a></td><td><a href="heritage/player.html">Heritage</a></td><td><a href="electric/player.html">Electric Glass</a></td><td><a href="linen/player.html">Linen</a></td></tr><tr><th scope="row">Stats</th><td><a href="stadium/stats.html">Stadium</a></td><td><a href="heritage/stats.html">Heritage</a></td><td><a href="electric/stats.html">Electric Glass</a></td><td><a href="linen/stats.html">Linen</a></td></tr><tr><th scope="row">Box score</th><td><a href="stadium/game.html">Stadium</a></td><td><a href="heritage/game.html">Heritage</a></td><td><a href="electric/game.html">Electric Glass</a></td><td><a href="linen/game.html">Linen</a></td></tr><tr><th scope="row">Coach bio</th><td><a href="stadium/coach.html">Stadium</a></td><td><a href="heritage/coach.html">Heritage</a></td><td><a href="electric/coach.html">Electric Glass</a></td><td><a href="linen/coach.html">Linen</a></td></tr></tbody></table></div>
+    <div class="gap"></div>
+    <h3 id="pages-matchday">Every page in Matchday</h3>
+    <p class="sub">The department pages, then a full set for one sport (Men's Basketball).</p>
+    <div class="tw"><table aria-labelledby="pages-matchday"><tbody><tr class="grp"><th colspan="5" scope="colgroup">Department</th></tr><tr><th scope="row">Home</th><td><a href="matchday/floodlight/index.html">Floodlight</a></td><td><a href="matchday/clubhouse/index.html">Clubhouse</a></td><td><a href="matchday/scorecard/index.html">Scorecard</a></td><td><a href="matchday/spirit/index.html">Spirit</a></td></tr><tr><th scope="row">News</th><td><a href="matchday/floodlight/news.html">Floodlight</a></td><td><a href="matchday/clubhouse/news.html">Clubhouse</a></td><td><a href="matchday/scorecard/news.html">Scorecard</a></td><td><a href="matchday/spirit/news.html">Spirit</a></td></tr><tr><th scope="row">Article</th><td><a href="matchday/floodlight/article.html">Floodlight</a></td><td><a href="matchday/clubhouse/article.html">Clubhouse</a></td><td><a href="matchday/scorecard/article.html">Scorecard</a></td><td><a href="matchday/spirit/article.html">Spirit</a></td></tr><tr><th scope="row">Tickets</th><td><a href="matchday/floodlight/tickets.html">Floodlight</a></td><td><a href="matchday/clubhouse/tickets.html">Clubhouse</a></td><td><a href="matchday/scorecard/tickets.html">Scorecard</a></td><td><a href="matchday/spirit/tickets.html">Spirit</a></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Men's Basketball</th></tr><tr><th scope="row">Sport hub</th><td><a href="matchday/floodlight/sport.html">Floodlight</a></td><td><a href="matchday/clubhouse/sport.html">Clubhouse</a></td><td><a href="matchday/scorecard/sport.html">Scorecard</a></td><td><a href="matchday/spirit/sport.html">Spirit</a></td></tr><tr><th scope="row">Schedule</th><td><a href="matchday/floodlight/schedule.html">Floodlight</a></td><td><a href="matchday/clubhouse/schedule.html">Clubhouse</a></td><td><a href="matchday/scorecard/schedule.html">Scorecard</a></td><td><a href="matchday/spirit/schedule.html">Spirit</a></td></tr><tr><th scope="row">Roster</th><td><a href="matchday/floodlight/roster.html">Floodlight</a></td><td><a href="matchday/clubhouse/roster.html">Clubhouse</a></td><td><a href="matchday/scorecard/roster.html">Scorecard</a></td><td><a href="matchday/spirit/roster.html">Spirit</a></td></tr><tr><th scope="row">Player bio</th><td><a href="matchday/floodlight/player.html">Floodlight</a></td><td><a href="matchday/clubhouse/player.html">Clubhouse</a></td><td><a href="matchday/scorecard/player.html">Scorecard</a></td><td><a href="matchday/spirit/player.html">Spirit</a></td></tr><tr><th scope="row">Box score</th><td><a href="matchday/floodlight/game.html">Floodlight</a></td><td><a href="matchday/clubhouse/game.html">Clubhouse</a></td><td><a href="matchday/scorecard/game.html">Scorecard</a></td><td><a href="matchday/spirit/game.html">Spirit</a></td></tr></tbody></table></div>
   </section>
   <section class="dev wrap" aria-labelledby="dev-h">
     <h3 id="dev-h">For developers</h3>
     <p class="sub">Notes for turning the mockups into theme-builder components.</p>
     <ul>
       <li><b>Theme tokens</b>Each theme as JSON data, plus a Tailwind v4 bridge. <a href="https://github.com/Dazzlesphere/athletic-pods/tree/main/docs/theme">theme/</a></li>
-      <li><b>Stylesheet</b>One token-driven stylesheet shared by all four themes. <a href="assets/site.css">assets/site.css</a></li>
+      <li><b>Stylesheets</b>One token-driven stylesheet per family, shared by its four themes. <a href="assets/site.css">assets/site.css</a>, <a href="assets/matchday.css">assets/matchday.css</a></li>
       <li><b>Markup</b>Pages are server-rendered HTML, then made interactive in the browser. View the source of any page. <a href="https://github.com/Dazzlesphere/athletic-pods">Repository</a></li>
     </ul>
   </section>

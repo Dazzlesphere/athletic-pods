@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matchday header, sports menu and phone tab bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./matchday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="md-headwrap" onKeyDown="{{ onKey }}">
+<header class="md-head" onPointerLeave="{{ leave }}">
+<div class="md-wrap md-head-in">
+<a href="Main.dc.html" class="md-brand" aria-label="Ashcombe Ravens Athletics home">
+<span class="md-mark" aria-hidden="true">A</span>
+<span><b class="md-d">Ashcombe</b><small>Ravens Athletics</small></span>
+</a>
+<nav class="md-nav" aria-label="Main">
+<button type="button" class="{{ sportsBtn }}" aria-expanded="{{ megaOpen }}" aria-controls="md-mega" onClick="{{ toggleMega }}" onPointerEnter="{{ hoverMega }}">Sports <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<a href="Schedule.dc.html" aria-current="{{ cScores }}" onPointerEnter="{{ hoverOff }}">Scores &amp; schedule</a>
+<a href="News.dc.html" aria-current="{{ cNews }}" onPointerEnter="{{ hoverOff }}">News</a>
+<a href="Facilities.dc.html" aria-current="{{ cFac }}" onPointerEnter="{{ hoverOff }}">Facilities</a>
+<a href="Staff.dc.html" aria-current="{{ cStaff }}" onPointerEnter="{{ hoverOff }}">Staff</a>
+</nav>
+<div class="md-head-act">
+<button type="button" class="md-icon" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+<a href="Tickets.dc.html" class="md-btn md-hide-sm" aria-current="{{ cTickets }}">Tickets</a>
+</div>
+</div>
+<div class="{{ megaCls }}" id="md-mega" onPointerEnter="{{ keep }}">
+<div class="md-mega-in">
+<div><h3>Men's sports</h3><div class="md-mlist"><sc-for list="{{ mens }}" as="s" hint-placeholder-count="8"><a href="{{ s.href }}">{{ s.name }}</a></sc-for></div></div>
+<div><h3>Women's sports</h3><div class="md-mlist"><sc-for list="{{ womens }}" as="s" hint-placeholder-count="10"><a href="{{ s.href }}">{{ s.name }}</a></sc-for></div></div>
+<a href="Sport.dc.html" class="md-tile md-acc md-pad md-mfeat">
+<span class="md-meta">Men's Basketball · 2026–27</span>
+<span class="md-num md-record">6–1</span>
+<span style="font-weight: 600">2–0 in conference</span>
+<span class="md-btn ghost" style="margin-top: 10px">Team hub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+</div>
+</header>
+<div class="{{ scrimCls }}" aria-hidden="true" onClick="{{ closeAll }}"></div>
+
+<div class="{{ sheetCls }}" id="md-sheet" role="dialog" aria-modal="false" aria-label="Sports" aria-hidden="{{ sheetHidden }}">
+<div class="md-sheet-top"><b class="md-d" style="font-size: 26px">All sports</b><button type="button" class="md-icon" aria-label="Close sports" onClick="{{ closeAll }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<h3>Men's sports</h3>
+<div class="md-mlist"><sc-for list="{{ mens }}" as="s" hint-placeholder-count="8"><a href="{{ s.href }}" tabindex="{{ sheetTab }}">{{ s.name }}</a></sc-for></div>
+<h3>Women's sports</h3>
+<div class="md-mlist"><sc-for list="{{ womens }}" as="s" hint-placeholder-count="10"><a href="{{ s.href }}" tabindex="{{ sheetTab }}">{{ s.name }}</a></sc-for></div>
+</div>
+
+<nav class="md-tabbar" aria-label="App">
+<a href="Main.dc.html" class="{{ tHome }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a>
+<a href="Schedule.dc.html" class="{{ tScores }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM12 5v14M4 12h16"></path></svg><span>Scores</span></a>
+<button type="button" class="{{ tSports }}" aria-expanded="{{ sheetOpen }}" aria-controls="md-sheet" onClick="{{ toggleSheet }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>Sports</span></button>
+<a href="News.dc.html" class="{{ tNews }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11v16H5zM16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"></path></svg><span>News</span></a>
+<a href="Tickets.dc.html" class="{{ tTickets }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v12"></path></svg><span>Tickets</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","sports","scores","news","tickets","facilities","staff","none"],"default":"home"},"$preview":{"width":1440,"height":420}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null };
+    this.timer = null;
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    var self = this;
+    var open = this.state.open;
+    var current = this.props.current ?? 'home';
+    var clear = function () { clearTimeout(self.timer); };
+    var set = function (v) { clear(); self.setState({ open: v }); };
+    var mouse = function (e) { return !e || !e.pointerType || e.pointerType === 'mouse'; };
+    var link = function (n) { return n === 'Basketball' ? 'Sport.dc.html' : '#'; };
+    var mens = ['Baseball', 'Basketball', 'Cross Country', 'Football', 'Golf', 'Soccer', 'Swimming & Diving', 'Track & Field'];
+    var womens = ['Basketball', 'Cross Country', 'Golf', 'Lacrosse', 'Soccer', 'Softball', 'Swimming & Diving', 'Tennis', 'Track & Field', 'Volleyball'];
+    var tab = function (k) { return 'md-tab' + (current === k ? ' is-on' : ''); };
+    return {
+      mens: mens.map(function (n) { return { name: n, href: link(n) }; }),
+      womens: womens.map(function (n) { return { name: n, href: '#' }; }),
+      megaOpen: open === 'mega' ? 'true' : 'false',
+      megaCls: 'md-mega' + (open === 'mega' ? ' is-open' : ''),
+      sportsBtn: 'md-nbtn' + (open === 'mega' ? ' is-open' : '') + (current === 'sports' ? ' is-on' : ''),
+      cScores: current === 'scores' ? 'page' : null, cNews: current === 'news' ? 'page' : null, cFac: current === 'facilities' ? 'page' : null,
+      cStaff: current === 'staff' ? 'page' : null, cTickets: current === 'tickets' ? 'page' : null,
+      sheetOpen: open === 'sheet' ? 'true' : 'false',
+      sheetHidden: open === 'sheet' ? 'false' : 'true',
+      sheetTab: open === 'sheet' ? '0' : '-1',
+      sheetCls: 'md-sheet' + (open === 'sheet' ? ' is-open' : ''),
+      scrimCls: 'md-scrim-page' + (open ? ' is-on' : ''),
+      toggleMega: function () { set(self.state.open === 'mega' ? null : 'mega'); },
+      toggleSheet: function () { set(self.state.open === 'sheet' ? null : 'sheet'); },
+      // Hover intent for a mouse only: open after 120 ms, close 200 ms after the pointer leaves.
+      hoverMega: function (e) { if (!mouse(e)) return; clear(); if (self.state.open === 'mega') return; self.timer = setTimeout(function () { self.setState({ open: 'mega' }); }, 120); },
+      hoverOff: function (e) { if (!mouse(e)) return; clear(); if (self.state.open !== 'mega') return; self.timer = setTimeout(function () { self.setState({ open: null }); }, 200); },
+      keep: clear,
+      leave: function (e) { if (!mouse(e) || self.state.open !== 'mega') { clear(); return; } clear(); self.timer = setTimeout(function () { self.setState({ open: null }); }, 200); },
+      closeAll: function () { set(null); },
+      onKey: function (e) { if (e.key === 'Escape' && self.state.open) set(null); },
+      tHome: tab('home'), tScores: tab('scores'), tSports: tab('sports'), tNews: tab('news'), tTickets: tab('tickets')
+    };
+  }
+}
+</script>
+</body>
+</html>

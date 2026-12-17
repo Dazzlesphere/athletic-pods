@@ -15,9 +15,9 @@ Live site (once GitHub Pages is on): `https://dazzlesphere.github.io/athletic-po
 
 ## Viewing
 
-- `docs/index.html` is the landing page. Pick a theme or jump straight to any page.
-- Each theme lives in its own folder (`docs/stadium/`, `docs/heritage/` …), so links always stay inside the theme you are viewing.
-- The **presenter bar** at the bottom of every page switches theme on the same page, keeping roughly the same scroll position. It can also jump to any page or hide itself.
+- `docs/index.html` is the landing page: a catalog of **theme families**, then their variations. Pick one or jump straight to any page.
+- A family is one layout with its own markup; its four variations (themes) are tokens and theme rules on that markup. **Arena** (Stadium, Heritage, Electric Glass, Linen) lives at `docs/<theme>/`; **Matchday** (Floodlight, Clubhouse, Scorecard, Spirit) at `docs/matchday/<theme>/`. Links always stay inside the family and theme you are viewing.
+- The **presenter bar** at the bottom of every page switches family or theme on the same page (theme keeps roughly the same scroll position; a family that doesn't have the page yet opens its home). It can also jump to any page or hide itself.
 - The pages are responsive, so narrow the window or open them on a phone to see the mobile layouts.
 - A few images are deliberately missing to show the designed "image unavailable" state.
 
@@ -38,20 +38,22 @@ How it works: one markup per section, laid out by CSS. A section takes a view fr
 
 ```
 docs/            Built site, served by GitHub Pages
-  assets/        site.css (all themes), photos, scripts
-  <theme>/       14 pages per theme
+  assets/        site.css (Arena), matchday.css (Matchday), photos, scripts
+  <theme>/       Arena: 14 pages per theme
+  matchday/<theme>/  Matchday pages per theme
   theme/         Theme tokens (JSON) and the Tailwind v4 bridge
-src/canvas/      Source designs (.dc.html) from the Claude design canvas
-src/photos/      Source photos
+src/canvas/      Arena source designs (.dc.html) from the Claude design canvas
+src/matchday/    Matchday sources and matchday.css
+src/photos/      Source photos (shared by every family)
 build/           Build scripts
-tools/check/     Page checks: render and console errors, spacing, screenshots
+tools/check/     Page checks: render and console errors, spacing, screenshots, landing previews
 ```
 
 ## How the build works
 
 The designs are authored as canvas components: an HTML template plus a small logic class each. `build/compile.mjs` turns each one into an ES module rendered with Preact. `build/build.mjs` then:
 
-1. Renders every page to static HTML per theme, so the markup is visible in the page source.
+1. Renders every page of every family to static HTML per theme, so the markup is visible in the page source. Families are listed in `FAMILIES` in `build/build.mjs`, each with its sources folder, stylesheet, fonts, variations and pages. A family shows up in the catalog and presenter bar once it has pages.
 2. Writes the theme folders, the landing page and the presenter bar.
 3. Makes each page interactive in the browser (carousel, mega menu, tabs, filters, sorting and reveal animations).
 
@@ -63,6 +65,7 @@ npm run tokens   # optional: refresh docs/theme/tokens from site.css
 npm run build    # writes docs/
 npm run serve    # http://localhost:8080
 npm run check    # every page renders, no console errors, section spacing (see tools/check/)
+npm run previews # landing thumbnails (--family matchday for one family), then rebuild
 ```
 
 ## Theme-builder notes

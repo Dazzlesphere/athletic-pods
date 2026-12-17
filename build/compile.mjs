@@ -16,7 +16,17 @@ export const PHOTO = {
   'ab38f0f4acba85b1a6b026cc0ba5eeaa': 'ash-fans.jpg',
   'ec79bace14b9baf6a8e5d9bcf1a1279d': 'hero-track-2400.jpg',
   '931d7e20b440917cbd82420657621028': 'hero-huddle-2400.jpg',
-  'ddbb5c6197900cd05d6fae7b71f3503e': 'hero-keeper-2400.jpg'
+  'ddbb5c6197900cd05d6fae7b71f3503e': 'hero-keeper-2400.jpg',
+  // Uploads on the Matchday design canvas (same photos)
+  '3599d6835ef290dacec66a921aa202ba': 'hero-track-2400.jpg',
+  '38cce89066432357e001d6fad3f4d6e9': 'hero-huddle-2400.jpg',
+  'bdfe3a04f18eb1f9e187d2b0801ab43b': 'hero-keeper-2400.jpg',
+  '0563e3d396ec7311f6330b884fe241cd': 'ash-stadium-night.jpg',
+  '316837b2c056efcce757473c3615e4fc': 'ash-swim-blocks.jpg',
+  '65151522f40a6178a276b4544049f331': 'ash-fans.jpg',
+  '4a960d015639733d1c9084a3fb148c6e': 'ash-hoops-huddle.jpg',
+  '2a1d8b8f8931e642aa3dcfec16834d6a': 'ash-hurdles.jpg',
+  '9ff63a5d31297e99de8a6f98f1160416': 'ash-swim-backstroke.jpg'
 };
 
 const S = JSON.stringify;
