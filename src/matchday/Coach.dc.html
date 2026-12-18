@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dana Whitfield — Head Coach — Ashcombe Athletics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./matchday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ rootCls }}" data-theme="{{ theme }}" id="top" ref="{{ setRoot }}">
+<dc-import name="MdHeader" current="sports" hint-size="100%,69px"></dc-import>
+<dc-import name="MdSportNav" active="coach" hint-size="100%,240px"></dc-import>
+
+<section class="md-sec" aria-labelledby="co-name">
+<div class="md-wrap" data-io="">
+<div class="md-bio">
+<div class="md-tile md-shot rv">
+<span class="md-num md-bignum" aria-hidden="true">HC</span>
+<svg viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="70" r="42"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z"></path></svg>
+<small>Headshot placeholder</small>
+</div>
+<div class="md-tile md-id rv" style="--d: 1">
+<span class="md-ath-sport">Head Coach · 6th season · Men's Basketball</span>
+<h2 class="md-d md-id-name" id="co-name"><small>Dana</small>Whitfield</h2>
+<div class="md-chiprow"><span>Halston State '04</span><span>Joined 2021</span><span>2× Conference Coach of the Year</span></div>
+<div class="md-avg">
+<div><b><span class="n" style="--to: 112; min-width: 3ch"><span class="sr">112</span></span></b><span>Wins at Ashcombe · 112–54</span></div>
+<div><b>.675</b><span>Win percentage</span></div>
+<div><b><span class="n" style="--to: 3; min-width: 1ch"><span class="sr">3</span></span></b><span>Conference titles</span></div>
+<div><b><span class="n" style="--to: 3; min-width: 1ch"><span class="sr">3</span></span></b><span>NCAA tournaments</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="md-sec" aria-label="Biography and record">
+<div class="md-wrap md-main-aside">
+<div class="md-tile md-panel">
+<div class="md-seg" role="tablist" aria-label="Coach sections" style="align-self: flex-start">
+<button type="button" role="tab" aria-selected="{{ sBio }}" onClick="{{ goBio }}">Biography</button>
+<button type="button" role="tab" aria-selected="{{ sRec }}" onClick="{{ goRec }}">Year-by-year record</button>
+</div>
+<sc-if value="{{ isBio }}" hint-placeholder-val="{{ true }}">
+<div class="md-prose md-coach-prose" role="tabpanel" aria-label="Biography">
+<p>Dana Whitfield is in their sixth season leading Ashcombe men's basketball. Since arriving in 2021, Whitfield has turned a seventh-place program into a perennial contender, with three conference titles and three NCAA Tournament appearances in the last three seasons.</p>
+<blockquote>We want to be the hardest team in the league to score on, and the most fun team to watch.<cite>— Dana Whitfield</cite></blockquote>
+<h3 class="md-d">Building the Ravens</h3>
+<p>Whitfield's teams are known for pressure defense and pace. The 2025–26 Ravens went 28–5, won the regular-season title with a 16–2 league mark and reached the NCAA Second Round for the first time in program history.</p>
+<h3 class="md-d">Before Ashcombe</h3>
+<p>Whitfield spent seven seasons as an assistant at Marlowe State, the last three as associate head coach, and four seasons on staff at Halston State. A four-year letterwinner at Halston State, Whitfield graduated in 2004 with a degree in history.</p>
+<h3 class="md-d">Player development</h3>
+<p>Under Whitfield, 11 Ravens have earned All-Conference honors and every senior has graduated. <a href="Player.dc.html">Malik Hayes</a>, a preseason All-Conference pick, is the latest in a line of guards to flourish in the system.</p>
+</div>
+</sc-if>
+<sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}">
+<div class="md-tablebox" role="tabpanel" aria-label="Year-by-year record">
+<table class="md-table">
+<thead><tr><th scope="col">Season</th><th scope="col">Overall</th><th scope="col">Pct.</th><th scope="col">Conf.</th><th scope="col" style="text-align: left">Finish</th><th scope="col" style="text-align: left">Postseason</th></tr></thead>
+<tbody>
+<sc-for list="{{ seasons }}" as="r" hint-placeholder-count="6"><tr><td><b>{{ r.s }}</b></td><td class="hi">{{ r.o }}</td><td>{{ r.p }}</td><td>{{ r.c }}</td><td style="text-align: left">{{ r.f }}</td><td style="text-align: left">{{ r.post }}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td>Totals · 6 seasons</td><td class="hi">112–54</td><td>.675</td><td>62–30</td><td style="text-align: left">3 titles</td><td style="text-align: left">3 NCAA</td></tr></tfoot>
+</table>
+</div>
+</sc-if>
+</div>
+
+<aside class="md-stack" data-io="">
+<div class="md-tile md-panel rv">
+<div class="md-panel-head"><h3 class="md-d">Coaching career</h3></div>
+<ol class="md-steps">
+<li class="is-now"><b>Ashcombe — Head Coach</b><span>2021–present</span></li>
+<li><b>Marlowe State — Associate Head Coach</b><span>2018–21</span></li>
+<li><b>Marlowe State — Assistant Coach</b><span>2014–18</span></li>
+<li><b>Halston State — Assistant Coach</b><span>2010–14</span></li>
+<li><b>Halston State — Graduate Assistant</b><span>2008–10</span></li>
+</ol>
+</div>
+<div class="md-tile md-panel rv" style="--d: 1">
+<div class="md-panel-head"><h3 class="md-d">Contact</h3></div>
+<ul class="md-facts">
+<li><span>Office</span><b>Harmon Fieldhouse, Suite 210</b></li>
+<li><span>Email</span><b>[EMAIL]</b></li>
+<li><span>Phone</span><b>[PHONE]</b></li>
+</ul>
+<a href="Staff.dc.html" class="md-more">Full staff directory →</a>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="md-sec" aria-labelledby="bench-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="bench-h">The rest of the bench</h2><a href="Roster.dc.html" class="md-more">Full roster →</a></div>
+<div class="md-coaches md-coaches3" data-io="">
+<sc-for list="{{ staff }}" as="c" hint-placeholder-count="3">
+<a href="Coach.dc.html" class="md-tile md-coach rv" style="--d: {{ c.d }}">
+<span class="md-avatar" aria-hidden="true"><svg viewBox="0 0 200 220"><circle cx="100" cy="70" r="42"></circle><path d="M8 220 C14 158 52 126 100 126 C148 126 186 158 192 220 Z"></path></svg></span>
+<span><b>{{ c.name }}</b><span>{{ c.role }}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="MdFooter" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["floodlight","clubhouse","scorecard","spirit"],"default":"floodlight"},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    this.state = { tab: 'bio' };
+    this.root = null;
+    this.setRoot = function (el) { self.root = el; };
+  }
+  componentDidMount() {
+    var root = this.root;
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-io]').forEach(function (el) { el.setAttribute('data-in', ''); });
+      return;
+    }
+    this.io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); obs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    this.observeAll();
+    root.setAttribute('data-ready', '');
+  }
+  componentDidUpdate() { this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  observeAll() {
+    var io = this.io, root = this.root;
+    if (!io || !root) return;
+    root.querySelectorAll('[data-io]:not([data-in])').forEach(function (el) { io.observe(el); });
+  }
+  renderVals() {
+    var self = this;
+    var tab = this.state.tab;
+    var motion = this.props.motion ?? true;
+    return {
+      setRoot: this.setRoot,
+      rootCls: motion ? 'ath md' : 'ath md motion-off',
+      theme: this.props.theme ?? 'floodlight',
+      isBio: tab === 'bio', isRec: tab === 'rec',
+      sBio: tab === 'bio' ? 'true' : 'false', sRec: tab === 'rec' ? 'true' : 'false',
+      goBio: function () { self.setState({ tab: 'bio' }); },
+      goRec: function () { self.setState({ tab: 'rec' }); },
+      seasons: [
+        { s: '2021–22', o: '14–16', p: '.467', c: '7–11', f: '7th', post: '—' },
+        { s: '2022–23', o: '18–13', p: '.581', c: '10–8', f: '4th', post: 'Conf. semifinal' },
+        { s: '2023–24', o: '22–10', p: '.688', c: '13–5', f: '1st · Regular-season champion', post: 'NCAA First Round' },
+        { s: '2024–25', o: '24–9', p: '.727', c: '14–4', f: '2nd · Tournament champion', post: 'NCAA First Round' },
+        { s: '2025–26', o: '28–5', p: '.848', c: '16–2', f: '1st · Regular-season champion', post: 'NCAA Second Round' },
+        { s: '2026–27', o: '6–1', p: '.857', c: '2–0', f: 'In progress', post: '—' }
+      ],
+      staff: [['Chris Alvarez', 'Associate Head Coach'], ['Jamal Turner', 'Assistant Coach'], ['Kate Sorensen', 'Director of Basketball Operations']]
+        .map(function (c, i) { return { name: c[0], role: c[1], d: i }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

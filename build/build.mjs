@@ -67,7 +67,7 @@ export const FAMILIES = [
     variations: THEMES, pages: PAGES, views: VIEWS },
   { id: 'matchday', name: 'Matchday', tag: 'App-like & scores first', blurb: 'Scores up front, bento tiles, rails that scroll sideways and a tab bar on phones.',
     dir: 'matchday/', src: 'src/matchday', css: 'matchday.css', fonts: FONTS_MATCHDAY, parts: ['MdHeader', 'MdFooter', 'MdSportNav'],
-    variations: MATCHDAY_VARIATIONS, pages: PAGES.filter(p => ['index.html', 'news.html', 'article.html', 'tickets.html', 'sport.html', 'schedule.html', 'roster.html', 'player.html', 'game.html'].includes(p.file)), views: {} }
+    variations: MATCHDAY_VARIATIONS, pages: PAGES, views: {} }
 ];
 const live = () => FAMILIES.filter(f => f.pages.length);
 
