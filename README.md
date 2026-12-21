@@ -31,12 +31,17 @@ Some sections come in several views that share the same content, so each client 
 | Arena | Scoreboard | Game cards · Spotlight · Results table |
 | Matchday | Hero (featured bento) | Bento · Feature · Split |
 | Matchday | Scores (this week) | Rail · Table · Spotlight |
+| Both | Standings (Home and Sport hub) | Table · Compact |
 | Both | Partners | Grid · Scroll |
 | Both | Logos (every sponsor and affiliate logo on the page) | One colour · Full colour |
 
 Views switch live and work in every theme. The choice stays for the browser tab, and the page URL updates (for example `index.html?hero=rail&scores=table`) so you can share a link that opens with the same views.
 
 How it works: one markup per section, laid out by CSS. A section takes a view from `data-view="…"` on itself (how the CMS should do it), or from `data-<section>-view="…"` on `<html>` (how the presenter bar does it). The views are listed in `VIEWS` (Arena) and `MATCHDAY_VIEWS` (Matchday) in `build/build.mjs`, and their styles are in the "Section views" block at the end of `src/canvas/site.css` and `src/matchday/matchday.css`. The two families use the same keys (`hero`, `scores`), so a view both offer, such as `scores=table`, carries over when the family switch is used. Matchday's Spotlight leads with the next game, or the latest result when none is coming up. They use theme tokens only, including `--display-k`, each theme's display-type scale.
+
+## Standings
+
+Northern Lakes Conference standings (fictional, 8 teams) are a shared component per family: `src/canvas/Standings.dc.html` and `src/matchday/MdStandings.dc.html`, listed in each family's `parts`. Pages use them with `<dc-import name="Standings" context="home">` (with a sport switch: Men's and Women's Basketball, Volleyball, Football) or `context="hub"` (Men's Basketball only, inside the Sport hub). Conference wins equal losses in every table, and Ashcombe's rows match the rest of the site. The Compact view shows the top five plus Ashcombe with fewer columns; phones always drop GB, Pct. and Streak.
 
 ## Sponsors and affiliates
 

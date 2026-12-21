@@ -132,6 +132,8 @@
 </div>
 </section>
 
+<dc-import name="MdStandings" context="home" hint-size="100%,640px"></dc-import>
+
 <section class="md-sec" id="news" aria-labelledby="news-h">
 <div class="md-wrap">
 <div class="md-sec-head"><h2 class="md-d md-h2" id="news-h">From the sidelines</h2><a href="News.dc.html" class="md-more">All stories →</a></div>
@@ -273,7 +275,7 @@ class Component extends DCLogic {
       { cat: 'sc', sport: "Women's Soccer", status: 'Final / OT', a: ASH, as: 2, h: team('MER', 'Merrow College', '#0F766E'), hs: 1, meta: 'NCAA 2nd round · Nov 27', link: 'Highlights', href: '#' },
       { cat: 'bb', sport: "Women's Basketball", status: 'Sat · Dec 5', up: true, a: team('CAL', 'Calder University', '#B45309'), h: ASH, meta: '2:00 PM · Harmon Fieldhouse', link: 'Tickets', href: 'Tickets.dc.html' },
       { cat: 'ot', sport: 'Volleyball', status: 'Final', a: team('DUN', 'Dunmore', '#9333EA'), as: 1, h: ASH, hs: 3, meta: 'Home · Nov 28', link: 'Recap', href: '#' },
-      { cat: 'ot', sport: 'Swimming & Diving', status: 'Final', a: team('PEL', 'Pellham', '#0369A1'), as: 138, h: ASH, hs: 162, meta: 'Double-dual · Nov 21', link: 'Results', href: '#' }
+      { cat: 'ot', sport: 'Swimming & Diving', status: 'Final', a: team('PEL', 'Pellham', '#0F766E'), as: 138, h: ASH, hs: 162, meta: 'Double-dual · Nov 21', link: 'Results', href: '#' }
     ];
     var f = this.state.filter;
     var shown = all.filter(function (g) { return f === 'all' || g.cat === f; });

@@ -45,8 +45,12 @@ export const VIEWS = {
   'index.html': [
     { key: 'hero', label: 'Hero', options: [['classic', 'Full-bleed'], ['rail', 'Preview rail'], ['split', 'Split editorial']] },
     { key: 'scores', label: 'Scoreboard', options: [['cards', 'Game cards'], ['spotlight', 'Spotlight'], ['table', 'Results table']] },
+    { key: 'standings', label: 'Standings', options: [['table', 'Table'], ['compact', 'Compact']] },
     { key: 'partners', label: 'Partners', options: [['grid', 'Grid'], ['scroll', 'Scroll']] },
     { key: 'logos', label: 'Logos', options: [['mono', 'One colour'], ['color', 'Full colour']] }
+  ],
+  'sport.html': [
+    { key: 'standings', label: 'Standings', options: [['table', 'Table'], ['compact', 'Compact']] }
   ]
 };
 
@@ -55,8 +59,12 @@ export const MATCHDAY_VIEWS = {
   'index.html': [
     { key: 'hero', label: 'Hero', options: [['bento', 'Bento'], ['feature', 'Feature'], ['split', 'Split']] },
     { key: 'scores', label: 'Scores', options: [['rail', 'Rail'], ['table', 'Table'], ['spotlight', 'Spotlight']] },
+    { key: 'standings', label: 'Standings', options: [['table', 'Table'], ['compact', 'Compact']] },
     { key: 'partners', label: 'Partners', options: [['grid', 'Grid'], ['scroll', 'Scroll']] },
     { key: 'logos', label: 'Logos', options: [['mono', 'One colour'], ['color', 'Full colour']] }
+  ],
+  'sport.html': [
+    { key: 'standings', label: 'Standings', options: [['table', 'Table'], ['compact', 'Compact']] }
   ]
 };
 
@@ -75,10 +83,10 @@ export const MATCHDAY_VARIATIONS = [
 // A family appears in the catalog and presenter bar once it has pages.
 export const FAMILIES = [
   { id: 'arena', name: 'Arena', tag: 'Full-bleed & editorial', blurb: 'A full-bleed hero carousel, a mega menu, scrolling bands and big condensed headlines.',
-    dir: '', src: 'src/canvas', css: 'site.css', fonts: FONTS_ARENA, parts: ['SiteHeader', 'SiteFooter', 'SportNav'],
+    dir: '', src: 'src/canvas', css: 'site.css', fonts: FONTS_ARENA, parts: ['SiteHeader', 'SiteFooter', 'SportNav', 'Standings'],
     variations: THEMES, pages: PAGES, views: VIEWS },
   { id: 'matchday', name: 'Matchday', tag: 'App-like & scores first', blurb: 'Scores up front, bento tiles, rails that scroll sideways and a tab bar on phones.',
-    dir: 'matchday/', src: 'src/matchday', css: 'matchday.css', fonts: FONTS_MATCHDAY, parts: ['MdHeader', 'MdFooter', 'MdSportNav'],
+    dir: 'matchday/', src: 'src/matchday', css: 'matchday.css', fonts: FONTS_MATCHDAY, parts: ['MdHeader', 'MdFooter', 'MdSportNav', 'MdStandings'],
     variations: MATCHDAY_VARIATIONS, pages: PAGES, views: MATCHDAY_VIEWS }
 ];
 const live = () => FAMILIES.filter(f => f.pages.length);

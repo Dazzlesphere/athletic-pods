@@ -785,6 +785,27 @@ a.md-spcard:hover .md-sp-links{color:#FFFFFF}
 .md-affil .md-logo{height:24px}
 }
 
+/* ======================= standings (Home, Sport hub) ======================= */
+.md-st-head{margin-bottom:16px}
+.md-st-panel{padding:20px 24px 18px;gap:12px}
+.md-st-tbl :is(th,td):nth-child(2){text-align:left}
+.md-st-tbl :is(th,td).md-st-rank{width:40px;color:var(--l-text2)}
+.md-st-team{display:inline-flex;align-items:center;gap:10px}
+.md-st-team b{font-weight:600;color:var(--l-ink)}
+.md-st-row.is-us td{background:color-mix(in srgb,var(--accent) 10%,var(--l-card))}
+.md-st-row.is-us td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.md-st-w{font-weight:700;color:var(--l-ink)}
+.md-st-l{color:var(--l-text2)}
+.md-st-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--l-text2)}
+.md-standings:has(.md-st-head .md-more) .md-st-full{display:none}
+@media (max-width:720px){
+.md-st-panel{padding:14px 12px}
+.md-st-tbl :is(.md-st-gb,.md-st-pct,.md-st-strk){display:none}
+.md-st-tbl :is(th,td){padding-left:8px;padding-right:8px}
+.md-st-tbl :is(th,td).md-st-rank{width:24px}
+.md-st-team .md-crest{width:26px;height:26px;font-size:9px}
+}
+
 /* ---------- phones ---------- */
 @media (max-width:720px){
 .md-wrap{padding:0 16px}
@@ -899,4 +920,13 @@ a.md-tile:hover,a:hover>.md-photo,.md-vtab:hover{transform:none}
 .motion-off:is(html[data-partners-view="scroll"] *) .md-logo-dup,.motion-off .md-partners[data-view="scroll"] .md-logo-dup{display:none}
 @media (max-width:720px){
 :is(html[data-partners-view="scroll"] .md-partners,.md-partners[data-view="scroll"]) .md-logo-track>li{width:180px}
+}
+
+/* ---------- standings: Compact (top five plus Ashcombe; fewer columns; head beside the table) ---------- */
+:is(html[data-standings-view="compact"] .md-standings,.md-standings[data-view="compact"]) .md-st-row:nth-child(n+6):not(.is-us){display:none}
+:is(html[data-standings-view="compact"] .md-standings,.md-standings[data-view="compact"]) .md-st-tbl :is(.md-st-gb,.md-st-pct){display:none}
+@media (min-width:1081px){
+:is(html[data-standings-view="compact"] .md-standings,.md-standings[data-view="compact"])>.md-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:start}
+:is(html[data-standings-view="compact"] .md-standings,.md-standings[data-view="compact"]) .md-st-head{flex-direction:column;align-items:flex-start;margin:0}
+:is(html[data-standings-view="compact"] .md-standings,.md-standings[data-view="compact"]) .md-st-head .md-push{margin-left:0}
 }

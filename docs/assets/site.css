@@ -1228,6 +1228,30 @@ html{scroll-behavior:auto}
 }
 
 
+/* ======================= STANDINGS (Home, Sport hub) ======================= */
+.standings{background:var(--paper);color:var(--l-ink);padding:100px 0}
+.standings.is-hub{background:none;padding:0}
+.standings .sec-head .seg{flex-wrap:wrap}
+.st-tbl th.st-rank,.st-tbl td.st-rank{width:52px;color:var(--l-text2)}
+.st-team{display:inline-flex;align-items:center;gap:12px}
+.st-team b{font-weight:700;color:var(--l-ink)}
+.st-crest{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;font:800 11px/1 var(--f-display);letter-spacing:.04em}
+.st-row.is-us td{background:color-mix(in srgb,var(--accent) 10%,var(--l-card))}
+.st-row.is-us td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.st-w{font-weight:700;color:var(--l-ink)}
+.st-l{font-weight:600;color:var(--l-text2)}
+.st-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--l-text2)}
+.standings.is-hub .st-full{display:none}
+@media (max-width:720px){
+.standings{padding:72px 0}
+.st-tbl :is(.st-gb,.st-pct,.st-strk){display:none}
+.st-tbl :is(th,td){padding-left:10px;padding-right:10px}
+.st-tbl th.st-rank,.st-tbl td.st-rank{width:28px}
+.st-crest{width:26px;height:26px;font-size:9.5px;border-radius:7px}
+.st-team{gap:8px}
+}
+
+
 /* =====================================================================
    SECTION VIEWS — alternative layouts for the same section markup.
    A section picks a view with data-view="…" on itself (how the CMS will
@@ -1424,4 +1448,13 @@ html{scroll-behavior:auto}
 .motion-off .partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-dup{display:none}
 @media (max-width:720px){
 .partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-track>li{width:180px}
+}
+
+/* ---------- standings: Compact (top five plus Ashcombe; fewer columns; head beside the table on Home) ---------- */
+.standings:is([data-view="compact"],[data-standings-view="compact"] *) .st-row:nth-child(n+6):not(.is-us){display:none}
+.standings:is([data-view="compact"],[data-standings-view="compact"] *) .st-tbl :is(.st-gb,.st-pct){display:none}
+.standings.is-hub:is([data-view="compact"],[data-standings-view="compact"] *) .st-box{max-width:720px}
+@media (min-width:1081px){
+.standings:not(.is-hub):is([data-view="compact"],[data-standings-view="compact"] *)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}
+.standings:not(.is-hub):is([data-view="compact"],[data-standings-view="compact"] *) .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:0}
 }
