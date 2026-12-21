@@ -48,6 +48,14 @@ export const VIEWS = {
   ]
 };
 
+// Matchday's Home views follow the same contract and keys; the option sets differ.
+export const MATCHDAY_VIEWS = {
+  'index.html': [
+    { key: 'hero', label: 'Hero', options: [['bento', 'Bento'], ['feature', 'Feature'], ['split', 'Split']] },
+    { key: 'scores', label: 'Scores', options: [['rail', 'Rail'], ['table', 'Table'], ['spotlight', 'Spotlight']] }
+  ]
+};
+
 const FONTS_ARENA = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Archivo:ital,wdth,wght@0,62..125,700..900;1,62..125,700..900&family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap';
 const FONTS_MATCHDAY = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap';
 
@@ -67,7 +75,7 @@ export const FAMILIES = [
     variations: THEMES, pages: PAGES, views: VIEWS },
   { id: 'matchday', name: 'Matchday', tag: 'App-like & scores first', blurb: 'Scores up front, bento tiles, rails that scroll sideways and a tab bar on phones.',
     dir: 'matchday/', src: 'src/matchday', css: 'matchday.css', fonts: FONTS_MATCHDAY, parts: ['MdHeader', 'MdFooter', 'MdSportNav'],
-    variations: MATCHDAY_VARIATIONS, pages: PAGES, views: {} }
+    variations: MATCHDAY_VARIATIONS, pages: PAGES, views: MATCHDAY_VIEWS }
 ];
 const live = () => FAMILIES.filter(f => f.pages.length);
 

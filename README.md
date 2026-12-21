@@ -25,14 +25,16 @@ Live site (once GitHub Pages is on): `https://dazzlesphere.github.io/athletic-po
 
 Some sections come in several views that share the same content, so each client can mix and match them. On Home, open **Views** in the presenter bar:
 
-| Section | Views (first is the default) |
-| --- | --- |
-| Hero | Full-bleed · Preview rail · Split editorial |
-| Scoreboard | Game cards · Spotlight · Results table |
+| Family | Section | Views (first is the default) |
+| --- | --- | --- |
+| Arena | Hero | Full-bleed · Preview rail · Split editorial |
+| Arena | Scoreboard | Game cards · Spotlight · Results table |
+| Matchday | Hero (featured bento) | Bento · Feature · Split |
+| Matchday | Scores (this week) | Rail · Table · Spotlight |
 
 Views switch live and work in every theme. The choice stays for the browser tab, and the page URL updates (for example `index.html?hero=rail&scores=table`) so you can share a link that opens with the same views.
 
-How it works: one markup per section, laid out by CSS. A section takes a view from `data-view="…"` on itself (how the CMS should do it), or from `data-<section>-view="…"` on `<html>` (how the presenter bar does it). The views are listed in `VIEWS` in `build/build.mjs`, and their styles are in the "Section views" block at the end of `src/canvas/site.css`. They use theme tokens only, including `--display-k`, each theme's display-type scale.
+How it works: one markup per section, laid out by CSS. A section takes a view from `data-view="…"` on itself (how the CMS should do it), or from `data-<section>-view="…"` on `<html>` (how the presenter bar does it). The views are listed in `VIEWS` (Arena) and `MATCHDAY_VIEWS` (Matchday) in `build/build.mjs`, and their styles are in the "Section views" block at the end of `src/canvas/site.css` and `src/matchday/matchday.css`. The two families use the same keys (`hero`, `scores`), so a view both offer, such as `scores=table`, carries over when the family switch is used. Matchday's Spotlight leads with the next game, or the latest result when none is coming up. They use theme tokens only, including `--display-k`, each theme's display-type scale.
 
 ## Repository layout
 

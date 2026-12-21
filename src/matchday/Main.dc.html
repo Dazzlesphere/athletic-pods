@@ -28,7 +28,7 @@
 </div>
 <div class="md-rail" data-io="">
 <sc-for list="{{ games }}" as="g" hint-placeholder-count="5">
-<a href="{{ g.href }}" class="md-tile md-game rv" style="--d: {{ g.d }}">
+<a href="{{ g.href }}" class="{{ g.cls }}" style="--d: {{ g.d }}">
 <span class="md-game-top"><span>{{ g.sport }}</span><span class="{{ g.statusCls }}">{{ g.status }}</span></span>
 <sc-for list="{{ g.rows }}" as="t" hint-placeholder-count="2">
 <span class="{{ t.cls }}"><span class="{{ t.crest }}" style="background: {{ t.color }}" aria-hidden="true">{{ t.abbr }}</span><span class="tn">{{ t.name }}</span><span class="md-num ts">{{ t.score }}</span></span>
@@ -40,7 +40,7 @@
 </div>
 </section>
 
-<section class="md-sec" style="padding-top: 40px" aria-label="Featured">
+<section class="md-sec md-hero" id="hero" style="padding-top: 40px" aria-label="Featured">
 <div class="md-wrap md-grid" data-io="">
 <a href="Article.dc.html" class="md-tile md-ptile md-feature c8 r2 rv">
 <span class="md-art" aria-hidden="true"></span>
@@ -258,17 +258,20 @@ class Component extends DCLogic {
       { cat: 'fb', sport: 'Football', status: 'Final', a: team('HSU', 'Halston State', '#2563EB'), as: 24, h: ASH, hs: 31, meta: 'Conf. semifinal · Nov 28', link: 'Recap', href: '#' },
       { cat: 'sc', sport: "Women's Soccer", status: 'Final / OT', a: ASH, as: 2, h: team('MER', 'Merrow College', '#0F766E'), hs: 1, meta: 'NCAA 2nd round · Nov 27', link: 'Highlights', href: '#' },
       { cat: 'bb', sport: "Women's Basketball", status: 'Sat · Dec 5', up: true, a: team('CAL', 'Calder University', '#B45309'), h: ASH, meta: '2:00 PM · Harmon Fieldhouse', link: 'Tickets', href: 'Tickets.dc.html' },
-      { cat: 'ot', sport: 'Volleyball', status: 'Final', a: team('DUN', 'Dunmore', '#BE123C'), as: 1, h: ASH, hs: 3, meta: 'Home · Nov 28', link: 'Recap', href: '#' },
+      { cat: 'ot', sport: 'Volleyball', status: 'Final', a: team('DUN', 'Dunmore', '#9333EA'), as: 1, h: ASH, hs: 3, meta: 'Home · Nov 28', link: 'Recap', href: '#' },
       { cat: 'ot', sport: 'Swimming & Diving', status: 'Final', a: team('PEL', 'Pellham', '#0369A1'), as: 138, h: ASH, hs: 162, meta: 'Double-dual · Nov 21', link: 'Results', href: '#' }
     ];
     var f = this.state.filter;
-    var games = all.filter(function (g) { return f === 'all' || g.cat === f; }).map(function (g, i) {
+    var shown = all.filter(function (g) { return f === 'all' || g.cat === f; });
+    // The Spotlight scores view leads with the next game, or the latest result if none is coming up.
+    var lead = Math.max(0, shown.findIndex(function (g) { return g.up; }));
+    var games = shown.map(function (g, i) {
       var row = function (tm, sc, other) {
         var win = !g.up && sc > other;
         return { abbr: tm.abbr, name: tm.name, color: tm.ash ? 'var(--accent)' : tm.color, crest: tm.ash ? 'md-crest ash' : 'md-crest',
           score: g.up ? '' : sc, cls: win || g.up ? 'md-team win' : 'md-team' };
       };
-      return { sport: g.sport, status: g.status, meta: g.meta, link: g.link, href: g.href, d: i,
+      return { sport: g.sport, status: g.status, meta: g.meta, link: g.link, href: g.href, d: i, cls: 'md-tile md-game rv' + (i === lead ? ' is-lead' : ''),
         statusCls: g.up ? 'md-up' : 'md-pill', rows: [row(g.a, g.as, g.hs), row(g.h, g.hs, g.as)] };
     });
     var chips = [['all', 'All'], ['fb', 'Football'], ['bb', 'Basketball'], ['sc', 'Soccer'], ['ot', 'More sports']];

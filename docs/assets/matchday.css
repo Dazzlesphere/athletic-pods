@@ -771,3 +771,73 @@ html{scroll-behavior:auto}
 a.md-tile:hover,a:hover>.md-photo,.md-vtab:hover{transform:none}
 .md-live{animation:none}
 }
+
+/* ======================= Section views (Home) =======================
+   One markup per section; CSS lays it out per view. A section takes its view
+   from data-view on itself (CMS route) or data-<key>-view on <html>
+   (presenter route). The default view (hero: bento, scores: rail) needs no
+   attribute. Views are listed under `matchday` in FAMILIES in build/build.mjs. */
+
+/* ---------- scores: Table ---------- */
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-rail{display:block;overflow:hidden;padding:0;margin-bottom:10px;background:var(--l-card);border:var(--tile-border);box-shadow:var(--tile-shadow);border-radius:var(--r)}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1.5fr) minmax(88px,auto);align-items:center;gap:16px;min-height:0;padding:14px 20px;background:none;border:0;border-top:1px solid var(--l-line1);border-radius:0;box-shadow:none}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game:first-child{border-top:0}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) a.md-game:hover{transform:none;box-shadow:none;background:var(--l-soft2)}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) :is(.md-game-top,.md-game-foot){display:contents}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game-top>:first-child{order:1;font-size:14px;font-weight:600;color:var(--l-ink)}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-team{order:2}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game-top>:last-child{order:3;justify-self:start;font-size:13px}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game-foot>span{order:4;font-size:13px;color:var(--l-text2)}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game-foot>b{order:5;justify-self:end;font-size:13px}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-team .tn{font-size:14px}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-team .ts{font-size:calc(22px * var(--num-k))}
+
+/* ---------- scores: Spotlight ---------- */
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-rail{grid-auto-flow:row;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;padding:0;margin-bottom:10px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game{min-height:0;padding:14px 16px;gap:8px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game .ts{font-size:calc(22px * var(--num-k))}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game.is-lead{order:-1;grid-row:span 3;padding:28px;gap:18px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-game-top{font-size:14px;font-weight:600}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-up{font:var(--n-weight) calc(30px * var(--num-k))/1 var(--f-num);color:var(--score);text-shadow:var(--score-glow)}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-team{gap:14px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-crest{width:52px;height:52px;font-size:13px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .tn{font-size:22px;font-weight:600;color:var(--l-ink)}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .ts{font-size:calc(56px * var(--num-k))}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-game-foot{font-size:14px;padding-top:14px}
+
+/* ---------- hero: Feature (desktop; phones already stack) ---------- */
+@media (min-width:721px){
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) .md-feature{grid-column:1 / -1;grid-row:auto;min-height:540px}
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) :is(.md-final,.md-next){grid-column:span 6}
+}
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) .md-feature .md-pbody{max-width:980px}
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) .md-feature .md-head1{font-size:calc(var(--display-k) * clamp(44px,6.4vw,104px))}
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) .md-feature p{font-size:18px;max-width:620px}
+
+/* ---------- hero: Split (photo beside a text panel) ---------- */
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature{flex-direction:row;align-items:stretch;justify-content:flex-start}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature>:is(.md-art,.md-photo,.md-fail){right:auto;width:52%}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature>.md-scrim{display:none}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature .md-pbody{flex:1;max-width:none;margin-left:52%;justify-content:center;gap:16px;padding:clamp(24px,3vw,40px);background:var(--l-card);color:var(--l-ink)}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature .md-head1{font-size:calc(var(--display-k) * clamp(32px,3.4vw,54px))}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature .md-onphoto{color:var(--l-text2)}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature .md-glass{background:var(--l-soft2);color:var(--l-ink)}
+
+@media (max-width:720px){
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-game-top>:last-child{order:1;justify-self:end}
+:is(html[data-scores-view="table"] .md-scores,.md-scores[data-view="table"]) .md-team{grid-column:1 / -1}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game.is-lead{grid-column:1 / -1;grid-row:auto;padding:20px;gap:14px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game:not(.is-lead){padding:12px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game:not(.is-lead) .md-crest{display:none}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game:not(.is-lead) :is(.tn,.md-game-top,.md-game-foot){font-size:12.5px}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .md-game:not(.is-lead) .md-game-foot b{display:none}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .ts{font-size:calc(44px * var(--num-k))}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .tn{font-size:18px}
+:is(html[data-hero-view="feature"] .md-hero,.md-hero[data-view="feature"]) .md-feature{min-height:520px}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature{flex-direction:column;min-height:0}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature>:is(.md-art,.md-photo,.md-fail){bottom:auto;width:100%;height:240px}
+:is(html[data-hero-view="split"] .md-hero,.md-hero[data-view="split"]) .md-feature .md-pbody{margin:240px 0 0}
+}
+:is(html[data-scores-view="spotlight"] .md-scores,.md-scores[data-view="spotlight"]) .is-lead .md-game-top+.md-team{margin-top:auto}
