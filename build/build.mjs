@@ -44,7 +44,9 @@ export const PAGES = [
 export const VIEWS = {
   'index.html': [
     { key: 'hero', label: 'Hero', options: [['classic', 'Full-bleed'], ['rail', 'Preview rail'], ['split', 'Split editorial']] },
-    { key: 'scores', label: 'Scoreboard', options: [['cards', 'Game cards'], ['spotlight', 'Spotlight'], ['table', 'Results table']] }
+    { key: 'scores', label: 'Scoreboard', options: [['cards', 'Game cards'], ['spotlight', 'Spotlight'], ['table', 'Results table']] },
+    { key: 'partners', label: 'Partners', options: [['grid', 'Grid'], ['scroll', 'Scroll']] },
+    { key: 'logos', label: 'Logos', options: [['mono', 'One colour'], ['color', 'Full colour']] }
   ]
 };
 
@@ -52,7 +54,9 @@ export const VIEWS = {
 export const MATCHDAY_VIEWS = {
   'index.html': [
     { key: 'hero', label: 'Hero', options: [['bento', 'Bento'], ['feature', 'Feature'], ['split', 'Split']] },
-    { key: 'scores', label: 'Scores', options: [['rail', 'Rail'], ['table', 'Table'], ['spotlight', 'Spotlight']] }
+    { key: 'scores', label: 'Scores', options: [['rail', 'Rail'], ['table', 'Table'], ['spotlight', 'Spotlight']] },
+    { key: 'partners', label: 'Partners', options: [['grid', 'Grid'], ['scroll', 'Scroll']] },
+    { key: 'logos', label: 'Logos', options: [['mono', 'One colour'], ['color', 'Full colour']] }
   ]
 };
 

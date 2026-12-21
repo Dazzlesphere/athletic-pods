@@ -1090,7 +1090,7 @@ html{scroll-behavior:auto}
 .ath[data-theme="heritage"] .eyebrow::before{width:7px;height:7px;transform:rotate(45deg)}
 .ath[data-theme="heritage"] :is(.sec-head,.pg .h-row){border-bottom:3px double var(--l-line3);padding-bottom:20px}
 .ath[data-theme="heritage"] .dark .sec-head{border-bottom-color:rgba(201,164,76,.35)}
-.ath[data-theme="heritage"] :is(.box,.r-card,.game-row,.game,.spot-main,.spot-row,.sb-tbl,.hdot,.hdot-thumb,.a-card,.tbl-wrap,.pkg,.zone,.fac-item,.thumb,.tile,.sp-card,.next-card,.cta-box,.feat-card,.dd,.cal,.mega-row,.next-mini,.ls,.search-l input,.sel select){border-radius:4px}
+.ath[data-theme="heritage"] :is(.box,.logo-cell,.r-card,.game-row,.game,.spot-main,.spot-row,.sb-tbl,.hdot,.hdot-thumb,.a-card,.tbl-wrap,.pkg,.zone,.fac-item,.thumb,.tile,.sp-card,.next-card,.cta-box,.feat-card,.dd,.cal,.mega-row,.next-mini,.ls,.search-l input,.sel select){border-radius:4px}
 .ath[data-theme="heritage"] :is(.btn-solid,.btn-ghost,.btn-dark,.btn-line,.btn-roll,.btn-glow,.chip-btn,.seg,.seg button,.tabs,.tab,.tab-ind,.shuffle,.week,.chip,.status,.pager a,.share a,.share button,.soc,.icon-btn,.arrow-btn,.nl button){border-radius:3px}
 .ath[data-theme="heritage"] :is(.lift:hover,.r-card:hover,.game-row:hover,.pkg:hover,.a-card:hover){box-shadow:0 0 0 1px var(--l-line3),0 14px 26px -22px rgba(15,28,56,.55)}
 .ath[data-theme="heritage"] :is(.scores,.aotw,.gallery,.pg-hero,.sb,.bio-hero,.gm-hero,.footer,.hero){background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 16px)}
@@ -1114,7 +1114,7 @@ html{scroll-behavior:auto}
 .ath[data-theme="electric"] .orb.cool{background:radial-gradient(circle closest-side,rgba(58,99,255,.40),rgba(58,99,255,.12) 55%,transparent)}
 .ath[data-theme="electric"] .orb.soft{background:radial-gradient(circle closest-side,rgba(198,255,61,.16),transparent)}
 /* the glass card */
-.ath[data-theme="electric"] :is(.box,.game-row,.r-card,.spot-main,.spot-row,.sb-tbl,.tbl-wrap,.pkg,.zone,.fac-item,.game,.a-card,.next-mini,.feat-card,.cal,.seg,.tabs,.ls,.search-l input,.sel select){background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 48px -30px rgba(0,0,0,.7)}
+.ath[data-theme="electric"] :is(.box,.logo-cell,.game-row,.r-card,.spot-main,.spot-row,.sb-tbl,.tbl-wrap,.pkg,.zone,.fac-item,.game,.a-card,.next-mini,.feat-card,.cal,.seg,.tabs,.ls,.search-l input,.sel select){background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 48px -30px rgba(0,0,0,.7)}
 .ath[data-theme="electric"] :is(.pkg.featured,.next-card){background:linear-gradient(140deg,rgba(58,99,255,.62),rgba(58,99,255,.16));border:1px solid rgba(140,170,255,.4);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 60px -30px rgba(20,40,160,.8)}
 .ath[data-theme="electric"] :is(.spot-row:hover,.lift:hover,.r-card:hover,.game-row:hover,.pkg:hover,.a-card:hover,.game:hover,.fac-item:hover,.zone:hover){border-color:rgba(198,255,61,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(198,255,61,.15),0 28px 56px -30px rgba(0,0,0,.75)}
 .ath[data-theme="electric"] :is(.fac-item.is-on,.zone.is-on){border-color:var(--accent);background:linear-gradient(135deg,rgba(198,255,61,.16),rgba(198,255,61,.04))}
@@ -1138,7 +1138,7 @@ html{scroll-behavior:auto}
 .ath[data-theme="electric"] .btn-glow::after{background:#0B1233}
 .ath[data-theme="electric"] .sweep{-webkit-text-stroke-color:#F1F4FF}
 @media (max-width:700px){.ath[data-theme="electric"] :is(.scores,.aotw,.gallery){clip-path:polygon(0 24px,100% 0,100% calc(100% - 24px),0 100%);padding-top:90px;padding-bottom:90px}}
-@media (prefers-reduced-transparency:reduce){.ath[data-theme="electric"] :is(.box,.game-row,.r-card,.spot-main,.spot-row,.sb-tbl,.tbl-wrap,.pkg,.zone,.fac-item,.game,.a-card,.next-mini,.feat-card,.cal,.seg,.tabs,.header,.mega,.dd,.search-panel,.drawer){-webkit-backdrop-filter:none;backdrop-filter:none;background:#141B45}}
+@media (prefers-reduced-transparency:reduce){.ath[data-theme="electric"] :is(.box,.logo-cell,.game-row,.r-card,.spot-main,.spot-row,.sb-tbl,.tbl-wrap,.pkg,.zone,.fac-item,.game,.a-card,.next-mini,.feat-card,.cal,.seg,.tabs,.header,.mega,.dd,.search-panel,.drawer){-webkit-backdrop-filter:none;backdrop-filter:none;background:#141B45}}
 
 /* =====================================================================
    THEME · LINEN — minimal neutrals, sentence-case type, tapered shadows, linen texture
@@ -1157,10 +1157,10 @@ html{scroll-behavior:auto}
 .ath[data-theme="linen"] .eyebrow::before{width:5px;height:5px;border-radius:50%}
 .ath[data-theme="linen"] .kicker::before{width:18px;height:1px}
 /* surfaces: hairlines + tapered shadows (cards and photos read like lifted prints) */
-.ath[data-theme="linen"] :is(.box,.r-card,.game-row,.pkg,.tbl-wrap,.zone,.fac-item,.thumb,.sp-card,.cta-box,.cal,.next-card){box-shadow:var(--taper);border-color:var(--l-line1)}
+.ath[data-theme="linen"] :is(.box,.logo-cell,.r-card,.game-row,.pkg,.tbl-wrap,.zone,.fac-item,.thumb,.sp-card,.cta-box,.cal,.next-card){box-shadow:var(--taper);border-color:var(--l-line1)}
 .ath[data-theme="linen"] :is(.lift:hover,.r-card:hover,.game-row:hover,.pkg:hover,.card:hover .thumb,.sp-card:hover,.zone:hover,.fac-item:hover){box-shadow:var(--taper-hi)}
 .ath[data-theme="linen"] :is(.game,.spot-main,.spot-row,.sb-tbl,.a-card,.tile,.feat-card,.next-mini){box-shadow:var(--taper-dark);border-color:rgba(255,255,255,.07)}
-.ath[data-theme="linen"] :is(.box,.r-card,.game-row,.game,.spot-main,.spot-row,.sb-tbl,.a-card,.tbl-wrap,.pkg,.zone,.fac-item,.thumb,.tile,.sp-card,.next-card,.cta-box,.feat-card,.dd,.cal,.leader){border-radius:12px}
+.ath[data-theme="linen"] :is(.box,.logo-cell,.r-card,.game-row,.game,.spot-main,.spot-row,.sb-tbl,.a-card,.tbl-wrap,.pkg,.zone,.fac-item,.thumb,.tile,.sp-card,.next-card,.cta-box,.feat-card,.dd,.cal,.leader){border-radius:12px}
 .ath[data-theme="linen"] :is(.btn-solid,.btn-ghost,.btn-dark,.btn-line,.btn-roll,.btn-glow){border-radius:10px}
 .ath[data-theme="linen"] .pkg.featured{background:var(--ink2);border-color:var(--ink2)}
 .ath[data-theme="linen"] .next-card{background:var(--ink2)}
@@ -1183,6 +1183,50 @@ html{scroll-behavior:auto}
 .ath[data-theme="linen"] .btn-glow{background:#2A2926}
 .ath[data-theme="linen"] .btn-glow::before{background:conic-gradient(transparent 0 70%,rgba(255,255,255,.7) 85%,transparent 98%)}
 .ath[data-theme="linen"] .status.live{background:rgba(214,205,187,.16);color:#EDE7DA}
+
+/* ======================= PARTNERS, PRESENTED BY, AFFILIATES =======================
+   Logos are symbols in assets/logos.svg (tools/logos/make-logos.mjs), all fictional.
+   Each shape fills with var(--logo-mono, <brand colour>): these containers set it to
+   currentColor, so logos take one colour from the theme. The Full colour setting
+   (data-logos="color", or data-logos-view on <html>) unsets it. */
+:is(.logo-track,.pby,.affil){--logo-mono:currentColor}
+.logo{display:block;width:auto;max-width:100%}
+.partners{background:var(--paper);color:var(--l-ink);padding:0 0 100px}
+.logo-strip{position:relative}
+.logo-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.logo-dup{display:none}
+.logo-cell{display:grid;place-items:center;height:112px;padding:0 28px;background:var(--l-card);border:1px solid var(--l-line1);border-radius:16px;color:var(--l-text2);transition:transform .5s var(--ease),box-shadow .5s var(--ease),color .3s}
+.logo-cell:hover{color:var(--l-ink);transform:translateY(-3px)}
+.logo-cell .logo{height:40px}
+.pby{display:inline-flex;align-items:center;gap:12px;margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:inherit;opacity:.78;transition:opacity .3s}
+.pby:hover{opacity:1}
+.pby .logo{height:26px}
+.affil{position:relative;z-index:1;margin:-84px 0 72px;padding:28px 0;background:var(--paper);color:var(--l-text2);border-top:1px solid var(--l-line1)}
+.affil-in{display:flex;align-items:center;gap:40px}
+.affil-k{flex:none;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.affil-list{list-style:none;margin:0;padding:0;display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.affil-a{display:block;transition:color .3s}
+.affil-a:hover{color:var(--l-ink)}
+.affil .logo{height:32px}
+/* Full colour: brand colours, on a white tile wherever the surface could be dark */
+:is(html[data-logos-view="color"],[data-logos="color"]) :is(.logo-track,.pby,.affil){--logo-mono:initial}
+:is(html[data-logos-view="color"],[data-logos="color"]) .logo-cell{background:#FFFFFF;border-color:rgba(0,0,0,.08)}
+:is(html[data-logos-view="color"],[data-logos="color"]) :is(.pby .logo,.affil-a){box-sizing:content-box;padding:6px 10px;border-radius:6px;background:#FFFFFF}
+@media (max-width:1080px){
+.logo-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+.affil-in{flex-direction:column;align-items:flex-start;gap:16px}
+.affil-list{justify-content:flex-start}
+}
+@media (max-width:720px){
+.partners{padding:0 0 72px}
+.logo-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.logo-cell{height:84px;padding:0 16px}
+.logo-cell .logo{height:30px}
+.affil{margin:-84px 0 56px;padding:24px 0}
+.affil-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.affil .logo{height:26px}
+}
+
 
 /* =====================================================================
    SECTION VIEWS — alternative layouts for the same section markup.
@@ -1363,4 +1407,21 @@ html{scroll-behavior:auto}
 .sb-team .tcrest{width:34px;height:34px}
 .sb-table tr.is-live td:first-child{box-shadow:none}
 .sb-table tr.is-live{box-shadow:inset 3px 0 0 var(--accent)}
+}
+
+/* ---------- partners: Scroll (a slow loop; pauses on hover or focus; a swipeable row with reduced motion) ---------- */
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-strip{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-track{display:flex;gap:12px;width:max-content;animation:logo-loop 56s linear infinite}
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-track>li{flex:none;width:248px}
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-dup{display:block}
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-strip:is(:hover,:focus-within) .logo-track{animation-play-state:paused}
+@keyframes logo-loop{to{transform:translateX(calc(-50% - 6px))}}
+@media (prefers-reduced-motion:reduce){
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-dup{display:none}
+}
+.motion-off .partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-strip{overflow-x:auto}
+.motion-off .partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-dup{display:none}
+@media (max-width:720px){
+.partners:is([data-view="scroll"],[data-partners-view="scroll"] *) .logo-track>li{width:180px}
 }

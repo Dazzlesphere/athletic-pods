@@ -19,6 +19,7 @@
 <div class="md-wrap">
 <div class="md-scores-head">
 <h2 class="md-d" id="scores-h" style="font-size: calc(24px * var(--display-k))">This week</h2>
+<sc-if value="{{ scoresBy }}" hint-placeholder-val="{{ true }}"><a href="#" class="md-pby"><span>Presented by</span><svg class="md-logo" viewBox="{{ scoresBy.vb }}" role="img" aria-label="{{ scoresBy.name }}"><use href="/_asset/logos.svg#{{ scoresBy.id }}"></use></svg></a></sc-if>
 <div class="md-chips" role="group" aria-label="Filter by sport">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
 <button type="button" class="md-chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button>
@@ -150,6 +151,19 @@
 <div><span class="md-meta">{{ n.meta }}</span><h3>{{ n.title }}</h3></div>
 </a>
 </sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="md-sec md-partners" id="partners" aria-labelledby="partners-h">
+<div class="md-wrap">
+<div class="md-sec-head"><h2 class="md-d md-h2" id="partners-h">Proud partners of Ravens Athletics</h2><a href="#" class="md-more">Become a partner →</a></div>
+<div class="md-logo-strip" data-io="">
+<div class="rv">
+<ul class="md-logo-track">
+<sc-for list="{{ partners }}" as="l" hint-placeholder-count="8"><li class="{{ l.cls }}" aria-hidden="{{ l.dup }}"><a href="#" class="md-tile md-logo-cell" tabindex="{{ l.tab }}"><svg class="md-logo" viewBox="{{ l.vb }}" role="img" aria-label="{{ l.name }}"><use href="/_asset/logos.svg#{{ l.id }}"></use></svg></a></li></sc-for>
+</ul>
 </div>
 </div>
 </div>
@@ -298,7 +312,17 @@ class Component extends DCLogic {
     ];
     var daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 26) - Date.now()) / 86400000));
     var withD = function (arr) { return arr.map(function (x, i) { return Object.assign({ d: i }, x); }); };
+    // Sponsors are fictional; ids and viewBoxes come from tools/logos/logos.json.
+    var SP = [['sp-northgate', 'Northgate Motors', '0 0 191.8 48'], ['sp-halcyon', 'Halcyon Credit Union', '0 0 182.2 48'], ['sp-lakeshore', 'Lakeshore Health', '0 0 288.8 48'], ['sp-brightwell', 'Brightwell Energy', '0 0 195.5 48'],
+      ['sp-copperline', 'Copperline Coffee Co.', '0 0 232.5 48'], ['sp-pinecrest', 'Pinecrest Grocers', '0 0 197.3 48'], ['sp-vantage', 'Vantage Mobile', '0 0 270.1 48'], ['sp-redwood', 'Redwood Insurance', '0 0 183.4 48']];
+    // The Scroll view loops the list, so it is rendered twice; the copy is hidden from screen readers and the Grid view.
+    var partners = SP.concat(SP).map(function (s, i) {
+      var dup = i >= SP.length;
+      return { id: s[0], name: s[1], vb: s[2], cls: dup ? 'md-logo-dup' : '', dup: dup ? 'true' : 'false', tab: dup ? '-1' : '0' };
+    });
     return {
+      partners: partners,
+      scoresBy: { id: 'sp-vantage', name: 'Vantage Mobile', vb: '0 0 270.1 48' },
       setRoot: this.setRoot,
       imgErr: this.imgErr,
       rootCls: motion ? 'ath md' : 'ath md motion-off',

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sp-northgate",
+    "name": "Northgate Motors",
+    "kind": "sponsor",
+    "vb": "0 0 191.8 48"
+  },
+  {
+    "id": "sp-halcyon",
+    "name": "Halcyon Credit Union",
+    "kind": "sponsor",
+    "vb": "0 0 182.2 48"
+  },
+  {
+    "id": "sp-lakeshore",
+    "name": "Lakeshore Health",
+    "kind": "sponsor",
+    "vb": "0 0 288.8 48"
+  },
+  {
+    "id": "sp-brightwell",
+    "name": "Brightwell Energy",
+    "kind": "sponsor",
+    "vb": "0 0 195.5 48"
+  },
+  {
+    "id": "sp-copperline",
+    "name": "Copperline Coffee Co.",
+    "kind": "sponsor",
+    "vb": "0 0 232.5 48"
+  },
+  {
+    "id": "sp-pinecrest",
+    "name": "Pinecrest Grocers",
+    "kind": "sponsor",
+    "vb": "0 0 197.3 48"
+  },
+  {
+    "id": "sp-vantage",
+    "name": "Vantage Mobile",
+    "kind": "sponsor",
+    "vb": "0 0 270.1 48"
+  },
+  {
+    "id": "sp-redwood",
+    "name": "Redwood Insurance",
+    "kind": "sponsor",
+    "vb": "0 0 183.4 48"
+  },
+  {
+    "id": "af-nlc",
+    "name": "Northern Lakes Conference",
+    "kind": "affiliate",
+    "vb": "0 0 224.7 48"
+  },
+  {
+    "id": "af-ashcombe",
+    "name": "Ashcombe University",
+    "kind": "affiliate",
+    "vb": "0 0 224.2 48"
+  },
+  {
+    "id": "af-ravenstv",
+    "name": "Ravens TV",
+    "kind": "affiliate",
+    "vb": "0 0 173.5 48"
+  },
+  {
+    "id": "af-ravensclub",
+    "name": "The Ravens Club",
+    "kind": "affiliate",
+    "vb": "0 0 226.6 48"
+  },
+  {
+    "id": "af-alumni",
+    "name": "Ashcombe Alumni Association",
+    "kind": "affiliate",
+    "vb": "0 0 259.7 48"
+  },
+  {
+    "id": "af-lakesnet",
+    "name": "LakesNet",
+    "kind": "affiliate",
+    "vb": "0 0 226.3 48"
+  }
+]

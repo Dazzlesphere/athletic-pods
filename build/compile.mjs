@@ -123,6 +123,8 @@ export function compileFile(file, outDir, photoBase) {
     if (!PHOTO[id]) throw new Error('Unknown asset ' + id + ' in ' + file);
     return photoBase + PHOTO[id];
   });
+  // Shared files in docs/assets/ (the logo sprite): write /_asset/<file> in a source.
+  src = src.replace(/\/_asset\//g, photoBase.replace(/photos\/$/, ''));
   const name = path.basename(file, '.dc.html');
   const title = (src.match(/<title>([^<]*)<\/title>/) || [])[1] || name;
   const tplSrc = src.slice(src.indexOf('<x-dc>') + 6, src.indexOf('</x-dc>'));

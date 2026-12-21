@@ -97,6 +97,7 @@
 <div>
 <span class="eyebrow">Scoreboard</span>
 <h2 class="sec-title display rv-up" id="scores-title"><span>This week in Ravens</span></h2>
+<sc-if value="{{ scoresBy }}" hint-placeholder-val="{{ true }}"><a href="#" class="pby rv" style="--d: 1"><span>Presented by</span><svg class="logo" viewBox="{{ scoresBy.vb }}" role="img" aria-label="{{ scoresBy.name }}"><use href="/_asset/logos.svg#{{ scoresBy.id }}"></use></svg></a></sc-if>
 </div>
 <div class="tabs" role="group" aria-label="Filter by sport" style="--idx: {{ tabIdx }}">
 <span class="tab-ind" aria-hidden="true"></span>
@@ -290,6 +291,25 @@
 <div class="thumb"><div class="art-p p-pool"></div><img class="photo" src="/_blob/b6f594b9356c867ab2b6392b46f48b85" alt="Swimmers on the starting blocks" loading="lazy" onError="{{ imgErr }}"><span class="img-fail"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><path d="M3 3l18 18"></path></svg><b>Image unavailable</b><small>Swimmers on the starting blocks</small></span></div>
 <div><div class="c-meta"><span>Swimming &amp; Diving</span><i></i><span>Nov 22</span></div><h3 class="c-title"><span class="u">Swim &amp; Dive opens the season with a double-dual win</span></h3></div>
 </a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="partners" id="partners" aria-labelledby="partners-title">
+<div class="wrap">
+<div class="sec-head" data-io="">
+<div>
+<span class="eyebrow">Corporate partners</span>
+<h2 class="sec-title display rv-up" id="partners-title"><span>Proud partners of Ravens Athletics</span></h2>
+</div>
+<a href="#" class="more">Become a partner <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="logo-strip" data-io="">
+<div class="rv">
+<ul class="logo-track">
+<sc-for list="{{ partners }}" as="l" hint-placeholder-count="8"><li class="{{ l.cls }}" aria-hidden="{{ l.dup }}"><a href="#" class="logo-cell lift" tabindex="{{ l.tab }}"><svg class="logo" viewBox="{{ l.vb }}" role="img" aria-label="{{ l.name }}"><use href="/_asset/logos.svg#{{ l.id }}"></use></svg></a></li></sc-for>
+</ul>
 </div>
 </div>
 </div>
@@ -532,7 +552,17 @@ class Component extends DCLogic {
       cta2: feat.hasScore ? 'Box score' : 'Game preview'
     };
 
+    // Sponsors are fictional; ids and viewBoxes come from tools/logos/logos.json.
+    var SP = [['sp-northgate', 'Northgate Motors', '0 0 191.8 48'], ['sp-halcyon', 'Halcyon Credit Union', '0 0 182.2 48'], ['sp-lakeshore', 'Lakeshore Health', '0 0 288.8 48'], ['sp-brightwell', 'Brightwell Energy', '0 0 195.5 48'],
+      ['sp-copperline', 'Copperline Coffee Co.', '0 0 232.5 48'], ['sp-pinecrest', 'Pinecrest Grocers', '0 0 197.3 48'], ['sp-vantage', 'Vantage Mobile', '0 0 270.1 48'], ['sp-redwood', 'Redwood Insurance', '0 0 183.4 48']];
+    // The Scroll view loops the list, so it is rendered twice; the copy is hidden from screen readers and the Grid view.
+    var partners = SP.concat(SP).map(function (s, i) {
+      var dup = i >= SP.length;
+      return { id: s[0], name: s[1], vb: s[2], cls: dup ? 'logo-dup' : '', dup: dup ? 'true' : 'false', tab: dup ? '-1' : '0' };
+    });
     return {
+      partners: partners,
+      scoresBy: { id: 'sp-vantage', name: 'Vantage Mobile', vb: '0 0 270.1 48' },
       setRoot: this.setRoot,
       imgErr: this.imgErr,
       pf0: this.state.feature === 0 ? 'is-active' : '', pf1: this.state.feature === 1 ? 'is-active' : '', pf2: this.state.feature === 2 ? 'is-active' : '',
